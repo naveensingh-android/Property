@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_top_rounded_corner"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/requestForAssignTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Request for Assign"
+        android:textSize="@dimen/_14sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <ImageView
+        android:id="@+id/cancelIV"
+        android:layout_width="@dimen/_13sdp"
+        android:layout_height="@dimen/_13sdp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:src="@drawable/ic_cancel"
+        android:layout_marginEnd="@dimen/_14sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/requestForAssignTV"
+        app:layout_constraintBottom_toBottomOf="@+id/requestForAssignTV" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/propertyDetailMCV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_11sdp"
+        android:layout_marginTop="@dimen/_20sdp"
+        app:cardCornerRadius="@dimen/_18sdp"
+        android:layout_marginHorizontal="@dimen/_14sdp"
+        app:layout_constraintTop_toBottomOf="@+id/requestForAssignTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white_Red11"
+            android:paddingBottom="@dimen/_15sdp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/propertyIV"
+                android:layout_width="@dimen/_85sdp"
+                android:layout_height="@dimen/_75sdp"
+                android:src="@drawable/ic_image"
+                android:scaleType="centerCrop"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/AllSideImageCurve1"/>
+
+            <TextView
+                android:id="@+id/propertyTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="$3,995"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/propertyIV"
+                app:layout_constraintTop_toTopOf="@+id/propertyIV" />
+
+            <TextView
+                android:id="@+id/areaTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="221 Douglas"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/propertyTV"
+                app:layout_constraintTop_toBottomOf="@+id/propertyTV" />
+
+
+            <TextView
+                android:id="@+id/propertyLocationTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Staten Island, New York"
+                android:textColor="@color/white_Red12"
+                android:textSize="@dimen/_14sdp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/areaTV"
+                app:layout_constraintTop_toBottomOf="@+id/areaTV" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/messageTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Message"
+        android:textSize="@dimen/_13sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/propertyDetailMCV"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <EditText
+        android:id="@+id/messageET"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_90sdp"
+        android:background="@drawable/bg_edittext_red_white"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:gravity="top"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp"
+        android:hint="Type..."
+        android:textColorHint="@color/white_red1"
+        android:fontFamily="@font/pop_regular"
+        android:paddingVertical="@dimen/_9sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="@+id/messageTV"
+        app:layout_constraintTop_toBottomOf="@id/messageTV" />
+
+    <TextView
+        android:id="@+id/submitTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="Submit"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_33sdp"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_13sdp"
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/messageET"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

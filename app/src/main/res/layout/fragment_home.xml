@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:overScrollMode="never"
+    tools:context=".ui.fragment.bottomTabs.HomeFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/hiiTheirTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hi there! Your Location"
+        android:textSize="@dimen/_11sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textColor="@color/white_Red7"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginStart="@dimen/_18sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/locationNameTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New York"
+        android:textSize="@dimen/_16sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginStart="@dimen/_18sdp"
+        app:layout_constraintTop_toBottomOf="@+id/hiiTheirTV"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+
+    <ImageView
+        android:id="@+id/arrowIV"
+        android:layout_width="@dimen/_21sdp"
+        android:layout_height="@dimen/_21sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:src="@drawable/ic_down_icon"
+        android:layout_marginStart="@dimen/_2sdp"
+        app:layout_constraintStart_toEndOf="@+id/locationNameTV"
+        app:layout_constraintTop_toTopOf="@+id/locationNameTV"
+        app:layout_constraintBottom_toBottomOf="@+id/locationNameTV"
+        />
+
+    <ImageView
+        android:id="@+id/notificationIV"
+        android:layout_width="@dimen/_23sdp"
+        android:layout_height="@dimen/_23sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:src="@drawable/ic_notification"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/hiiTheirTV"
+        />
+
+    <ImageView
+        android:id="@+id/filterIV"
+        android:layout_width="@dimen/_23sdp"
+        android:layout_height="@dimen/_23sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:src="@drawable/ic_filter"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        app:layout_constraintEnd_toStartOf="@+id/notificationIV"
+        app:layout_constraintTop_toTopOf="@+id/hiiTheirTV"
+        />
+
+            <TextView
+                android:id="@+id/searchLocationET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:background="@drawable/bg_edit_text"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:hint="Search location, building or project"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:backgroundTint="#F5F8F9"
+                android:paddingStart="15dp"
+                android:paddingEnd="49dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/locationNameTV"  />
+
+            <ImageView
+                android:id="@+id/searchBlueIV"
+                android:layout_width="@dimen/_33sdp"
+                android:layout_height="@dimen/_33sdp"
+                android:src="@drawable/ic_search_blue"
+                android:layout_marginEnd="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@+id/searchLocationET"
+                app:layout_constraintTop_toTopOf="@+id/searchLocationET"
+                app:layout_constraintBottom_toBottomOf="@+id/searchLocationET"
+                />
+
+<!--            <TextView-->
+<!--                android:id="@+id/YourListedPropertiesTV"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Your Listed Properties"-->
+<!--                android:textSize="@dimen/_14sdp"-->
+<!--                android:fontFamily="@font/proxima_nova_semibold"-->
+<!--                android:textColor="@color/black"-->
+<!--                android:layout_marginTop="@dimen/_14sdp"-->
+<!--                android:layout_marginStart="@dimen/_18sdp"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/searchLocationET"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/yourListedPropertiesViewAllTV"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="View All"-->
+<!--                android:textSize="@dimen/_11sdp"-->
+<!--                android:fontFamily="@font/proxima_nova_semibold"-->
+<!--                android:textColor="@color/light_sky_color"-->
+<!--                android:layout_marginStart="@dimen/_18sdp"-->
+<!--                app:layout_constraintBottom_toBottomOf="@+id/YourListedPropertiesTV"-->
+<!--                app:layout_constraintTop_toTopOf="@+id/YourListedPropertiesTV"-->
+<!--                app:layout_constraintEnd_toEndOf="@+id/searchLocationET"-->
+<!--                />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/viewAllActiveTV"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="View all active listings"-->
+<!--                android:textSize="@dimen/_11sdp"-->
+<!--                android:fontFamily="@font/proxima_nova_regular"-->
+<!--                android:textColor="@color/white_Red7"-->
+<!--                android:layout_marginTop="@dimen/_3sdp"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/YourListedPropertiesTV"-->
+<!--                app:layout_constraintStart_toStartOf="@+id/YourListedPropertiesTV"-->
+<!--                />-->
+
+<!--            <androidx.recyclerview.widget.RecyclerView-->
+<!--                android:id="@+id/listedPropertiedRV"-->
+<!--                android:layout_width="0dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginTop="@dimen/_10sdp"-->
+<!--                tools:listitem="@layout/item_listed_properties_list"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/viewAllActiveTV"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                />-->
+
+
+            <TextView
+                android:id="@+id/nearbyPropertiesTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nearby Properties"
+                android:textSize="@dimen/_16sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                app:layout_constraintTop_toBottomOf="@+id/searchLocationET"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/propertiesAroundLocationTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Properties Around Your Location"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:textColor="@color/white_Red7"
+                android:layout_marginTop="@dimen/_3sdp"
+                app:layout_constraintTop_toBottomOf="@+id/nearbyPropertiesTV"
+                app:layout_constraintStart_toStartOf="@+id/nearbyPropertiesTV"
+                />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/mapIV"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_240sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:scaleType="fitXY"
+                android:layout_marginHorizontal="@dimen/_18sdp"
+                android:src="@drawable/ic_image_dummy_map"
+                app:layout_constraintTop_toBottomOf="@+id/propertiesAroundLocationTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:shapeAppearanceOverlay="@style/RoundedImageView8"
+                />
+
+            <TextView
+                android:id="@+id/comingSoonPropertiesTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Coming Soon Properties"
+                android:textSize="@dimen/_16sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                app:layout_constraintTop_toBottomOf="@+id/mapIV"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/comingSoonPropertiesViewAllTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="View All"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:textColor="@color/light_sky_color"
+                android:paddingVertical="@dimen/_3sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                app:layout_constraintBottom_toBottomOf="@+id/comingSoonPropertiesTV"
+                app:layout_constraintTop_toTopOf="@+id/comingSoonPropertiesTV"
+                app:layout_constraintEnd_toEndOf="@+id/searchLocationET"
+                />
+
+            <TextView
+                android:id="@+id/propertiesNotAssignedYetTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Properties not assigned yet!"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:textColor="@color/white_Red7"
+                android:layout_marginTop="@dimen/_3sdp"
+                app:layout_constraintTop_toBottomOf="@+id/comingSoonPropertiesTV"
+                app:layout_constraintStart_toStartOf="@+id/nearbyPropertiesTV"
+                />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/comingSoonPropertyRV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                tools:listitem="@layout/item_property_assign_list"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:clipToPadding="false"
+                app:layout_constraintTop_toBottomOf="@+id/propertiesNotAssignedYetTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white_Red11"
+                android:paddingVertical="@dimen/_10sdp"
+                app:layout_constraintVertical_bias="0"
+                android:layout_marginBottom="@dimen/_12sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/comingSoonPropertyRV">
+
+
+                <TextView
+                    android:id="@+id/newLeadsTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="New Leads"
+                    android:textSize="@dimen/_16sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:textColor="@color/black"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:layout_marginStart="@dimen/_18sdp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    />
+
+                <TextView
+                    android:id="@+id/newLeadsViewAllTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="View All"
+                    android:textSize="@dimen/_11sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:textColor="@color/light_sky_color"
+                    android:layout_marginStart="@dimen/_18sdp"
+                    android:layout_marginEnd="@dimen/_13sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/newLeadsTV"
+                    app:layout_constraintTop_toTopOf="@+id/newLeadsTV"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    />
+
+                <TextView
+                    android:id="@+id/curatedToSuitYourPropertyGoalTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Curated to suit your property goals"
+                    android:textSize="@dimen/_11sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:textColor="@color/white_Red7"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/newLeadsTV"
+                    app:layout_constraintStart_toStartOf="@+id/newLeadsTV"
+                    />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/propertyRV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    tools:listitem="@layout/item_show_property_list"
+                    android:layout_marginTop="@dimen/_13sdp"
+                    app:layout_constraintTop_toBottomOf="@+id/curatedToSuitYourPropertyGoalTV"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/askViaCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_6sdp"
+        android:background="@drawable/bg_ask_via"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+
+        <ImageView
+            android:id="@+id/askViaIV"
+            android:layout_width="@dimen/_19sdp"
+            android:layout_height="@dimen/_19sdp"
+            android:src="@drawable/ic_ask_via"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/askViaTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ask Vio"
+            android:fontFamily="@font/proxima_nova_medium"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="italic"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            app:layout_constraintTop_toTopOf="@+id/askViaIV"
+            app:layout_constraintBottom_toBottomOf="@+id/askViaIV"
+            app:layout_constraintStart_toEndOf="@+id/askViaIV"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

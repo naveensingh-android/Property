@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_textview"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/addResponseTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:text="Add Response"
+        android:textColor="@color/black"
+        android:textSize="17sp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintBottom_toBottomOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/cancelIV" />
+
+    <ImageView
+        android:id="@+id/cancelIV"
+        android:layout_width="@dimen/_12sdp"
+        android:layout_height="@dimen/_12sdp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:src="@drawable/ic_cancel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/messageET"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_90sdp"
+        android:background="@drawable/bg_white_rounded"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:gravity="top"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp"
+        android:hint="Type..."
+        android:textColorHint="@color/white_red1"
+        android:fontFamily="@font/pop_regular"
+        android:paddingVertical="@dimen/_8sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="@+id/addResponseTV"
+        app:layout_constraintTop_toBottomOf="@id/addResponseTV" />
+
+
+    <TextView
+        android:id="@+id/saveTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_33sdp"
+        android:background="@drawable/bg_light_sky"
+        android:elevation="@dimen/_4sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:gravity="center"
+        android:paddingVertical="@dimen/_12sdp"
+        android:text="Save"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13sdp"
+        android:layout_marginBottom="@dimen/_4sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/messageET" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

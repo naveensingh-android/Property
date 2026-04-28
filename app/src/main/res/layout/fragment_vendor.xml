@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.fragment.bottomTabs.VendorFragment">
+
+    <TextView
+        android:id="@+id/TitleTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="@dimen/_25sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:text="Vendor"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/sentRequestTab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:gravity="center"
+        android:paddingVertical="12dp"
+        android:text="Sent Requests"
+        android:textColor="@color/light_sky_color"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@+id/activeTab"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="@+id/TitleTV"
+        app:layout_constraintTop_toBottomOf="@+id/TitleTV" />
+
+    <View
+        android:id="@+id/indicatorSent"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@color/light_sky_color"
+        app:layout_constraintBottom_toBottomOf="@+id/sentRequestTab"
+        app:layout_constraintEnd_toEndOf="@+id/sentRequestTab"
+        app:layout_constraintStart_toStartOf="@+id/sentRequestTab"
+        app:layout_constraintWidth_percent="0.22" />
+
+    <TextView
+        android:id="@+id/activeTab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:gravity="center"
+        android:paddingVertical="12dp"
+        android:text="Active"
+        android:textColor="@color/light_sky_color"
+        android:textSize="14sp"
+        android:paddingHorizontal="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_15sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/sentRequestTab"
+        app:layout_constraintStart_toEndOf="@+id/sentRequestTab"
+        app:layout_constraintTop_toTopOf="@+id/sentRequestTab" />
+
+    <View
+        android:id="@+id/indicatorDead"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="@color/light_sky_color"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@+id/activeTab"
+        app:layout_constraintEnd_toEndOf="@+id/activeTab"
+        app:layout_constraintStart_toStartOf="@+id/activeTab"
+        app:layout_constraintWidth_percent="0.1" />
+
+    <TextView
+        android:id="@+id/closedTab"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:gravity="center"
+        android:paddingVertical="12dp"
+        android:text="Closed"
+        android:textColor="@color/light_sky_color"
+        android:paddingHorizontal="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/activeTab"
+        app:layout_constraintStart_toEndOf="@+id/activeTab"
+        app:layout_constraintTop_toTopOf="@+id/activeTab" />
+
+    <View
+        android:id="@+id/indicatorCompleted"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:visibility="invisible"
+        android:background="@color/light_sky_color"
+        app:layout_constraintBottom_toBottomOf="@+id/closedTab"
+        app:layout_constraintEnd_toEndOf="@+id/closedTab"
+        app:layout_constraintStart_toStartOf="@+id/closedTab"
+        app:layout_constraintWidth_percent="0.13" />
+
+    <View
+        android:id="@+id/bottomLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E0E0E0"
+        app:layout_constraintTop_toBottomOf="@+id/closedTab" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/vendorRequestsRV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@+id/bottomLine"
+        tools:listitem="@layout/item_vendor_list" />
+
+    <ImageView
+        android:id="@+id/addButtonIV"
+        android:layout_width="@dimen/_50sdp"
+        android:layout_height="@dimen/_50sdp"
+        android:src="@drawable/ic_plus_button"
+        android:elevation="@dimen/_3sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_9sdp"
+        app:layout_constraintBottom_toTopOf="@+id/askViaCL"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/askViaCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_6sdp"
+        android:background="@drawable/bg_ask_via"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+
+        <ImageView
+            android:id="@+id/askViaIV"
+            android:layout_width="@dimen/_19sdp"
+            android:layout_height="@dimen/_19sdp"
+            android:src="@drawable/ic_ask_via"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/askViaTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ask Vio"
+            android:fontFamily="@font/proxima_nova_medium"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="italic"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            app:layout_constraintTop_toTopOf="@+id/askViaIV"
+            app:layout_constraintBottom_toBottomOf="@+id/askViaIV"
+            app:layout_constraintStart_toEndOf="@+id/askViaIV"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

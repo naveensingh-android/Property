@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/_5sdp"
+    android:layout_marginBottom="@dimen/_6sdp"
+    android:layout_marginHorizontal="@dimen/_13sdp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/profileIV"
+        android:layout_width="57dp"
+        android:layout_height="57dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/dummy_commentone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/circleImageView" />
+
+    <TextView
+        android:id="@+id/nameTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Emma Davis"
+        android:textSize="@dimen/_11sdp"
+        android:textColor="@color/black"
+        android:includeFontPadding="false"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/pop_medium"
+        android:layout_marginStart="@dimen/_10sdp"
+        app:layout_constraintStart_toEndOf="@+id/profileIV"
+        app:layout_constraintTop_toTopOf="@+id/profileIV"
+        />
+
+
+    <TextView
+        android:id="@+id/ownerBuyerAdminTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="(Admin)"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/white_Red10"
+        android:includeFontPadding="false"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:fontFamily="@font/pop_semibold"
+        android:layout_marginStart="@dimen/_1sdp"
+        app:layout_constraintStart_toEndOf="@+id/nameTV"
+        app:layout_constraintTop_toTopOf="@+id/nameTV"
+        app:layout_constraintBottom_toBottomOf="@+id/nameTV"
+        />
+
+    <TextView
+        android:id="@+id/descriptionTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_1sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:text="Please confirm the meeting time."
+        android:textColor="@color/white_blue14"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="@dimen/_11sdp"
+        app:layout_constraintEnd_toStartOf="@+id/notificationNumberTV"
+        app:layout_constraintStart_toEndOf="@+id/profileIV"
+        app:layout_constraintTop_toBottomOf="@+id/nameTV" />
+
+    <TextView
+        android:id="@+id/timeTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textSize="@dimen/_9sdp"
+        android:text="10:15 AM"
+        android:fontFamily="@font/pop_regular"
+        android:textColor="@color/white_Red12"
+        app:layout_constraintTop_toTopOf="@+id/nameTV"
+        app:layout_constraintBottom_toBottomOf="@+id/nameTV"
+        />
+    <TextView
+        android:id="@+id/notificationNumberTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/badge_background"
+        android:backgroundTint="@color/light_sky_color"
+        android:text="1"
+        android:paddingHorizontal="8dp"
+        android:textColor="@android:color/white"
+        android:textSize="@dimen/_9sdp"
+        android:gravity="center"
+        android:fontFamily="@font/pop_regular"
+        android:layout_marginEnd="@dimen/_3sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/descriptionTV"
+        app:layout_constraintTop_toTopOf="@+id/descriptionTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+</androidx.constraintlayout.widget.ConstraintLayout>
