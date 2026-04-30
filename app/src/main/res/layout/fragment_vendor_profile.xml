@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    tools:context=".ui.fragment.vendorFlow.VendorProfileFragment">
+
+
+    <ImageView
+        android:id="@+id/bgProfile"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_124sdp"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_bg_profile"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="-75dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/bgProfile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/profileCV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/_16sdp"
+                android:elevation="@dimen/_2sdp"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_15sdp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/userAvatarIV"
+                        android:layout_width="@dimen/_70sdp"
+                        android:layout_height="@dimen/_70sdp"
+                        android:scaleType="centerCrop"
+                        android:layout_marginStart="@dimen/_1sdp"
+                        android:src="@drawable/dummy_profile"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:shapeAppearanceOverlay="@style/circleImageView"
+                        app:strokeColor="@color/white"
+                        app:strokeWidth="2dp" />
+
+                    <TextView
+                        android:id="@+id/userNameTV"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:fontFamily="@font/proxima_nova_semibold"
+                        android:text="Jules Boutin"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_9sdp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        app:layout_constraintEnd_toStartOf="@+id/editProfileTV"
+                        app:layout_constraintStart_toEndOf="@+id/userAvatarIV"
+                        app:layout_constraintTop_toTopOf="@+id/userAvatarIV" />
+
+                    <TextView
+                        android:id="@+id/experienceTV"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/proxima_nova_regular"
+                        android:text="5 Year Experience | Sales"
+                        android:textColor="@color/white_Red10"
+                        android:textSize="@dimen/_12sdp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/userNameTV"
+                        app:layout_constraintTop_toBottomOf="@+id/userNameTV" />
+
+                    <RatingBar
+                        android:id="@+id/ratingBar"
+                        style="@style/Widget.AppCompat.RatingBar.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:numStars="5"
+                        android:stepSize="1.0"
+                        android:rating="5"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:isIndicator="false"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginStart="4dp"
+                        app:layout_constraintStart_toStartOf="@id/userNameTV"
+                        app:layout_constraintTop_toBottomOf="@id/experienceTV" />
+
+                    <TextView
+                        android:id="@+id/reviewsCountTV"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/proxima_nova_regular"
+                        android:text="50 Reviews"
+                        android:textColor="@color/white_Red10"
+                        android:textSize="@dimen/_12sdp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/ratingBar"
+                        app:layout_constraintBottom_toBottomOf="@+id/ratingBar"
+                        app:layout_constraintTop_toTopOf="@+id/ratingBar" />
+
+
+                    <TextView
+                        android:id="@+id/editProfileTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/proxima_nova_medium"
+                        android:text="Edit Profile"
+                        android:textColor="@color/light_sky_color"
+                        android:textSize="@dimen/_11sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="@+id/userNameTV"
+                        app:layout_constraintTop_toTopOf="@+id/userNameTV" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/progressCV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardElevation="@dimen/_2sdp"
+                app:layout_constraintTop_toBottomOf="@+id/profileCV">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_12sdp">
+
+                    <FrameLayout
+                        android:id="@+id/progressFrame"
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ProgressBar
+                            android:id="@+id/profileProgressBar"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:indeterminate="false"
+                            android:max="100"
+                            android:progress="60"
+                            android:progressDrawable="@drawable/circular_progress_bar" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/proxima_nova_semibold"
+                            android:text="60%"
+                            android:layout_marginStart="@dimen/_1sdp"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_12sdp" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/completeTitleTV"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:fontFamily="@font/proxima_nova_semibold"
+                        android:text="Complete Your Profile"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintEnd_toStartOf="@+id/arrowIV"
+                        app:layout_constraintStart_toEndOf="@+id/progressFrame"
+                        app:layout_constraintTop_toTopOf="@+id/progressFrame" />
+
+                    <TextView
+                        android:id="@+id/completeDescTV"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:fontFamily="@font/proxima_nova_regular"
+                        android:text="Finish setting up your profile to improve visibility and trust."
+                        android:textColor="#5A6372"
+                        android:textSize="@dimen/_10sdp"
+                        app:layout_constraintEnd_toStartOf="@+id/arrowIV"
+                        app:layout_constraintStart_toStartOf="@+id/completeTitleTV"
+                        app:layout_constraintTop_toBottomOf="@+id/completeTitleTV" />
+
+                    <ImageView
+                        android:id="@+id/arrowIV"
+                        android:layout_width="@dimen/_10sdp"
+                        android:layout_height="@dimen/_10sdp"
+                        android:src="@drawable/ic_arrow_right"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/black" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/progressCV"
+                />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/manageSubscriptionCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view"
+                >
+
+                <ImageView
+                    android:id="@+id/manageSubscriptionIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_manage_subscription"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    />
+
+                <TextView
+                    android:id="@+id/manageSubscriptionTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Manage Subscription"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/manageSubscriptionIV"
+                    app:layout_constraintTop_toTopOf="@+id/manageSubscriptionIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/manageSubscriptionIV"
+                    />
+
+                <ImageView
+                    android:id="@+id/manageSubscriptionRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/manageSubscriptionIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/manageSubscriptionIV"
+                    />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/manageSubscriptionCL"
+                />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/changePasswordCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view1">
+
+                <ImageView
+                    android:id="@+id/changePasswordIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_change_password"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/changePasswordTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Change Password"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/changePasswordIV"
+                    app:layout_constraintTop_toTopOf="@+id/changePasswordIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/changePasswordIV" />
+
+                <ImageView
+                    android:id="@+id/changePasswordRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/changePasswordIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/changePasswordIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/changePasswordCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/contactUsCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view2">
+
+                <ImageView
+                    android:id="@+id/contactUsIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_contact_us"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/contactUsTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Contact Us"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/contactUsIV"
+                    app:layout_constraintTop_toTopOf="@+id/contactUsIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/contactUsIV" />
+
+                <ImageView
+                    android:id="@+id/contactUsRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/contactUsIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/contactUsIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view3"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/contactUsCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/aboutUsCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view3">
+
+                <ImageView
+                    android:id="@+id/aboutUsIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_about_us_img"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/aboutUsTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="About Us"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/aboutUsIV"
+                    app:layout_constraintTop_toTopOf="@+id/aboutUsIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/aboutUsIV" />
+
+                <ImageView
+                    android:id="@+id/aboutUsRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/aboutUsIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/aboutUsIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view4"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/aboutUsCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/termsConditionCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view4">
+
+                <ImageView
+                    android:id="@+id/termsConditionIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_terms_condition"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/termsConditionTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Terms &amp; Conditions"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/termsConditionIV"
+                    app:layout_constraintTop_toTopOf="@+id/termsConditionIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/termsConditionIV" />
+
+                <ImageView
+                    android:id="@+id/termsConditionRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/termsConditionIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/termsConditionIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view5"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/termsConditionCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/privacyPolicyCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view5">
+
+                <ImageView
+                    android:id="@+id/privacyPolicyIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_privacy_policy"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/privacyPolicyTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Privacy Policy"
+                    android:textSize="@dimen/_13sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/privacyPolicyIV"
+                    app:layout_constraintTop_toTopOf="@+id/privacyPolicyIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/privacyPolicyIV" />
+
+                <ImageView
+                    android:id="@+id/privacyPolicyRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/privacyPolicyIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/privacyPolicyIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view6"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/privacyPolicyCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/deleteAccountCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view6">
+
+                <ImageView
+                    android:id="@+id/deleteAccountIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_delete_account"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/deleteAccountTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Delete Account"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/deleteAccountIV"
+                    app:layout_constraintTop_toTopOf="@+id/deleteAccountIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/deleteAccountIV" />
+
+                <ImageView
+                    android:id="@+id/deleteAccountRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/deleteAccountIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/deleteAccountIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view7"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/deleteAccountCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/logoutCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintTop_toBottomOf="@+id/view7">
+
+                <ImageView
+                    android:id="@+id/logoutIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_logout_img"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/logoutTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Logout"
+                    android:textSize="@dimen/_14sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/logoutIV"
+                    app:layout_constraintTop_toTopOf="@+id/logoutIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/logoutIV" />
+
+                <ImageView
+                    android:id="@+id/logoutRightIV"
+                    android:layout_width="@dimen/_11sdp"
+                    android:layout_height="@dimen/_11sdp"
+                    android:src="@drawable/ic_right_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintTop_toTopOf="@+id/logoutIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/logoutIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view0"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/logoutCL"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/askViaCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_6sdp"
+        android:background="@drawable/bg_ask_via"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+
+        <ImageView
+            android:id="@+id/askViaIV"
+            android:layout_width="@dimen/_19sdp"
+            android:layout_height="@dimen/_19sdp"
+            android:src="@drawable/ic_ask_via"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/askViaTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ask Vio"
+            android:fontFamily="@font/proxima_nova_medium"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="italic"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            app:layout_constraintTop_toTopOf="@+id/askViaIV"
+            app:layout_constraintBottom_toBottomOf="@+id/askViaIV"
+            app:layout_constraintStart_toEndOf="@+id/askViaIV"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

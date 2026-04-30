@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.activities.DetailActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/_20sdp">
+
+            <ImageView
+                android:id="@+id/serviceImageIV"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_220sdp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_clean_image"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/backIV"
+                android:layout_width="@dimen/_32sdp"
+                android:layout_height="@dimen/_32sdp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_32sdp"
+                android:src="@drawable/ic_back_circular"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/imageCountTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:background="@drawable/bg_white_rounded_badge"
+                android:drawablePadding="4dp"
+                android:paddingStart="31dp"
+                android:paddingEnd="8dp"
+                android:paddingVertical="4dp"
+                android:text="3+"
+                android:textColor="@color/light_sky_color"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@+id/serviceImageIV"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <ImageView
+                android:id="@+id/imageIconIV"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/ic_blue_image_icon"
+                android:layout_marginStart="@dimen/_8sdp"
+                app:layout_constraintStart_toStartOf="@+id/imageCountTV"
+                app:layout_constraintTop_toTopOf="@+id/imageCountTV"
+                app:layout_constraintBottom_toBottomOf="@+id/imageCountTV"
+                />
+
+            <TextView
+                android:id="@+id/serviceTitleTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Deep Home Cleaning"
+                android:textColor="@color/black"
+                android:textSize="22sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/serviceImageIV" />
+
+            <TextView
+                android:id="@+id/bookingDateLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Booking Date: "
+                android:textColor="@color/white_Red12"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="@+id/serviceTitleTV"
+                app:layout_constraintTop_toBottomOf="@+id/serviceTitleTV" />
+
+            <TextView
+                android:id="@+id/bookingDateTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="May 24, 2025, 10:30 AM"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintBottom_toBottomOf="@+id/bookingDateLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/bookingDateLabel"
+                app:layout_constraintTop_toTopOf="@+id/bookingDateLabel" />
+
+            <TextView
+                android:id="@+id/descriptionTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:lineSpacingExtra="4dp"
+                android:text="AC hasn't been cooling properly and it's making a slight noise. It hasn't been serviced in over a year. Please check the gas level, clean the filters, and do a full maint... Read More"
+                android:textColor="@color/white_blue14"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="@+id/imageCountTV"
+                app:layout_constraintStart_toStartOf="@+id/bookingDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/bookingDateLabel" />
+
+            <View
+                android:id="@+id/divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginTop="20dp"
+                android:background="@color/white_Red14"
+                app:layout_constraintTop_toBottomOf="@+id/descriptionTV" />
+
+            <TextView
+                android:id="@+id/customerInfoTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Customer Information"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/divider"
+                app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+            <TextView
+                android:id="@+id/nameLabel"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Name:"
+                android:textColor="@color/white_blue14"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="@+id/customerInfoTitle"
+                app:layout_constraintTop_toBottomOf="@+id/customerInfoTitle" />
+
+            <TextView
+                android:id="@+id/customerNameTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_medium"
+                android:text="Jules Boutin"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintBottom_toBottomOf="@+id/nameLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/nameLabel"
+                app:layout_constraintTop_toTopOf="@+id/nameLabel" />
+
+            <TextView
+                android:id="@+id/emailLabel"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Email:"
+                android:textColor="@color/white_blue14"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="@+id/nameLabel"
+                app:layout_constraintTop_toBottomOf="@+id/nameLabel" />
+
+            <TextView
+                android:id="@+id/customerEmailTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_medium"
+                android:text="jules.boutin@gmail.com"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintBottom_toBottomOf="@+id/emailLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/emailLabel"
+                app:layout_constraintTop_toTopOf="@+id/emailLabel" />
+
+            <TextView
+                android:id="@+id/phoneLabel"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Phone Number:"
+                android:textColor="@color/white_blue14"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="@+id/emailLabel"
+                app:layout_constraintTop_toBottomOf="@+id/emailLabel" />
+
+            <TextView
+                android:id="@+id/customerPhoneTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_medium"
+                android:text="+1 555 432 9876"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintBottom_toBottomOf="@+id/phoneLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/phoneLabel"
+                app:layout_constraintTop_toTopOf="@+id/phoneLabel" />
+
+            <TextView
+                android:id="@+id/contactMethodLabel"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Contact Method:"
+                android:textColor="@color/white_blue14"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="@+id/phoneLabel"
+                app:layout_constraintTop_toBottomOf="@+id/phoneLabel" />
+
+            <TextView
+                android:id="@+id/contactMethodTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_medium"
+                android:text="Call / SMS"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintBottom_toBottomOf="@+id/contactMethodLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/contactMethodLabel"
+                app:layout_constraintTop_toTopOf="@+id/contactMethodLabel" />
+
+            <View
+                android:id="@+id/divider1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginTop="20dp"
+                android:background="@color/white_Red14"
+                app:layout_constraintTop_toBottomOf="@+id/contactMethodTV" />
+
+            <TextView
+                android:id="@+id/locationTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Location"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="@+id/divider"
+                app:layout_constraintTop_toBottomOf="@+id/divider1" />
+
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/mapIV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_140sdp"
+                android:scaleType="fitXY"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:src="@drawable/ic_location_dummy_img"
+                app:layout_constraintStart_toStartOf="@+id/divider"
+                app:layout_constraintEnd_toEndOf="@+id/divider"
+                app:layout_constraintTop_toBottomOf="@+id/locationTitle"
+                app:shapeAppearanceOverlay="@style/MapRoundedImage"
+                />
+
+
+            <TextView
+                android:id="@+id/locationNameTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_medium"
+                android:text="Queens, New York"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginTop="@dimen/_13sdp"
+                app:layout_constraintStart_toStartOf="@+id/emailLabel"
+                app:layout_constraintTop_toBottomOf="@+id/mapIV" />
+
+            <View
+                android:id="@+id/divider2"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/_15sdp"
+                android:layout_marginTop="20dp"
+                android:background="@color/white_Red14"
+                app:layout_constraintTop_toBottomOf="@+id/locationNameTV" />
+
+
+            <TextView
+                android:id="@+id/cancelRequestTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_light_sky"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:text="Cancel Request"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_33sdp"
+                android:elevation="@dimen/_3sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintVertical_bias="0"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:layout_marginBottom="@dimen/_13sdp"
+                app:layout_constraintTop_toBottomOf="@+id/divider2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

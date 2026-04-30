@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_223sdp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_2sdp"
+    android:layout_marginStart="@dimen/_15sdp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/_20sdp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/propertyImageIV"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_250sdp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_bg_property"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:shapeAppearanceOverlay="@style/RoundedImageView16" />
+
+    <TextView
+        android:id="@+id/comingSoonTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:background="@drawable/bg_coming_soon"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:paddingHorizontal="@dimen/_12sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:text="Coming Soon"
+        android:textColor="#00CED1"
+        android:textSize="@dimen/_10sdp"
+        app:layout_constraintStart_toStartOf="@+id/propertyImageIV"
+        app:layout_constraintTop_toTopOf="@+id/propertyImageIV" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/infoCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:layout_marginTop="-80dp"
+        app:cardCornerRadius="@dimen/_14sdp"
+        app:cardElevation="@dimen/_6sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/propertyImageIV">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/propertyTitleTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="221 Douglas"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp" />
+
+            <TextView
+                android:id="@+id/locationNameTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Staten Island, New York"
+                android:textColor="@color/white_Red7"
+                android:textSize="@dimen/_12sdp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/priceTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="$3,995"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14sdp"
+                android:visibility="gone" />
+
+
+            <TextView
+                android:id="@+id/viewMoreBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_30sdp"
+                android:layout_marginTop="@dimen/_21sdp"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:background="@drawable/bg_view_more_btn"
+                android:elevation="@dimen/_4sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_10sdp"
+                android:text="View More"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11sdp" />
+
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

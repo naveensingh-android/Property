@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/checkIV"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:src="@drawable/ic_unselected_checkbox"
+        android:contentDescription="checkbox"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <TextView
+        android:id="@+id/featureTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="High-Speed Internet"
+        android:textSize="14sp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textColor="@color/black"
+        android:layout_marginStart="12dp"
+        app:layout_constraintStart_toEndOf="@id/checkIV"
+        app:layout_constraintTop_toTopOf="@id/checkIV"
+        app:layout_constraintBottom_toBottomOf="@id/checkIV"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

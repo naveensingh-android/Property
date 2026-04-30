@@ -1,0 +1,130 @@
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_11sdp"
+    app:cardElevation="@dimen/_3sdp"
+    app:cardCornerRadius="@dimen/_21sdp"
+    android:layout_marginHorizontal="@dimen/_14sdp"
+    app:cardBackgroundColor="@color/white">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_11sdp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/propertyIV"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_170sdp"
+            android:scaleType="centerCrop"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_property_im"
+            app:shapeAppearanceOverlay="@style/UpperImageCurve1"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <ImageView
+            android:id="@+id/greyIV"
+            android:layout_width="@dimen/_5sdp"
+            android:layout_height="@dimen/_5sdp"
+            android:src="@drawable/ic_grey_ellipse"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginStart="@dimen/_17sdp"
+            app:layout_constraintTop_toBottomOf="@+id/propertyIV"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/forSellTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="For Sale"
+            android:textSize="@dimen/_12sdp"
+            android:textColor="@color/white_Red10"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            app:layout_constraintTop_toTopOf="@+id/greyIV"
+            app:layout_constraintBottom_toBottomOf="@+id/greyIV"
+            app:layout_constraintStart_toEndOf="@+id/greyIV"
+            />
+
+        <ImageView
+            android:id="@+id/grey1IV"
+            android:layout_width="@dimen/_5sdp"
+            android:layout_height="@dimen/_5sdp"
+            android:src="@drawable/ic_grey_ellipse"
+            android:layout_marginStart="@dimen/_14sdp"
+            app:layout_constraintTop_toTopOf="@+id/forSellTV"
+            app:layout_constraintBottom_toBottomOf="@+id/forSellTV"
+            app:layout_constraintStart_toEndOf="@+id/forSellTV"
+            />
+
+        <TextView
+            android:id="@+id/squareTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:text="2400 sq. ft"
+            android:textColor="@color/white_Red10"
+            android:textSize="@dimen/_12sdp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginEnd="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/grey1IV"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/grey1IV"
+            app:layout_constraintTop_toTopOf="@+id/grey1IV" />
+
+        <TextView
+            android:id="@+id/propertyNameTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:fontFamily="@font/proxima_nova_medium"
+            android:text="Modern Loft"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginEnd="@dimen/_10sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/greyIV"
+            app:layout_constraintTop_toBottomOf="@+id/greyIV" />
+
+        <TextView
+            android:id="@+id/propertyLocationTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:text="Brooklyn, New York"
+            android:textColor="@color/white_Red12"
+            android:textSize="@dimen/_12sdp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginEnd="@dimen/_10sdp"
+            app:layout_constraintEnd_toStartOf="@+id/propertyPriceTV"
+            app:layout_constraintStart_toStartOf="@+id/propertyNameTV"
+            app:layout_constraintTop_toBottomOf="@+id/propertyNameTV" />
+
+
+        <TextView
+            android:id="@+id/propertyPriceTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$3,750"
+            android:textSize="@dimen/_16sdp"
+            android:textColor="@color/light_sky_color"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintBottom_toBottomOf="@+id/propertyLocationTV"
+            app:layout_constraintTop_toTopOf="@+id/propertyLocationTV"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

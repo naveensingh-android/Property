@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ic_bg_property_clear"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.activities.vendorFlow.VendorSignUpSubscriptionPlanActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_14sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/propertyLogoIV"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_62sdp"
+                android:layout_marginTop="@dimen/_23sdp"
+                android:layout_marginHorizontal="@dimen/_65sdp"
+                android:src="@drawable/ic_logo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/signUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sign Up"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/propertyLogoIV"
+                app:layout_constraintEnd_toEndOf="@+id/propertyLogoIV"
+                app:layout_constraintStart_toStartOf="@+id/propertyLogoIV"
+                />
+
+            <LinearLayout
+                android:id="@+id/stepLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:layout_constraintTop_toBottomOf="@id/signUp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/stepOneTV"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_step_active"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+                <View
+                    android:id="@+id/lineOne"
+                    android:layout_width="47dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_line_active"
+                    android:layout_gravity="center_vertical"/>
+
+                <TextView
+                    android:id="@+id/stepTwoTV"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_step_active"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+                <View
+                    android:id="@+id/lineTwo"
+                    android:layout_width="47dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_line_active"
+                    android:layout_gravity="center_vertical"/>
+
+                <TextView
+                    android:id="@+id/stepThreeTV"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_step_active"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/chooseSubscriptionPlanTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Choose Subscription Plan"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/stepLayout"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/subsPlanCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#33FAF5F5"
+                app:cardBackgroundColor="#CC3E3D3D"
+                app:layout_constraintTop_toBottomOf="@+id/chooseSubscriptionPlanTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/subsPlanCL"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/_15sdp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/freePlanCL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="@dimen/_7sdp"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageView
+                            android:id="@+id/freeCheckIV"
+                            android:layout_width="@dimen/_19sdp"
+                            android:layout_height="@dimen/_19sdp"
+                            android:src="@drawable/ic_circle_unselected"
+                            android:layout_marginStart="@dimen/_17sdp"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:id="@+id/free"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Free Plan"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            android:fontFamily="@font/proxima_nova_regular"
+                            android:layout_marginStart="@dimen/_14sdp"
+                            app:layout_constraintStart_toEndOf="@id/freeCheckIV"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/freeDescTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="View Only"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            app:layout_constraintStart_toStartOf="@id/free"
+                            app:layout_constraintTop_toBottomOf="@id/free" />
+
+                        <TextView
+                            android:id="@+id/freeTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="$0"
+                            android:layout_marginBottom="@dimen/_5sdp"
+                            android:textColor="@android:color/white"
+                            android:fontFamily="@font/proxima_nova_semibold"
+                            android:textSize="17sp"
+                            android:layout_marginEnd="@dimen/_17sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:id="@+id/divider1"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        android:background="@drawable/bg_divider"
+                        app:layout_constraintTop_toBottomOf="@id/freePlanCL"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/monthlyPlanCL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        app:layout_constraintTop_toBottomOf="@+id/divider1">
+
+                        <ImageView
+                            android:id="@+id/monthlyPlanIV"
+                            android:layout_width="@dimen/_19sdp"
+                            android:layout_height="@dimen/_19sdp"
+                            android:src="@drawable/ic_circle_selected"
+                            android:layout_marginStart="@dimen/_17sdp"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:id="@+id/monthlyPlan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Paid Plan"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            android:layout_marginStart="@dimen/_14sdp"
+                            app:layout_constraintStart_toEndOf="@id/monthlyPlanIV"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/monthlyDescTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Access to 1 Area"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            app:layout_constraintStart_toStartOf="@id/monthlyPlan"
+                            app:layout_constraintTop_toBottomOf="@id/monthlyPlan" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/_9sdp"
+                            android:layout_marginEnd="@dimen/_17sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <TextView
+                                android:id="@+id/monthlyPlanTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$99"
+                                android:textColor="@android:color/white"
+                                android:fontFamily="@font/proxima_nova_semibold"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" / month"
+                                android:textColor="@android:color/white"
+                                android:fontFamily="@font/pop_regular"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:id="@+id/divider2"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        android:background="@drawable/bg_divider"
+                        app:layout_constraintTop_toBottomOf="@id/monthlyPlanCL"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/yearlyPlanCL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        android:paddingVertical="@dimen/_7sdp"
+                        app:layout_constraintTop_toBottomOf="@+id/divider2"
+                        tools:layout_editor_absoluteX="0dp">
+
+                        <ImageView
+                            android:id="@+id/yearlyPlanIV"
+                            android:layout_width="@dimen/_19sdp"
+                            android:layout_height="@dimen/_19sdp"
+                            android:layout_marginStart="@dimen/_17sdp"
+                            android:src="@drawable/ic_circle_unselected"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/yearlyPlan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_14sdp"
+                            android:text="Paid Plan"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            app:layout_constraintStart_toEndOf="@id/yearlyPlanIV"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/yearlyDescTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Access to 2 Areas"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            app:layout_constraintStart_toStartOf="@id/yearlyPlan"
+                            app:layout_constraintTop_toBottomOf="@id/yearlyPlan" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="@dimen/_17sdp"
+                            android:layout_marginBottom="@dimen/_9sdp"
+                            android:orientation="horizontal"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <TextView
+                                android:id="@+id/yearlyPlanTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/proxima_nova_semibold"
+                                android:text="$149"
+                                android:textColor="@android:color/white"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/pop_regular"
+                                android:text=" / month"
+                                android:textColor="@android:color/white"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <View
+                        android:id="@+id/divider3"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        android:background="@drawable/bg_divider"
+                        app:layout_constraintTop_toBottomOf="@id/yearlyPlanCL"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/proPlanCL"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="@dimen/_7sdp"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        app:layout_constraintTop_toBottomOf="@+id/divider3">
+
+                        <ImageView
+                            android:id="@+id/proPlanIV"
+                            android:layout_width="@dimen/_19sdp"
+                            android:layout_height="@dimen/_19sdp"
+                            android:src="@drawable/ic_circle_unselected"
+                            android:layout_marginStart="@dimen/_17sdp"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:id="@+id/proPlan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Paid Plan"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            android:layout_marginStart="@dimen/_14sdp"
+                            app:layout_constraintStart_toEndOf="@id/proPlanIV"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/proDescTV"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Access to More then 3 Areas"
+                            android:textColor="@color/white_Red8"
+                            android:textSize="13sp"
+                            app:layout_constraintStart_toStartOf="@id/proPlan"
+                            app:layout_constraintTop_toBottomOf="@id/proPlan" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="@dimen/_9sdp"
+                            android:layout_marginEnd="@dimen/_17sdp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <TextView
+                                android:id="@+id/proPlanTV"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$179"
+                                android:textColor="@android:color/white"
+                                android:fontFamily="@font/proxima_nova_semibold"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text=" / month"
+                                android:textColor="@android:color/white"
+                                android:fontFamily="@font/pop_regular"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/descriptionTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Payment will be charge to iTunes Account at confirmation of purchase \n \nSubscription automatically renews unless auto-renew is turned off at least 24-hours before the end of the current period  \n\n Account will be charged  for renewal within 24-hours prior to the end of the current period, and identify the cost of the renewal.  \n\n Subscription may be managed by the user and auto-renewal may be turned off by going to the user’s Account Settings after purchase."
+                android:textColor="@color/white"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginStart="@dimen/_17sdp"
+                android:layout_marginEnd="@dimen/_17sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/subsPlanCard" />
+
+
+            <TextView
+                android:id="@+id/signUpTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_light_sky"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:text="Sign Up"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_33sdp"
+                android:elevation="@dimen/_3sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:layout_marginBottom="@dimen/_13sdp"
+                app:layout_constraintTop_toBottomOf="@+id/descriptionTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/termsPrivacyTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Term of use  |  Privacy Policy"
+                android:textSize="@dimen/_12sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/signUpTV"
+                />
+
+            <ImageView
+                android:id="@+id/backIV"
+                android:layout_width="@dimen/_26sdp"
+                android:layout_height="@dimen/_26sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:src="@drawable/ic_white_back_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

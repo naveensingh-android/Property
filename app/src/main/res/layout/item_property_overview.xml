@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_190sdp"
+    android:layout_height="@dimen/_130sdp"
+    android:layout_marginEnd="@dimen/_8sdp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp">
+
+     <com.google.android.material.imageview.ShapeableImageView
+           android:id="@+id/innerIV"
+           android:layout_width="match_parent"
+           android:layout_height="match_parent"
+           app:shapeAppearanceOverlay="@style/RoundedImageView16"
+           android:scaleType="centerCrop"
+           android:src="@drawable/ic_dummy_property_im" />
+
+    </androidx.cardview.widget.CardView>

@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/ic_bg_property_clear">
+
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+
+            <ImageView
+                android:id="@+id/propertyLogoIV"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_62sdp"
+                android:layout_marginHorizontal="@dimen/_65sdp"
+                android:src="@drawable/ic_logo"
+                android:layout_marginTop="@dimen/_23sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/signUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sign Up"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/propertyLogoIV"
+                app:layout_constraintEnd_toEndOf="@+id/propertyLogoIV"
+                app:layout_constraintStart_toStartOf="@+id/propertyLogoIV"
+                />
+
+            <LinearLayout
+                android:id="@+id/stepLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_22sdp"
+                app:layout_constraintTop_toBottomOf="@id/signUp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/stepOneTV"
+                    android:layout_width="27dp"
+                    android:layout_height="27dp"
+                    android:background="@drawable/bg_step_active"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+                <View
+                    android:id="@+id/lineOne"
+                    android:layout_width="47dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_line_active"
+                    android:layout_gravity="center_vertical"/>
+
+                <TextView
+                    android:id="@+id/stepTwoTV"
+                    android:layout_width="27dp"
+                    android:layout_height="27dp"
+                    android:background="@drawable/bg_step_inactive"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="@color/white_Red4"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+                <View
+                    android:id="@+id/lineTwo"
+                    android:layout_width="47dp"
+                    android:layout_height="2dp"
+                    android:background="@drawable/bg_line_inactive"
+                    android:layout_gravity="center_vertical"/>
+
+                <TextView
+                    android:id="@+id/stepThreeTV"
+                    android:layout_width="27dp"
+                    android:layout_height="27dp"
+                    android:background="@drawable/bg_step_inactive"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#8C8C8C"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/proxima_nova_semibold"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/basicInfoTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Basic Info"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/stepLayout"
+                app:layout_constraintEnd_toEndOf="@+id/propertyLogoIV"
+                app:layout_constraintStart_toStartOf="@+id/propertyLogoIV"
+                />
+
+            <TextView
+                android:id="@+id/fullName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Full Name"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_31sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/basicInfoTV"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <EditText
+                android:id="@+id/fullNameET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_edit_text"
+                android:hint="Enter Full Name"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/fullName" />
+
+
+            <TextView
+                android:id="@+id/email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Email Address"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/fullNameET"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <EditText
+                android:id="@+id/emailET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_edit_text"
+                android:hint="Enter Email Address"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/email" />
+
+
+            <TextView
+                android:id="@+id/password"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Password"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/emailET"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <EditText
+                android:id="@+id/passwordET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_edit_text"
+                android:hint="Enter Password"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="15dp"
+                android:paddingEnd="45dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/password" />
+
+            <ImageView
+                android:id="@+id/passwordEyeIV"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:padding="@dimen/_5sdp"
+                android:src="@drawable/ic_hide"
+                app:layout_constraintBottom_toBottomOf="@+id/passwordET"
+                app:layout_constraintEnd_toEndOf="@+id/passwordET"
+                app:layout_constraintTop_toTopOf="@+id/passwordET" />
+
+            <TextView
+                android:id="@+id/confirmPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Confirm Password"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/passwordET"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <EditText
+                android:id="@+id/confirmPasswordET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_edit_text"
+                android:hint="Enter Confirm Password"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="15dp"
+                android:paddingEnd="45dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/confirmPassword" />
+
+            <ImageView
+                android:id="@+id/confirmPasswordEyeIV"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:padding="@dimen/_5sdp"
+                android:src="@drawable/ic_hide"
+                app:layout_constraintBottom_toBottomOf="@+id/confirmPasswordET"
+                app:layout_constraintEnd_toEndOf="@+id/confirmPasswordET"
+                app:layout_constraintTop_toTopOf="@+id/confirmPasswordET" />
+
+            <TextView
+                android:id="@+id/continueTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_light_sky"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:text="Continue"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_33sdp"
+                android:elevation="@dimen/_3sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:layout_marginBottom="@dimen/_13sdp"
+                app:layout_constraintTop_toBottomOf="@+id/confirmPasswordET"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/orTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_26sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Or"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_11sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/continueTV" />
+
+            <View
+                android:id="@+id/view1"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/red_white1"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                app:layout_constraintBottom_toBottomOf="@+id/orTV"
+                app:layout_constraintTop_toTopOf="@+id/orTV"
+                app:layout_constraintEnd_toStartOf="@+id/orTV"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <View
+                android:id="@+id/view3"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="@color/red_white1"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginStart="@dimen/_10sdp"
+                app:layout_constraintStart_toEndOf="@+id/orTV"
+                app:layout_constraintTop_toTopOf="@+id/orTV"
+                app:layout_constraintBottom_toBottomOf="@+id/orTV"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/continueWithGoogleCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_white"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_33sdp"
+                android:paddingVertical="@dimen/_13sdp"
+                app:layout_constraintTop_toBottomOf="@+id/orTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <ImageView
+                    android:id="@+id/googleIV"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:src="@drawable/ic_google"
+                    android:layout_marginStart="@dimen/_63sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+
+                <TextView
+                    android:id="@+id/continueWithGoogleTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Continue with Google"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    app:layout_constraintStart_toStartOf="@id/googleIV"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHorizontal_bias="0.3"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+            <TextView
+                android:id="@+id/accountTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Already have an account?"
+                android:textColor="@color/white_Red19"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintVertical_bias="0"
+                android:layout_marginEnd="@dimen/_3sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:layout_constraintTop_toBottomOf="@+id/continueWithGoogleCL"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/loginTV"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="@+id/continueWithGoogleCL" />
+
+            <TextView
+                android:id="@+id/loginTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Log In"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintTop_toTopOf="@+id/accountTV"
+                app:layout_constraintBottom_toBottomOf="@+id/accountTV"
+                app:layout_constraintEnd_toEndOf="@+id/continueWithGoogleCL"
+                app:layout_constraintStart_toEndOf="@+id/accountTV" />
+
+            <ImageView
+                android:id="@+id/backIV"
+                android:layout_width="@dimen/_26sdp"
+                android:layout_height="@dimen/_26sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:src="@drawable/ic_white_back_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginStart="@dimen/_12sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

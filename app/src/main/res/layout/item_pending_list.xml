@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_18sdp"
+    android:layout_marginBottom="@dimen/_16sdp"
+    app:cardCornerRadius="@dimen/_16sdp"
+    app:cardElevation="@dimen/_2sdp"
+    app:cardBackgroundColor="@color/white">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_16sdp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/userIV"
+            android:layout_width="@dimen/_42sdp"
+            android:layout_height="@dimen/_42sdp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/dummy_profile"
+            app:shapeAppearanceOverlay="@style/circleImageView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/userNameTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:includeFontPadding="false"
+            android:text="Alex Wilson"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/userIV"
+            app:layout_constraintTop_toTopOf="@id/userIV" />
+
+        <TextView
+            android:id="@+id/userContactTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="alex.wilson@gmail.com | +1 987 654 3210"
+            android:textColor="#757575"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/userNameTV"
+            app:layout_constraintTop_toBottomOf="@id/userNameTV" />
+
+        <TextView
+            android:id="@+id/tourDateLabelTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Tour Date Requested: "
+            android:textColor="#757575"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintStart_toStartOf="@id/userNameTV"
+            app:layout_constraintTop_toBottomOf="@id/userContactTV" />
+
+        <TextView
+            android:id="@+id/tourDateTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:includeFontPadding="false"
+            android:text="18 May 2025"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="@id/tourDateLabelTV"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tourDateLabelTV"
+            app:layout_constraintTop_toTopOf="@id/tourDateLabelTV" />
+
+        <TextView
+            android:id="@+id/requestedRoleTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Requested For Seller's Agent"
+            android:textColor="#757575"
+            android:textSize="@dimen/_10sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/userNameTV"
+            app:layout_constraintTop_toBottomOf="@id/tourDateLabelTV" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

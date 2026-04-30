@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/locationTV"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/_8sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/bg_location_item_selector"
+    android:clickable="true"
+    android:focusable="true"
+    android:fontFamily="@font/proxima_nova_medium"
+    android:includeFontPadding="false"
+    android:paddingHorizontal="@dimen/_14sdp"
+    android:paddingVertical="@dimen/_7sdp"
+    android:text="Balcony"
+    android:textColor="@color/black"
+    android:textSize="@dimen/_10sdp" />
