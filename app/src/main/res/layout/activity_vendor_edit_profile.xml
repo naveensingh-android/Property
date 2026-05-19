@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.activities.vendorFlow.VendorEditProfileActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintCL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="@dimen/_5sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIV"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:paddingVertical="@dimen/_2sdp"
+            android:src="@drawable/ic_black_back_icon"
+            android:layout_marginTop="@dimen/_36sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Edit Profile"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16sdp"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:includeFontPadding="false"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintTop_toTopOf="@id/backIV"
+            app:layout_constraintBottom_toBottomOf="@id/backIV"
+            app:layout_constraintStart_toEndOf="@id/backIV" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_20sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/constraintCL"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/profileIV"
+                android:layout_width="123dp"
+                android:layout_height="123dp"
+                android:padding="1dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/dummy_commentone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.498"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/circleImageView" />
+
+            <TextView
+                android:id="@+id/editProfileTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit Profile"
+                android:textColor="@color/light_sky_color"
+                android:textSize="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:paddingVertical="@dimen/_3sdp"
+                android:layout_marginStart="@dimen/_7sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/profileIV"
+                app:layout_constraintStart_toStartOf="parent" />
+
+
+            <TextView
+                android:id="@+id/basicInformationTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/basic_info"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white_Red10"
+                android:layout_marginTop="@dimen/_19sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/editProfileTV"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/fullName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Full Name"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/basicInformationTV"
+                app:layout_constraintStart_toStartOf="parent"
+                />
+
+
+            <EditText
+                android:id="@+id/fullNameET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textPersonName"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:hint="Enter Full Name"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/fullName" />
+
+            <TextView
+                android:id="@+id/emailTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Email"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/fullNameET" />
+
+            <EditText
+                android:id="@+id/emailET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:hint="Enter Email"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingVertical="@dimen/_15sdp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/emailTV" />
+
+            <TextView
+                android:id="@+id/professionalInfoTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Professional Info"
+                android:textSize="@dimen/_16sdp"
+                android:textColor="@color/white_Red10"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/emailET"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/businessNameTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Business Name"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@+id/professionalInfoTV"
+                app:layout_constraintStart_toStartOf="parent" />
+
+
+            <EditText
+                android:id="@+id/businessNameET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:hint="Enter Business Name"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="@dimen/_15sdp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/businessNameTV" />
+
+            <TextView
+                android:id="@+id/businessTypeTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Business Type"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/businessNameET" />
+
+            <EditText
+                android:id="@+id/businessTypeET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:hint="Electrician"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="@dimen/_15sdp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/businessTypeTV" />
+
+            <TextView
+                android:id="@+id/serviceAreaTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Service Area"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/businessTypeET" />
+
+            <TextView
+                android:id="@+id/serviceAreaSelectTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="@dimen/_15sdp"
+                android:text="Manhattan - Upper East Side..."
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/serviceAreaTV" />
+
+            <ImageView
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:src="@drawable/ic_down_icon"
+                android:layout_marginEnd="@dimen/_8sdp"
+                app:layout_constraintTop_toTopOf="@+id/serviceAreaSelectTV"
+                app:layout_constraintBottom_toBottomOf="@+id/serviceAreaSelectTV"
+                app:layout_constraintEnd_toEndOf="@+id/serviceAreaSelectTV"
+                />
+
+            <TextView
+                android:id="@+id/yearsInBusinessTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Years in Business"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/serviceAreaSelectTV" />
+
+            <EditText
+                android:id="@+id/yearsInBusinessET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_9sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:hint="Enter Year"
+                android:includeFontPadding="false"
+                android:inputType="number"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="@dimen/_15sdp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/yearsInBusinessTV" />
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/portfolioCV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_25sdp"
+                app:cardCornerRadius="@dimen/_10sdp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/yearsInBusinessET">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/_15sdp"
+                    android:paddingHorizontal="20dp">
+
+                    <TextView
+                        android:id="@+id/portfolioTitleTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/proxima_nova_semibold"
+                        android:text="Portfolio"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_14sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/portfolioSubTitleTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/proxima_nova_regular"
+                        android:text="Manage Images &amp; Videos"
+                        android:textColor="@color/white_red1"
+                        android:textSize="@dimen/_11sdp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/portfolioTitleTV" />
+
+                    <ImageView
+                        android:id="@+id/arrowIv"
+                        android:layout_width="@dimen/_12sdp"
+                        android:layout_height="@dimen/_12sdp"
+                        android:src="@drawable/ic_right_img"
+                        android:backgroundTint="#434343"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+
+            <TextView
+                android:id="@+id/saveTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_light_sky"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:text="Save"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_33sdp"
+                android:elevation="@dimen/_3sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:layout_marginBottom="@dimen/_13sdp"
+                app:layout_constraintVertical_bias="0"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/portfolioCV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

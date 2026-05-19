@@ -1,0 +1,14 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="ring" android:thickness="@dimen/_3sdp" android:useLevel="false">
+            <solid android:color="#F2F4F7" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <rotate android:fromDegrees="270" android:toDegrees="270">
+            <shape android:shape="ring" android:thickness="@dimen/_3sdp" android:useLevel="true">
+                <solid android:color="#00C4B4" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

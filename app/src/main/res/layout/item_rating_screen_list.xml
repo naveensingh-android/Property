@@ -1,0 +1,96 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_13sdp"
+    android:layout_marginBottom="@dimen/_11sdp"
+    android:layout_marginTop="@dimen/_2sdp"
+    android:background="@drawable/bg_cl_curve_one"
+    android:padding="@dimen/_16sdp"
+    app:cardCornerRadius="@dimen/_3sdp"
+    app:cardElevation="@dimen/_1sdp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/userIV"
+        android:layout_width="@dimen/_38sdp"
+        android:layout_height="@dimen/_38sdp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/dummy_profile"
+        app:shapeAppearanceOverlay="@style/squareImageView1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/userNameTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Emily Carter"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_13sdp"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/userIV"
+        android:layout_marginStart="@dimen/_12sdp"
+        app:layout_constraintTop_toTopOf="@id/userIV"
+        app:layout_constraintEnd_toStartOf="@id/userRatingTV"/>
+
+    <TextView
+        android:id="@+id/userRoleDateTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Buyer | May 18, 2025"
+        android:textColor="@color/white_Red12"
+        android:textSize="@dimen/_11sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/userNameTV"
+        app:layout_constraintTop_toBottomOf="@id/userNameTV"
+        app:layout_constraintEnd_toStartOf="@id/userRatingTV"/>
+
+    <TextView
+        android:id="@+id/userRatingTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4.5"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_11sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:paddingStart="@dimen/_4sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:background="@drawable/bg_rating_green"
+        android:includeFontPadding="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/userRoleDateTV"
+        app:layout_constraintTop_toTopOf="@id/userNameTV"/>
+
+    <ImageView
+        android:id="@+id/heartIV"
+        android:layout_width="@dimen/_11sdp"
+        android:layout_height="@dimen/_11sdp"
+        android:src="@drawable/ic_white_star"
+        android:layout_marginEnd="@dimen/_3sdp"
+        android:layout_marginBottom="@dimen/_1sdp"
+        app:layout_constraintEnd_toEndOf="@+id/userRatingTV"
+        app:layout_constraintTop_toTopOf="@+id/userRatingTV"
+        app:layout_constraintBottom_toBottomOf="@+id/userRatingTV" />
+
+    <TextView
+        android:id="@+id/userReviewDescTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="UrbanFix Masters installed new ceiling lights in my apartment. Arrived on time, worked cleanly, and made sure everything was working before leaving."
+        android:textColor="@color/white_Red10"
+        android:textSize="@dimen/_11sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:includeFontPadding="false"
+        android:maxLines="4"
+        android:ellipsize="end"
+        app:layout_constraintTop_toBottomOf="@id/userIV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

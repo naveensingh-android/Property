@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Property</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="don_t_have_an_account">Don’t have an account?</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="every_property_every_pro_one_app">Every Property. Every Pro. One App.</string>
+    <string name="the_smarter_way_to_buy_sell_renovate_and_connect_with_trusted_local_experts_all_in_one_place">The smarter way to buy, sell, renovate, and connect with trusted local experts — All in one place.</string>
+    <string name="log_in_2"> | Log In</string>
+    <string name="home">Home</string>
+    <string name="new_">New</string>
+    <string name="favorite">Favorite</string>
+    <string name="chat">Chat</string>
+    <string name="profile">Profile</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="search">Search</string>
+    <string name="basic_info">Basic Info</string>
+</resources>

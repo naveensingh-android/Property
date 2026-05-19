@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".ui.fragment.onboarding.OnboardingStep2Fragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+
+
+
+    <TextView
+        android:id="@+id/favoriteNeighborhoods"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="What are your favorite neighborhoods or zip codes to work in?"
+        android:textSize="@dimen/_17sdp"
+        android:textColor="@color/white"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <EditText
+        android:id="@+id/favoritesNeighborhoodET"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_19sdp"
+        android:layout_marginTop="@dimen/_17sdp"
+        android:background="@drawable/bg_white_rounded"
+        android:paddingVertical="@dimen/_15sdp"
+        android:includeFontPadding="false"
+        android:inputType="text"
+        android:paddingStart="@dimen/_21sdp"
+        android:paddingEnd="@dimen/_21sdp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/white_red1"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/favoriteNeighborhoods" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/favoritesNeighborhoodRV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@+id/addMoreTV"
+        app:layout_constraintBottom_toTopOf="@+id/infoIV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_add_favorites_neighborhood_item_list" />
+
+    <TextView
+        android:id="@+id/addMoreTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+ Add More"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textSize="@dimen/_11sdp"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:textColor="@color/white"
+        app:layout_constraintEnd_toEndOf="@+id/favoritesNeighborhoodET"
+        app:layout_constraintTop_toBottomOf="@+id/favoritesNeighborhoodET"
+        />
+
+    <ImageView
+        android:id="@+id/infoIV"
+        android:layout_width="@dimen/_17sdp"
+        android:layout_height="@dimen/_17sdp"
+        android:src="@drawable/ic_info"
+        android:layout_marginStart="@dimen/_16sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/favoritesNeighborhoodRV"
+        android:layout_marginTop="@dimen/_12sdp"
+        />
+
+    <TextView
+        android:id="@+id/realEstateTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:elevation="@dimen/_3sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:text="Real estate is a relationship business."
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13sdp"
+        android:layout_marginTop="-7dp"
+        app:layout_constraintBottom_toBottomOf="@+id/infoIV"
+        app:layout_constraintStart_toEndOf="@+id/infoIV"
+        app:layout_constraintTop_toTopOf="@+id/infoIV" />
+
+
+    <TextView
+        android:id="@+id/connectBuyerSellerTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="We use your answers to connect you with buyers and sellers who are more likely to vibe with you — creating smoother deals and long-term loyalty."
+        android:textColor="@color/white"
+        android:elevation="@dimen/_3sdp"
+        android:textSize="@dimen/_11sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/realEstateTV"
+        app:layout_constraintStart_toStartOf="@+id/realEstateTV"
+        />
+
+    <TextView
+        android:id="@+id/nextTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="Next"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_23sdp"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_13sdp"
+        app:layout_constraintTop_toBottomOf="@+id/connectBuyerSellerTV"
+        app:layout_constraintBottom_toTopOf="@+id/skipTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/skipTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_13sdp"
+        android:elevation="@dimen/_3sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:gravity="center"
+        android:paddingVertical="@dimen/_12sdp"
+        android:text="Skip"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13sdp"
+        app:layout_constraintTop_toBottomOf="@+id/nextTV"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

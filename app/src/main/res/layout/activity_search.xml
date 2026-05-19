@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/ic_map_img"
+    tools:context=".ui.activities.SearchActivity">
+
+    <ImageView
+        android:id="@+id/backIV"
+        android:layout_width="@dimen/_31sdp"
+        android:layout_height="@dimen/_31sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_45sdp"
+        android:src="@drawable/ic_btn_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/searchLocationET"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_12sdp"
+        android:background="@drawable/bg_edit_text_nostroke"
+        android:hint="Search an area or address"
+        android:includeFontPadding="false"
+        android:inputType="textEmailAddress"
+        android:paddingStart="45dp"
+        android:paddingEnd="15dp"
+        android:paddingVertical="@dimen/_13sdp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/white_red1"
+        android:textSize="@dimen/_11sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/backIV"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/backIV"
+        app:layout_constraintTop_toTopOf="@id/backIV" />
+
+    <ImageView
+        android:id="@+id/searchBlueIV"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_13sdp"
+        android:src="@drawable/ic_search_icon_grey"
+        app:layout_constraintBottom_toBottomOf="@+id/searchLocationET"
+        app:layout_constraintStart_toStartOf="@+id/searchLocationET"
+        app:layout_constraintTop_toTopOf="@+id/searchLocationET" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/locationCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:background="@drawable/bg_location_card_white"
+        android:elevation="8dp"
+        android:paddingBottom="@dimen/_15sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <View
+            android:id="@+id/headerBG"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:background="@drawable/bg_location_header_gray"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/headerTV"
+            android:layout_marginBottom="-12dp" />
+        <TextView
+            android:id="@+id/headerTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Showing deals for"
+            android:textColor="@color/white_Red18"
+            android:textSize="14sp"
+            android:layout_marginStart="@dimen/_13sdp"
+            android:layout_marginTop="@dimen/_9sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/pinIV"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:src="@drawable/ic_location_pin"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerTV" />
+
+        <TextView
+            android:id="@+id/locationTitleTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="@dimen/_15sdp"
+            android:text="Industrial Area"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintBottom_toBottomOf="@id/pinIV"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/pinIV"
+            app:layout_constraintTop_toTopOf="@id/pinIV" />
+
+        <TextView
+            android:id="@+id/addressTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="Phase 8B, Sector 74, Sahibzada Ajit Singh Nagar, Punjab, India. (F-267)"
+            android:textColor="@color/white_Red18"
+            android:textSize="14sp"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            app:layout_constraintEnd_toEndOf="@id/locationTitleTV"
+            app:layout_constraintStart_toStartOf="@id/pinIV"
+            app:layout_constraintTop_toBottomOf="@id/locationTitleTV" />
+
+        <TextView
+            android:id="@+id/confirmLocationTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_light_sky"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:text="Confirm Location"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:paddingVertical="@dimen/_12sdp"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintTop_toBottomOf="@+id/addressTV"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

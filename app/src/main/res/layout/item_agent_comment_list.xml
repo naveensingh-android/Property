@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="@dimen/_10sdp"
+    android:paddingHorizontal="@dimen/_12sdp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/agentIV"
+        android:layout_width="@dimen/_27sdp"
+        android:layout_height="@dimen/_27sdp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/dummy_profile"
+        app:shapeAppearanceOverlay="@style/circleImageView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+      />
+
+    <TextView
+        android:id="@+id/agentNameTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_11sdp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:includeFontPadding="false"
+        android:layout_marginEnd="@dimen/_5sdp"
+        app:layout_constraintStart_toEndOf="@+id/agentIV"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/agentIV"
+        tools:text="Jordan M Clients love the modern kitchen finish and balcony setup." />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

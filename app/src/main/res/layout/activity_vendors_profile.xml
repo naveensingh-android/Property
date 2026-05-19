@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.activities.vendorFlow.VendorsProfileActivity">
+
+    <ImageView
+        android:id="@+id/bgProfile"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_124sdp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_bg_profile"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/backIV"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_45sdp"
+        android:src="@drawable/ic_black_back_icon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/curveCL"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_100sdp"
+        android:background="@drawable/bg_bottom_sheet"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/profileIV"
+        android:layout_width="123dp"
+        android:layout_height="123dp"
+        android:padding="2dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/dummy_commentone"
+        app:layout_constraintBottom_toTopOf="@+id/curveCL"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/curveCL"
+        app:shapeAppearanceOverlay="@style/circleImageView" />
+
+    <TextView
+        android:id="@+id/jobTitleTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:text="UrbanFix Masters"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:textSize="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_9sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/profileIV" />
+
+
+    <TextView
+        android:id="@+id/nameExperienceTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:text="David Williams | Electrician | 2 Year Experience"
+        android:textColor="@color/white_Red10"
+        android:textSize="@dimen/_9sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:layout_marginEnd="@dimen/_6sdp"
+        app:layout_constraintEnd_toEndOf="@+id/jobTitleTV"
+        app:layout_constraintStart_toStartOf="@+id/jobTitleTV"
+        app:layout_constraintTop_toBottomOf="@+id/jobTitleTV" />
+
+<!--    <androidx.appcompat.widget.AppCompatRatingBar-->
+<!--        android:id="@+id/ratingBar"-->
+<!--        style="@style/Widget.AppCompat.RatingBar.Small"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:numStars="5"-->
+<!--        android:stepSize="1.0"-->
+<!--        android:rating="5"-->
+<!--        android:clickable="true"-->
+<!--        android:focusable="true"-->
+<!--        android:isIndicator="false"-->
+<!--        android:layout_marginTop="6dp"-->
+<!--        android:layout_marginStart="4dp"-->
+<!--        android:thumbTint="@android:color/transparent"-->
+<!--        android:progressTint="#FFD700"-->
+<!--        android:progressBackgroundTint="#D9D9D9"-->
+<!--        app:layout_constraintEnd_toEndOf="@+id/nameExperienceTV"-->
+<!--        app:layout_constraintStart_toStartOf="@id/nameExperienceTV"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/nameExperienceTV" />-->
+
+
+    <com.app.property.utils.CurvedStarRatingView
+        android:id="@+id/ratingView"
+        android:layout_width="wrap_content"
+        android:layout_height="21dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="6dp"
+        app:layout_constraintEnd_toEndOf="@+id/nameExperienceTV"
+        app:layout_constraintStart_toStartOf="@id/nameExperienceTV"
+        app:layout_constraintTop_toBottomOf="@id/nameExperienceTV" />
+
+    <TextView
+        android:id="@+id/portfolioTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:text="Portfolio"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:textSize="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_9sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ratingView" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/portfolioRV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="@dimen/_10sdp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_portfolio_list"
+        android:layout_marginTop="@dimen/_13sdp"
+        app:layout_constraintTop_toBottomOf="@+id/portfolioTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/reviewCountTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:text="50 Reviews"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:textSize="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/portfolioRV" />
+
+
+    <TextView
+        android:id="@+id/reviewCountViewAllTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:text="View All"
+        android:textColor="@color/light_sky_color"
+        android:textSize="@dimen/_12sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/reviewCountTV"
+        app:layout_constraintTop_toTopOf="@+id/reviewCountTV" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/reviewRV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        tools:listitem="@layout/item_review_rating_list"
+        android:layout_marginBottom="@dimen/_8sdp"
+        tools:itemCount="2"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@+id/reviewCountViewAllTV"
+        app:layout_constraintStart_toStartOf="@+id/reviewCountTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+
+    <TextView
+        android:id="@+id/requestServiceTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="Request Service"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_33sdp"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        app:layout_constraintVertical_bias="0"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_13sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/reviewRV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

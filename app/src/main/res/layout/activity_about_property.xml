@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.activities.AboutPropertyActivity">
+
+
+    <ImageView
+        android:id="@+id/backIV"
+        android:layout_width="@dimen/_26sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:paddingVertical="@dimen/_2sdp"
+        android:src="@drawable/ic_back_button_black"
+        android:layout_marginTop="@dimen/_45sdp"
+        android:layout_marginStart="@dimen/_18sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/headingTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="About Property"
+        android:textColor="@color/black"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textSize="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/backIV"
+        app:layout_constraintTop_toTopOf="@+id/backIV"
+        app:layout_constraintStart_toEndOf="@+id/backIV"
+        />
+
+
+    <TextView
+        android:id="@+id/aboutPropertyDesTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Nestled in the vibrant heart of Manhattan, New York, this exquisite luxury penthouse offers an unparalleled living experience. Listed on May 10, 2025, this property boasts a spacious 3200 sq ft layout, perfectly designed for modern living. Offered for sale, this penthouse features four well-appointed bedrooms plus an additional maid's room, and four elegant bathrooms.\n\n\nIndulge in a wealth of amenities, including a refreshing swimming pool, convenient parking, and tasteful furnishings throughout. Enjoy the comfort of central air conditioning and the convenience of built-in wardrobes and kitchen appliances. Step out onto your private balcony or host gatherings in the dedicated barbecue area. This exceptional residence also includes a private garden, offering a serene escape within the bustling city."
+        android:textColor="@color/white_blue14"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textSize="@dimen/_13sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headingTV"
+        app:layout_constraintStart_toStartOf="@+id/backIV"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

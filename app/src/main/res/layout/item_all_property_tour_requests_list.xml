@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_18sdp"
+    android:layout_marginBottom="@dimen/_16sdp"
+    app:cardBackgroundColor="#F8FBFF"
+    app:cardCornerRadius="@dimen/_20sdp"
+    app:cardElevation="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/_16sdp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/propertyIV"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:layout_marginStart="@dimen/_16sdp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_property_im"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/NotificationIconShape1" />
+
+        <TextView
+            android:id="@+id/propertyTitleTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_9sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:includeFontPadding="false"
+            android:text="221 Douglas"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_13sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/propertyIV"
+            app:layout_constraintTop_toTopOf="@id/propertyIV" />
+
+        <TextView
+            android:id="@+id/propertyLocationTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Staten Island, New York"
+            android:textColor="#9E9E9E"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintEnd_toEndOf="@id/propertyTitleTV"
+            app:layout_constraintStart_toStartOf="@id/propertyTitleTV"
+            app:layout_constraintTop_toBottomOf="@id/propertyTitleTV" />
+
+        <TextView
+            android:id="@+id/pendingRequestTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Pending Request : 2"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_9sdp"
+            app:layout_constraintStart_toStartOf="@id/propertyLocationTV"
+            app:layout_constraintTop_toBottomOf="@id/propertyLocationTV" />
+
+        <TextView
+            android:id="@+id/acceptedRequestTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Accepted Request : 3"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_9sdp"
+            app:layout_constraintBottom_toBottomOf="@id/pendingRequestTV"
+            app:layout_constraintStart_toEndOf="@id/pendingRequestTV"
+            app:layout_constraintTop_toTopOf="@id/pendingRequestTV" />
+
+        <View
+            android:id="@+id/separatorView"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginHorizontal="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:background="#E0E0E0"
+            app:layout_constraintTop_toBottomOf="@id/pendingRequestTV" />
+
+        <TextView
+            android:id="@+id/seeAllRequestsTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:gravity="center"
+            android:paddingVertical="@dimen/_14sdp"
+            android:text="See All Requests for This Property"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/separatorView" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

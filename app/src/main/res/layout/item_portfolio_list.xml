@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_140sdp"
+    android:layout_height="wrap_content"
+    android:padding="6dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/portfolioVideoIV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_plumber_img"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/NotificationIconShape" />
+
+<!--    <View-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="@dimen/_40sdp"-->
+<!--        android:background="@drawable/bg_gradient_bottom"-->
+<!--        app:layout_constraintBottom_toBottomOf="@+id/portfolioVideoIV"-->
+<!--        app:layout_constraintEnd_toEndOf="@+id/portfolioVideoIV"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/portfolioVideoIV" />-->
+
+    <ImageView
+        android:id="@+id/videoIconIV"
+        android:layout_width="@dimen/_35sdp"
+        android:layout_height="@dimen/_35sdp"
+        android:src="@drawable/ic_video_icon"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/portfolioVideoIV"
+        app:layout_constraintEnd_toEndOf="@+id/portfolioVideoIV"
+        app:layout_constraintStart_toStartOf="@+id/portfolioVideoIV"
+        app:layout_constraintTop_toTopOf="@+id/portfolioVideoIV" />
+
+    <TextView
+        android:id="@+id/photosVideoTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:layout_marginBottom="@dimen/_7sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:text="Photos"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_14sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/portfolioVideoIV"
+        app:layout_constraintStart_toStartOf="@+id/portfolioVideoIV" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

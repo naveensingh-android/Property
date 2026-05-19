@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.fragment.bottomTabs.ChatDetailFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintCL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="@dimen/_5sdp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chats"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_17sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Horizontal Scroll Tabs -->
+    <HorizontalScrollView
+        android:id="@+id/tabScrollView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_17sdp"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/constraintCL"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Inner Container -->
+        <LinearLayout
+            android:id="@+id/tabCL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/allGroupTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_17sdp"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="17dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="All"
+                android:textSize="11sp"
+                android:textColor="@color/white"
+                android:background="@drawable/tab_selected"
+                android:fontFamily="@font/pop_regular" />
+
+            <TextView
+                android:id="@+id/buyersTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="Buyers"
+                android:textSize="11sp"
+                android:textColor="@color/black"
+                android:background="@drawable/unselected_tab"
+                android:fontFamily="@font/pop_regular" />
+
+            <TextView
+                android:id="@+id/ownersTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="Owners"
+                android:textSize="11sp"
+                android:textColor="@color/black"
+                android:background="@drawable/unselected_tab"
+                android:fontFamily="@font/pop_regular" />
+
+            <TextView
+                android:id="@+id/sellerTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="Seller"
+                android:visibility="gone"
+                android:textSize="13sp"
+                android:textColor="@color/black"
+                android:background="@drawable/unselected_tab"
+                android:fontFamily="@font/pop_regular" />
+
+            <TextView
+                android:id="@+id/adminTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="Admin"
+                android:textSize="11sp"
+                android:textColor="@color/black"
+                android:background="@drawable/unselected_tab"
+                android:fontFamily="@font/pop_regular" />
+
+            <TextView
+                android:id="@+id/vendorsTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:paddingHorizontal="13dp"
+                android:paddingVertical="8dp"
+                android:gravity="center"
+                android:text="Vendors"
+                android:textSize="11sp"
+                android:textColor="@color/black"
+                android:background="@drawable/unselected_tab"
+                android:fontFamily="@font/pop_regular" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        tools:listitem="@layout/item_chat_list"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/tabScrollView"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/askViaCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="@dimen/_6sdp"
+        android:background="@drawable/bg_ask_via"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:paddingVertical="@dimen/_6sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+
+        <ImageView
+            android:id="@+id/askViaIV"
+            android:layout_width="@dimen/_19sdp"
+            android:layout_height="@dimen/_19sdp"
+            android:src="@drawable/ic_ask_via"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/askViaTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ask Vio"
+            android:fontFamily="@font/proxima_nova_medium"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_12sdp"
+            android:textStyle="italic"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_3sdp"
+            app:layout_constraintTop_toTopOf="@+id/askViaIV"
+            app:layout_constraintBottom_toBottomOf="@+id/askViaIV"
+            app:layout_constraintStart_toEndOf="@+id/askViaIV"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
