@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.ManageSubscriptionActivity">
 
 
@@ -25,7 +26,7 @@
             android:layout_height="@dimen/_26sdp"
             android:paddingVertical="@dimen/_2sdp"
             android:src="@drawable/ic_black_back_icon"
-            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginTop="@dimen/_13sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -282,7 +283,7 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="@dimen/_12sdp"
-                app:cardElevation="@dimen/_4sdp"
+                app:cardElevation="@dimen/_3sdp"
                 app:cardUseCompatPadding="true"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -614,7 +615,6 @@
                 android:paddingVertical="@dimen/_12sdp"
                 android:textSize="@dimen/_13sdp"
                 android:fontFamily="@font/proxima_nova_semibold"
-                android:layout_marginBottom="@dimen/_13sdp"
                 app:layout_constraintTop_toBottomOf="@+id/descriptionTV"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -629,7 +629,7 @@
                 android:textSize="@dimen/_12sdp"
                 android:fontFamily="@font/proxima_nova_regular"
                 android:layout_marginTop="@dimen/_17sdp"
-                android:layout_marginBottom="@dimen/_20sdp"
+                android:layout_marginBottom="@dimen/_2sdp"
                 app:layout_constraintTop_toBottomOf="@+id/upgradeTV"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

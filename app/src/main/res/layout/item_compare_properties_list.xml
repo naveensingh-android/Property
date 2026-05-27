@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/compareItemCL"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/_15sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:paddingVertical="@dimen/_4sdp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/iconContainerCL"
+        android:layout_width="@dimen/_70sdp"
+        android:layout_height="@dimen/_60sdp"
+        app:cardBackgroundColor="#E6F9F9"
+        app:cardCornerRadius="@dimen/_10sdp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/compareIconIV"
+            android:layout_width="@dimen/_28sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_dummy_img1"
+            android:contentDescription="@null" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/compareTitleTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginEnd="@dimen/_2sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:text="Penthouse vs Studio"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_14sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/iconContainerCL"
+        app:layout_constraintTop_toTopOf="@+id/iconContainerCL" />
+
+    <TextView
+        android:id="@+id/compareCountTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginEnd="@dimen/_2sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:text="Compared 4 Properties"
+        android:textColor="@color/white_Red7"
+        android:textSize="@dimen/_12sdp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/compareTitleTV"
+        app:layout_constraintTop_toBottomOf="@+id/compareTitleTV" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

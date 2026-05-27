@@ -22,7 +22,7 @@ class NotificationsAdapter :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.bind()
     }
-    override fun getItemCount(): Int = 4
+    override fun getItemCount(): Int = 12
 
     class ViewHolder(private val binding: ItemNotificationsListBinding) :
         RecyclerView.ViewHolder(binding.root) {

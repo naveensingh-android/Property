@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.SavedPropertiesActivity">
 
 
@@ -26,7 +27,7 @@
             android:layout_height="@dimen/_26sdp"
             android:paddingVertical="@dimen/_2sdp"
             android:src="@drawable/ic_black_back_icon"
-            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginTop="@dimen/_13sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -54,6 +55,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_save_property_list"
         app:layout_constraintBottom_toBottomOf="parent"

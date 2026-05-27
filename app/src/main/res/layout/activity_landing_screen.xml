@@ -8,7 +8,6 @@
     android:background="@drawable/ic_bg_property_clear"
     >
 
-
     <ImageView
         android:id="@+id/propertyLogoIV"
         android:layout_width="match_parent"

@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/ic_map_img"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.SearchActivity">
 
     <ImageView
@@ -13,7 +14,7 @@
         android:layout_width="@dimen/_31sdp"
         android:layout_height="@dimen/_31sdp"
         android:layout_marginStart="@dimen/_12sdp"
-        android:layout_marginTop="@dimen/_45sdp"
+        android:layout_marginTop="@dimen/_13sdp"
         android:src="@drawable/ic_btn_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

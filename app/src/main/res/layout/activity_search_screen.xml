@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.vendorFlow.SearchScreenActivity">
 
 
@@ -25,7 +26,7 @@
             android:layout_height="@dimen/_26sdp"
             android:paddingVertical="@dimen/_2sdp"
             android:src="@drawable/ic_black_back_icon"
-            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginTop="@dimen/_13sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -110,13 +111,14 @@
         app:layout_constraintBottom_toBottomOf="@+id/recentSearchesTV"
         app:layout_constraintEnd_toEndOf="@id/searchLocationET" />
 
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/searchPlacesRV"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_7sdp"
         tools:listitem="@layout/item_search_places_list"
-        android:layout_marginBottom="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

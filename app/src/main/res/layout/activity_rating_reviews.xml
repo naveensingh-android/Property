@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.RatingReviewsActivity">
 
 
@@ -24,7 +25,7 @@
             android:layout_width="@dimen/_26sdp"
             android:layout_height="@dimen/_26sdp"
             android:layout_marginStart="@dimen/_18sdp"
-            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginTop="@dimen/_13sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             android:paddingVertical="@dimen/_2sdp"
             android:src="@drawable/ic_black_back_icon"
@@ -152,7 +153,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_18sdp"
         tools:listitem="@layout/item_rating_screen_list"
-        android:layout_marginBottom="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_2sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/totalReviewCountTV"
         app:layout_constraintStart_toStartOf="parent"

@@ -60,7 +60,6 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
 
         binding.aboutPropertyTV.text = fullText
 
-        // Post to the message queue so it runs after layout pass
         binding.aboutPropertyTV.post {
             val lineCount = binding.aboutPropertyTV.lineCount
             if (lineCount >= 4) {
@@ -87,7 +86,6 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
 
     private fun initVendorsRecyclerView() {
         binding.nearbyVendorsRV.apply {
-            // 1. Set Horizontal Layout Manager
             layoutManager = LinearLayoutManager(
                 this@YourListedPropertiesDetailActivity,
                 LinearLayoutManager.HORIZONTAL,

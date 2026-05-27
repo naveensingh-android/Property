@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/white"
+    tools:context=".ui.activities.buyerFlow.AddChecklistActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintCL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="@dimen/_5sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIV"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:paddingVertical="@dimen/_2sdp"
+            android:src="@drawable/ic_black_back_icon"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Checklist"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16sdp"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:includeFontPadding="false"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintTop_toTopOf="@id/backIV"
+            app:layout_constraintBottom_toBottomOf="@id/backIV"
+            app:layout_constraintStart_toEndOf="@id/backIV" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/constraintCL"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/scrollContainerCL"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/_20sdp">
+
+            <TextView
+                android:id="@+id/titleLabelTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Title"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:textSize="@dimen/_13sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/titleET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textAutoCorrect|textCapSentences"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:hint="Enter title"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/titleLabelTV" />
+
+            <TextView
+                android:id="@+id/descriptionTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:textSize="@dimen/_13sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@id/titleET"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/descriptionET"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_90sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:gravity="top"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:hint="Enter description"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:inputType="textMultiLine"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textColorHint="@color/white_red1"
+                android:paddingHorizontal="@dimen/_15sdp"
+                app:layout_constraintEnd_toEndOf="@+id/titleET"
+                app:layout_constraintStart_toStartOf="@+id/titleET"
+                app:layout_constraintTop_toBottomOf="@id/descriptionTV" />
+
+            <TextView
+                android:id="@+id/checklistItemTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Checklist Item"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:textSize="@dimen/_13sdp"
+                android:layout_marginStart="@dimen/_21sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintTop_toBottomOf="@id/descriptionET"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/addMoreTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ Add More"
+                android:textColor="@color/light_sky_color"
+                android:textSize="@dimen/_13sdp"
+                android:includeFontPadding="false"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:foreground="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintTop_toTopOf="@id/checklistItemTV"
+                app:layout_constraintBottom_toBottomOf="@id/checklistItemTV"
+                app:layout_constraintEnd_toEndOf="@+id/descriptionET" />
+
+            <EditText
+                android:id="@+id/checklistNameET"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:background="@drawable/bg_white_rounded"
+                android:paddingVertical="@dimen/_15sdp"
+                android:includeFontPadding="false"
+                android:inputType="textAutoCorrect|textCapSentences"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:hint="Enter checklist name"
+                android:textColor="@color/black"
+                android:textColorHint="@color/white_red1"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/checklistItemTV" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/addedItemsRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_11sdp"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_added_checklist_child"
+                app:layout_constraintTop_toBottomOf="@+id/checklistNameET"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+
+            <TextView
+                android:id="@+id/saveTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_light_sky"
+                android:layout_marginHorizontal="@dimen/_27sdp"
+                android:text="Save"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:elevation="@dimen/_3sdp"
+                android:paddingVertical="@dimen/_12sdp"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:foreground="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintTop_toBottomOf="@+id/addedItemsRV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

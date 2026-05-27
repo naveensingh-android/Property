@@ -23,7 +23,7 @@ class AllPropertyTourRequestsAdapter(
         holder.bind(onItemClick)
     }
 
-    override fun getItemCount(): Int = 4
+    override fun getItemCount(): Int = 10
 
     class ViewHolder(
         private val binding: ItemAllPropertyTourRequestsListBinding

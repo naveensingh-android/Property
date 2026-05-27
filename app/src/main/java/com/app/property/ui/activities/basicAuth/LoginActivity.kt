@@ -8,16 +8,21 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.app.property.R
 import com.app.property.databinding.ActivityLoginBinding
-import com.app.property.ui.activities.AddComingSoonPropertyActivity
-import com.app.property.ui.activities.AllPropertyTourRequestActivity
-import com.app.property.ui.activities.ChatActivity
-import com.app.property.ui.activities.ComingSoonPropertiesActivity
-import com.app.property.ui.activities.NearbyPropertiesMapViewActivity
+import com.app.property.ui.activities.buyerFlow.HidePropertiesActivity
 import com.app.property.ui.activities.PendingTourRequestsActivity
+import com.app.property.ui.activities.PropertyImagesActivity
+import com.app.property.ui.activities.PropertyTourRequestActivity
 import com.app.property.ui.activities.RatingReviewsActivity
 import com.app.property.ui.activities.RequestServiceActivity
-import com.app.property.ui.activities.VendorDetailActivity
-import com.app.property.ui.activities.vendorFlow.VendorsProfileActivity
+import com.app.property.ui.activities.YourListedPropertiesDetailRentalActivity
+import com.app.property.ui.activities.buyerFlow.AddChecklistActivity
+import com.app.property.ui.activities.buyerFlow.AddHomeMaintenancePlannerActivity
+import com.app.property.ui.activities.buyerFlow.ChecklistActivity
+import com.app.property.ui.activities.buyerFlow.ComparedPropertiesActivity
+import com.app.property.ui.activities.buyerFlow.MyPropertiesActivity
+import com.app.property.ui.activities.buyerFlow.TrackMyPropertyActivity
+import com.app.property.ui.activities.vendorFlow.PortfolioActivity
+import com.app.property.ui.activities.vendorFlow.VendorEditProfileActivity
 import com.app.property.utils.setSafeOnClickListener
 
 
@@ -43,7 +48,7 @@ class LoginActivity : AppCompatActivity() {
     private fun setupClicks() = with(binding) {
 
         logIn.setSafeOnClickListener {
-            val intent = Intent(this@LoginActivity , VendorDetailActivity::class.java)
+            val intent = Intent(this@LoginActivity , AddHomeMaintenancePlannerActivity::class.java)
             startActivity(intent)
         }
 

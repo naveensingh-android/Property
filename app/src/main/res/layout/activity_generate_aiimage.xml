@@ -6,9 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.GenerateAIImageActivity">
-
-
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintCL"
@@ -26,7 +25,7 @@
             android:layout_height="@dimen/_21sdp"
             android:paddingVertical="@dimen/_5sdp"
             android:src="@drawable/ic_cancel"
-            android:layout_marginTop="@dimen/_42sdp"
+            android:layout_marginTop="@dimen/_13sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -63,6 +62,7 @@
         android:paddingVertical="@dimen/_12sdp"
         android:textSize="@dimen/_13sdp"
         android:elevation="@dimen/_4sdp"
+        app:layout_constraintVertical_bias="0"
         android:fontFamily="@font/proxima_nova_semibold"
         android:layout_marginBottom="@dimen/_21sdp"
         app:layout_constraintTop_toBottomOf="@+id/image"

@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:fitsSystemWindows="true"
     tools:context=".ui.fragment.bottomTabs.ChatDetailFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -25,7 +24,7 @@
             android:textColor="@color/black"
             android:textSize="@dimen/_17sdp"
             android:layout_marginStart="@dimen/_18sdp"
-            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginTop="@dimen/_42sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             android:fontFamily="@font/proxima_nova_semibold"
             app:layout_constraintStart_toStartOf="parent"

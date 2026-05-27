@@ -45,7 +45,7 @@
         android:id="@+id/settingIV"
         android:layout_width="@dimen/_20sdp"
         android:layout_height="@dimen/_20sdp"
-        android:layout_marginTop="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_42sdp"
         android:layout_marginEnd="@dimen/_15sdp"
         android:src="@drawable/ic_setting"
         app:layout_constraintEnd_toEndOf="parent"
@@ -68,8 +68,8 @@
                 android:id="@+id/profileCV"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_17sdp"
                 android:layout_marginHorizontal="@dimen/_15sdp"
-
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="@dimen/_16sdp"
                 android:elevation="@dimen/_2sdp"

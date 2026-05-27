@@ -35,7 +35,7 @@ class AllPropertyTourRequestActivity : AppCompatActivity() {
             layoutManager = LinearLayoutManager(this@AllPropertyTourRequestActivity)
             adapter = tourRequestsAdapter
         }
-        tourRequestsAdapter.submitList(listOf(1, 2, 3, 4))
+        tourRequestsAdapter.submitList(listOf(1, 2, 3, 4 , 5 , 6 , 7 , 8 ,9))
     }
 
     private fun setupClicks() = with(binding) {

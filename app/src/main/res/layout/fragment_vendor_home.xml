@@ -17,7 +17,7 @@
         android:textSize="@dimen/_11sdp"
         android:fontFamily="@font/proxima_nova_regular"
         android:textColor="@color/white_Red7"
-        android:layout_marginTop="@dimen/_25sdp"
+        android:layout_marginTop="@dimen/_13sdp"
         android:layout_marginStart="@dimen/_18sdp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"

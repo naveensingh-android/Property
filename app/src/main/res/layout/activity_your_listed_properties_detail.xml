@@ -1292,7 +1292,7 @@
                 app:cardBackgroundColor="#F8FBFF"
                 app:cardCornerRadius="@dimen/_12sdp"
                 app:cardElevation="0dp"
-                android:layout_marginBottom="@dimen/_22sdp"
+                android:layout_marginBottom="@dimen/_55sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/vendorQuestionsTV">
 

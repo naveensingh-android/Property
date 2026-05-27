@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
+    android:fitsSystemWindows="true"
     tools:context=".ui.activities.YourListedPropertiesViewActivity">
 
 
@@ -15,7 +16,7 @@
         android:layout_height="@dimen/_26sdp"
         android:paddingVertical="@dimen/_2sdp"
         android:src="@drawable/ic_back_button_black"
-        android:layout_marginTop="@dimen/_45sdp"
+        android:layout_marginTop="@dimen/_13sdp"
         android:layout_marginStart="@dimen/_18sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -41,6 +42,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="20dp"
+        android:layout_marginBottom="@dimen/_2sdp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

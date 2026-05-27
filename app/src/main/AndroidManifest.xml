@@ -20,6 +20,24 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Property">
         <activity
+            android:name=".ui.activities.buyerFlow.AddHomeMaintenancePlannerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.MyPropertiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.TrackMyPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.AddChecklistActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.ChecklistActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.HidePropertiesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.VendorDetailActivity"
             android:exported="false" />
         <activity
@@ -29,7 +47,7 @@
             android:name=".ui.activities.YourListedPropertiesDetailRentalActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.activities.ComparePropertyImageActivity"
+            android:name=".ui.activities.buyerFlow.ComparedPropertiesActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.vendorFlow.VendorsProfileActivity"
