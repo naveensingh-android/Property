@@ -38,7 +38,6 @@
             android:fontFamily="@font/proxima_nova_regular"
             android:maxWidth="@dimen/_250sdp"
             android:paddingHorizontal="@dimen/_10sdp"
-            android:layout_marginTop="@dimen/_10sdp"
             android:text="We rolling again tonight? I feel like my luck’s finally turning around"
             android:textColor="@color/black"
             android:textSize="@dimen/_12sdp"

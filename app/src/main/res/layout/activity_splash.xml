@@ -27,7 +27,7 @@
         android:layout_height="wrap_content"
         android:text="@string/every_property_every_pro_one_app"
         android:layout_marginTop="@dimen/_3sdp"
-        android:textSize="@dimen/_16sdp"
+        android:textSize="@dimen/_17sdp"
         android:textColor="@color/white"
         android:fontFamily="@font/proxima_nova_semibold"
         app:layout_constraintTop_toBottomOf="@+id/propertyLogoIV"

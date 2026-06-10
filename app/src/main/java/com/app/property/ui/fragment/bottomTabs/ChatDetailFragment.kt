@@ -5,11 +5,11 @@ import android.os.Bundle
 import android.view.*
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.property.R
 import com.app.property.adapter.agentFlowAdapter.CommonChatAdapter
+import com.app.property.dataModel.ChatItem
 import com.app.property.databinding.FragmentChatDetailBinding
 import com.app.property.ui.activities.ChatActivity
 import com.app.property.ui.activities.buyerFlow.ChatWithAIActivity
@@ -35,7 +35,6 @@ class ChatDetailFragment : Fragment() {
         }
     }
 
-    // FIX 1: You must pull the flowType from arguments here
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         flowType = arguments?.getString(ARG_FLOW)
@@ -44,6 +43,7 @@ class ChatDetailFragment : Fragment() {
     private val chatAdapter by lazy {
         CommonChatAdapter { clickedItem ->
             val intent = Intent(requireContext(), ChatActivity::class.java)
+            // optional: intent.putExtra("chat_id", clickedItem.id)
             startActivity(intent)
         }
     }
@@ -57,7 +57,7 @@ class ChatDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setupFlowUI() // This will now work because flowType is not null
+        setupFlowUI()
         setupRecyclerView()
         setupClicks()
         selectTab(binding.allGroupTV)
@@ -65,15 +65,13 @@ class ChatDetailFragment : Fragment() {
 
     private fun setupFlowUI() = with(binding) {
         if (flowType == LandingScreenActivity.FLOW_VENDOR) {
-            // Vendor Flow: Show All, Buyers, Seller, Admin
-            ownersTV.isVisible = false
-            vendorsTV.isVisible = false
-            sellerTV.isVisible = true
+            binding.ownersTV.visibility = View.GONE
+            binding.vendorsTV.visibility = View.GONE
+            binding.sellerTV.visibility = View.VISIBLE
         } else {
-            // Agent Flow: Show All, Buyers, Owners, Admin, Vendors
-            ownersTV.isVisible = true
-            vendorsTV.isVisible = true
-            sellerTV.isVisible = false
+            binding.ownersTV.visibility = View.VISIBLE
+            binding.vendorsTV.visibility = View.VISIBLE
+            binding.sellerTV.visibility = View.GONE
         }
     }
 
@@ -92,7 +90,6 @@ class ChatDetailFragment : Fragment() {
     }
 
     private fun selectTab(selectedTab: TextView) {
-        // FIX 2: Only include tabs that are actually visible in the current flow
         val allTabs = listOf(
             binding.allGroupTV,
             binding.buyersTV,
@@ -117,10 +114,27 @@ class ChatDetailFragment : Fragment() {
     private fun setupRecyclerView() = with(binding) {
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
         recyclerView.adapter = chatAdapter
-        chatAdapter.submitList(listOf("1", "2", "3", "4"))
+
+        // Generating mock data with varying times and dates
+        val mockChats = listOf(
+            ChatItem("1", "Emma Davis", "Please confirm the meeting time.", "10:15 AM", showNotification = true, "(Admin)"),
+            ChatItem("2", "John Doe", "Hey, is the property available?", "Yesterday", showNotification = false, "(Buyer)"),
+            ChatItem("3", "Alex Smith", "I sent over the contract documents.", "Monday", showNotification = false, "(Owner)"),
+            ChatItem(
+                "4",
+                "Sophia Olson",
+                "Let me check with my vendor.",
+                "05/06/2026",
+                showNotification = true,
+                "(Vendor)"
+            )
+        )
+
+        chatAdapter.submitList(mockChats)
     }
 
     private fun refreshData() {
+        // Safe to use submitList or notifyDataSetChanged if manipulating lists
         chatAdapter.notifyDataSetChanged()
     }
 

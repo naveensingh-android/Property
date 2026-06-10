@@ -4,4 +4,8 @@
     <solid
         android:color="@color/white_blue8"
         />
+
+    <corners
+        android:radius="18dp"
+        />
 </shape>

@@ -16,7 +16,7 @@
         android:background="@drawable/bg_edit_text"
         android:drawablePadding="@dimen/_10sdp"
         android:drawableStart="@drawable/ic_search_grey_icon"
-        android:layout_marginEnd="@dimen/_60sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
         android:hint="@string/search_location_building_or_project"
         android:paddingVertical="@dimen/_15sdp"
         android:includeFontPadding="false"
@@ -27,9 +27,47 @@
         android:textColor="@color/black"
         android:textColorHint="@color/white_red1"
         android:textSize="@dimen/_11sdp"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/filterIV"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/filterIV"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
+        app:layout_constraintTop_toTopOf="@+id/searchLocationET"
+        app:layout_constraintBottom_toBottomOf="@+id/searchLocationET"
+        app:layout_constraintStart_toEndOf="@+id/searchLocationET"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:src="@drawable/ic_filter_icon"/>
+
+    <TextView
+        android:id="@+id/recentSearchesTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/pop_bold"
+        android:text="@string/recent_searches"
+        android:textColor="@color/shadeBlack"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/searchLocationET" />
+
+    <TextView
+        android:id="@+id/recentSearchesViewAllTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:text="@string/clear"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:textColor="@color/light_sky_color"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/recentSearchesTV"
+        app:layout_constraintTop_toTopOf="@+id/recentSearchesTV"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/suggestionRV"
@@ -38,11 +76,39 @@
         android:layout_height="wrap_content"
         android:clipToPadding="false"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@+id/searchLocationET"
+        app:layout_constraintTop_toBottomOf="@+id/recentSearchesTV"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="@dimen/_10sdp"/>
 
+    <TextView
+        android:id="@+id/filterTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:text="Filter:"
+        android:visibility="gone"
+        android:textColor="@color/white_Red12"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/searchLocationET" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/filterRV"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:visibility="gone"
+
+        app:layout_constraintTop_toTopOf="@+id/filterTV"
+        app:layout_constraintBottom_toBottomOf="@+id/filterTV"
+        app:layout_constraintStart_toEndOf="@+id/filterTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_property_card" />
 
 
 
@@ -52,11 +118,99 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:layout_marginHorizontal="@dimen/_20sdp"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@+id/suggestionRV"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/filterTV"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="@dimen/_10sdp"/>
+        tools:listitem="@layout/item_property_card" />
+
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/exploreUserCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_10sdp"
+        android:background="@drawable/bg_light_blue_stroke"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        app:layout_constraintTop_toBottomOf="@+id/suggestionRV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/_10sdp">
+
+        <ImageView
+            android:id="@+id/searchIV"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_search_arrow_icon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeColor="@color/white"
+            app:strokeWidth="@dimen/_1sdp" />
+
+        <TextView
+            android:id="@+id/trendTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:text="Market Trends"
+            android:textColor="@color/light_sky_color"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintBottom_toBottomOf="@+id/searchIV"
+            app:layout_constraintEnd_toStartOf="@+id/arrowIV"
+            app:layout_constraintStart_toEndOf="@+id/searchIV"
+            app:layout_constraintTop_toTopOf="@+id/searchIV" />
+
+        <TextView
+            android:id="@+id/trendingSearchesTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_5sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:text="See trending searches and explore what others are looking for"
+            android:textColor="@color/white_blue14"
+            android:textSize="@dimen/_9sdp"
+            app:layout_constraintEnd_toStartOf="@+id/arrowIV"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/trendTV" />
+
+        <ImageView
+            android:id="@+id/arrowIV"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:src="@drawable/ic_arrow_blue"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <TextView
+        android:id="@+id/searchesTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="@string/view_other_user_s_searches"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_33sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_20sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

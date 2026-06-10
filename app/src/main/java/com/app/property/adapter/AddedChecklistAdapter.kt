@@ -21,7 +21,7 @@ class AddedChecklistAdapter(
     }
 
     override fun onBindViewHolder(holder: AddedChecklistViewHolder, position: Int) {
-        holder.bind(getItem(position), position)
+        holder.bind(getItem(position))
     }
 
     class AddedChecklistViewHolder(
@@ -29,11 +29,14 @@ class AddedChecklistAdapter(
         private val onDeleteClick: (Int) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(itemName: String, position: Int) {
+        fun bind(itemName: String) {
             binding.addedChecklistNameTV.text = itemName
 
             binding.deleteIV.setOnClickListener {
-                onDeleteClick(position)
+                val position = bindingAdapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    onDeleteClick(position)
+                }
             }
         }
     }

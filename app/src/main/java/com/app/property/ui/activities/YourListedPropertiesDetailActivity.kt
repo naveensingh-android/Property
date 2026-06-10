@@ -99,13 +99,9 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
     }
 
     private fun setupPendingTourRecyclerViews() = with(binding) {
-        // Setup Pending RV
         pendingTourRV.layoutManager = LinearLayoutManager(this@YourListedPropertiesDetailActivity)
         pendingTourRV.adapter = AcceptedRequestsAdapter()
-
-
     }
-
 
     private fun setupCommentRecyclerViewUI() {
         binding.agentCommentRV.apply {
@@ -149,7 +145,6 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
     private fun addReadMore(fullText: String) {
         val textView = binding.aboutPropertyTV
 
-        // Ensure we are working with the full text initially
         textView.text = fullText
 
         textView.post {
@@ -157,14 +152,11 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
             if (layout != null) {
                 val lineCount = layout.lineCount
 
-                // Only apply Read More if the text actually exceeds 4 lines
                 if (lineCount > 4) {
                     val readMoreText = "... Read More"
 
-                    // getLineEnd(3) gives the character index at the end of the 4th line
                     val lastCharIndex = layout.getLineEnd(3)
 
-                    // We cut the text a bit earlier to ensure "Read More" fits on the same line
                     val cutIndex = (lastCharIndex - readMoreText.length - 5).coerceAtLeast(0)
 
                     val truncatedText = fullText.substring(0, cutIndex)
@@ -191,7 +183,6 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
                         spannable.setSpan(clickableSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     }
 
-                    // IMPORTANT: Disable maxLines so our custom truncation is visible
                     textView.maxLines = Integer.MAX_VALUE
                     textView.text = spannable
                     textView.movementMethod = LinkMovementMethod.getInstance()
@@ -201,7 +192,6 @@ class YourListedPropertiesDetailActivity : AppCompatActivity() {
     }
 
     private fun setupBuildingInfo() = with(binding) {
-        // Change GridLayoutManager to LinearLayoutManager for a vertical list
         buildingInformationRV.layoutManager =
             LinearLayoutManager(this@YourListedPropertiesDetailActivity)
         buildingInformationRV.adapter = buildingInfoAdapter

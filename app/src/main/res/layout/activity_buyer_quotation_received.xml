@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".ui.activities.buyerFlow.quotationReceived.BuyerQuotationReceivedActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintCL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="@dimen/_5sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIV"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:paddingVertical="@dimen/_2sdp"
+            android:src="@drawable/ic_black_back_icon"
+            android:layout_marginTop="@dimen/_45sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/quotation_received"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16sdp"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:includeFontPadding="false"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintTop_toTopOf="@id/backIV"
+            app:layout_constraintBottom_toBottomOf="@id/backIV"
+            app:layout_constraintStart_toEndOf="@id/backIV" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/maintenanceTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/constraintCL"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/ac_unit_maintenance"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textSize="@dimen/_16sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <TextView
+        android:id="@+id/dateTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/maintenanceTV"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:text="@string/booking_date"
+        android:fontFamily="@font/pop_regular"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/white_Red7"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <TextView
+        android:id="@+id/dateValueTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:layout_marginEnd="@dimen/_18sdp"
+        android:fontFamily="@font/pop_regular"
+        android:text="@string/_7_jun_2025_4_00_pm"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/dateTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/dateTV"
+        app:layout_constraintTop_toTopOf="@+id/dateTV" />
+
+    <TextView
+        android:id="@+id/reviewTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_18sdp"
+        app:layout_constraintTop_toBottomOf="@+id/dateValueTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text="@string/ac_hasn_t_been_cooling_properly_and_it_s_making_a_slight_noise_it_hasn_t_been_serviced_in_over_a_year_please_check_the_gas_level_clean_the_filters_and_do_a_full_maint"
+        android:fontFamily="@font/pop_regular"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/white_Red7"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <View
+        android:id="@+id/view"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_1sdp"
+        app:layout_constraintTop_toBottomOf="@+id/reviewTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:background="@color/white_Red14"
+
+        />
+
+
+    <TextView
+        android:id="@+id/vendorTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/view"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/vendor"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textSize="@dimen/_16sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/profileCL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_17sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        app:layout_constraintTop_toBottomOf="@+id/vendorTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/profileIV"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:src="@drawable/ic_profile_image"
+            app:shapeAppearanceOverlay="@style/Circle"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:text="@string/jules_boutin"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15sdp"
+            android:includeFontPadding="true"
+            android:fontFamily="@font/pop_medium"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/profileIV"
+            app:layout_constraintTop_toTopOf="@+id/profileIV"
+            app:layout_constraintBottom_toTopOf="@+id/tvExperience" />
+
+        <TextView
+            android:id="@+id/tvExperience"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/_5_year_experience_sales"
+            android:textColor="@color/white_blue14"
+            android:textSize="@dimen/_10ssp"
+            android:fontFamily="@font/pop_regular"
+            app:layout_constraintEnd_toEndOf="@+id/tvName"
+            app:layout_constraintStart_toStartOf="@+id/tvName"
+            app:layout_constraintTop_toBottomOf="@+id/tvName"
+            app:layout_constraintBottom_toTopOf="@+id/ratingBar" />
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:numStars="5"
+            android:rating="4.5"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:progressTint="@color/yellow"
+            app:layout_constraintStart_toStartOf="@+id/tvName"
+            app:layout_constraintTop_toBottomOf="@+id/tvExperience"
+            app:layout_constraintBottom_toBottomOf="@+id/profileIV" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/quotationDetailTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/profileCL"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/quotation_details"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textSize="@dimen/_15sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <TextView
+        android:id="@+id/quotationPriceTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/quotationDetailTV"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/quotation_details"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:textSize="@dimen/_11sdp"
+        android:textColor="@color/white_blue14"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <TextView
+        android:id="@+id/quotationDateTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/quotationPriceTV"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:text="@string/_4_jun_2025"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/white_blue14"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+
+    <TextView
+        android:id="@+id/priceTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/quotationDateTV"
+        app:layout_constraintTop_toTopOf="@+id/quotationPriceTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/_100"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:textSize="@dimen/_11sdp"
+        android:textColor="@color/black"
+        android:layout_marginEnd="@dimen/_20sdp"/>
+
+
+    <TextView
+        android:id="@+id/quotationDescriptionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/quotationDateTV"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/quotation_description"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:textSize="@dimen/_11sdp"
+        android:textColor="@color/white_blue14"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+    <TextView
+        android:id="@+id/quotationDescriptionValueTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/quotationDescriptionTV"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="@dimen/_5sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/includes_inspection_minor_patching_and_sealant_application_if_additional_repairs_needed_will_inform_before_proceeding"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:textSize="@dimen/_9sdp"
+        android:textColor="@color/white_blue14"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
+        />
+
+
+
+    <View
+        android:id="@+id/view1"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_1sdp"
+        app:layout_constraintTop_toBottomOf="@+id/quotationDescriptionValueTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:background="@color/white_Red14"/>
+
+
+    <TextView
+        android:id="@+id/chatTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="@string/chat"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_13sdp"
+        app:layout_constraintTop_toBottomOf="@+id/view1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+    <ImageView
+        android:layout_width="@dimen/_15sdp"
+        android:layout_height="@dimen/_15sdp"
+        app:layout_constraintTop_toTopOf="@+id/chatTV"
+        app:layout_constraintBottom_toBottomOf="@+id/chatTV"
+        app:layout_constraintStart_toStartOf="@+id/chatTV"
+        android:src="@drawable/ic_chat_icon"
+        android:layout_marginStart="@dimen/_105sdp"/>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

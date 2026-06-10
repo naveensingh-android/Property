@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:text="Title"
                 android:textColor="@color/black"
-                android:layout_marginTop="@dimen/_17sdp"
+                android:layout_marginTop="@dimen/_18sdp"
                 android:textSize="@dimen/_13sdp"
                 android:layout_marginStart="@dimen/_21sdp"
                 android:includeFontPadding="false"
@@ -166,7 +166,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_11sdp"
-                android:layout_marginHorizontal="@dimen/_19sdp"
+                android:layout_marginStart="@dimen/_19sdp"
+                android:layout_marginEnd="@dimen/_51sdp"
                 android:background="@drawable/bg_white_rounded"
                 android:paddingVertical="@dimen/_15sdp"
                 android:includeFontPadding="false"
@@ -185,14 +186,16 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/addedItemsRV"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_11sdp"
                 android:nestedScrollingEnabled="false"
+                android:visibility="gone"
                 tools:listitem="@layout/item_added_checklist_child"
                 app:layout_constraintTop_toBottomOf="@+id/checklistNameET"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintStart_toStartOf="@+id/checklistNameET"
+                app:layout_constraintEnd_toEndOf="@+id/descriptionET"
+                tools:visibility="visible" />
 
 
             <TextView

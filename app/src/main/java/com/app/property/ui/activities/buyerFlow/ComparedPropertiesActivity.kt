@@ -33,6 +33,7 @@ class ComparedPropertiesActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
         comparePropertiesAdapter = ComparePropertiesAdapter { position ->
+            // Handle click
         }
 
         binding.comparePropertiesRV.apply {
@@ -40,6 +41,7 @@ class ComparedPropertiesActivity : AppCompatActivity() {
             adapter = comparePropertiesAdapter
         }
 
-        comparePropertiesAdapter.submitList((0..3).toList())
+        // Change (0..3) to (0..9) to show 10 items
+        comparePropertiesAdapter.submitList((0..9).toList())
     }
 }

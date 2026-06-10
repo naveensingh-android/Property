@@ -178,20 +178,20 @@
         app:layout_constraintStart_toStartOf="parent"
         />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/selectSpecialtyRV"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
-        tools:itemCount="1"
-        android:layout_marginHorizontal="@dimen/_10sdp"
-        tools:listitem="@layout/item_select_specialty_list"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/SelectSpecialtyTV"
-        />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/selectSpecialtyRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:layout_marginTop="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.64"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/SelectSpecialtyTV"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_select_specialty_list" />
 
-    <TextView
+            <TextView
         android:id="@+id/companyNameTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

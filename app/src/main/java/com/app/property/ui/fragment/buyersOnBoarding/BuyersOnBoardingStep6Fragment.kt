@@ -15,12 +15,14 @@ import com.app.property.dataModel.ClientThriveModel
 import com.app.property.databinding.FragmentBuyersOnBoardingStep4Binding
 import com.app.property.databinding.FragmentBuyersOnBoardingStep6Binding
 import com.app.property.ui.activities.basicAuth.AgentFlowBottomNavActivity
+import com.app.property.ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity
+import com.app.property.utils.BaseOnboardingFragment
 import com.app.property.utils.CustomTypefaceSpan
 import com.app.property.utils.getAppFont
 import com.app.property.utils.withSpan
 
 
-class BuyersOnBoardingStep6Fragment : Fragment() {
+class BuyersOnBoardingStep6Fragment : BaseOnboardingFragment() {
 
     private var _binding: FragmentBuyersOnBoardingStep6Binding? = null
     private val binding get() = _binding!!
@@ -42,8 +44,20 @@ class BuyersOnBoardingStep6Fragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         renderText()
+        setupClicks()
 
     }
+
+    private fun setupClicks() = with(binding) {
+
+        nextTV.setOnClickListener { next() }
+        skipTV.setOnClickListener {
+            val intent = Intent(requireContext(), BuyerFlowBottomNavActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        }
+    }
+
     private fun renderText() {
         val boldFont: Typeface? = requireContext().getAppFont(R.font.pop_bold)
         val builder = SpannableStringBuilder()

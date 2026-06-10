@@ -55,8 +55,8 @@ class PendingTourRequestsActivity : AppCompatActivity() {
         pendingTV.setTextColor(ContextCompat.getColor(this@PendingTourRequestsActivity, R.color.white))
         acceptedTV.setTextColor(ContextCompat.getColor(this@PendingTourRequestsActivity, R.color.black))
 
-        pendingRV.visibility = View.VISIBLE
-        acceptedRV.visibility = View.GONE
+        pendingRV.visibility = View.GONE
+        acceptedRV.visibility = View.VISIBLE
     }
 
     private fun selectAcceptedTab() = with(binding) {
@@ -65,7 +65,7 @@ class PendingTourRequestsActivity : AppCompatActivity() {
         acceptedTV.setTextColor(ContextCompat.getColor(this@PendingTourRequestsActivity, R.color.white))
         pendingTV.setTextColor(ContextCompat.getColor(this@PendingTourRequestsActivity, R.color.black))
 
-        acceptedRV.visibility = View.VISIBLE
-        pendingRV.visibility = View.GONE
+        acceptedRV.visibility = View.GONE
+        pendingRV.visibility = View.VISIBLE
     }
 }

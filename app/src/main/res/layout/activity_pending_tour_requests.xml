@@ -123,6 +123,21 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            p
+            <TextView
+                android:id="@+id/pendingTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_11sdp"
+                android:layout_marginStart="@dimen/_17sdp"
+                android:paddingHorizontal="17dp"
+                android:paddingVertical="@dimen/_9sdp"
+                android:gravity="center"
+                android:text="Pending"
+                android:textSize="13sp"
+                android:textColor="@color/white"
+                android:background="@drawable/tab_selected"
+                android:fontFamily="@font/proxima_nova_medium" />
 
             <TextView
                 android:id="@+id/acceptedTV"
@@ -131,27 +146,11 @@
                 android:layout_marginEnd="@dimen/_11sdp"
                 android:paddingHorizontal="13dp"
                 android:paddingVertical="@dimen/_9sdp"
-                android:layout_marginStart="@dimen/_17sdp"
                 android:gravity="center"
                 android:text="Accepted"
                 android:textSize="13sp"
                 android:textColor="@color/black"
                 android:background="@drawable/unselected_tab"
-                android:fontFamily="@font/proxima_nova_medium" />
-
-
-            <TextView
-                android:id="@+id/pendingTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/_11sdp"
-                android:paddingHorizontal="17dp"
-                android:paddingVertical="@dimen/_9sdp"
-                android:gravity="center"
-                android:text="Pending"
-                android:textSize="13sp"
-                android:textColor="@color/white"
-                android:background="@drawable/tab_selected"
                 android:fontFamily="@font/proxima_nova_medium" />
 
         </LinearLayout>
@@ -175,7 +174,7 @@
         android:id="@+id/acceptedRV"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_12sdp"
         android:layout_marginBottom="@dimen/_2sdp"
         tools:listitem="@layout/item_accepted_list"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

@@ -40,41 +40,41 @@ class VendorFlowBottomNavActivity : AppCompatActivity() {
         }
 
         val shouldShowDialog = intent.getBooleanExtra("SHOW_LEAD_DIALOG", false)
-        if (shouldShowDialog) {
-            showLeadingFromAlertDialog()
-        }
+//        if (shouldShowDialog) {
+//            showLeadingFromAlertDialog()
+//        }
         setupInsets()
         setupClickListeners()
         setupBackPress()
     }
 
 
-    private fun showLeadingFromAlertDialog() {
-        val dialogBinding = TheLeadFromAlertDialogBinding.inflate(LayoutInflater.from(this))
-        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
-        builder.setView(dialogBinding.root)
-
-        val dialog = builder.create()
-        dialog.setCancelable(false)
-
-        with(dialogBinding) {
-            agentCL.setOnClickListener { dialog.dismiss() }
-            sellerCL.setOnClickListener { dialog.dismiss() }
-            cancelIV.setOnClickListener { dialog.dismiss() }
-        }
-
-        dialog.show()
-
-        // --- APPLY HEAVY DIM EFFECT HERE ---
-        dialog.window?.apply {
-            // This ensures the dim flag is active
-            addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-
-            // 0.0 is transparent, 1.0 is completely black.
-            // 0.7 to 0.8 usually matches the "heavy blur" look in design mocks.
-            attributes?.dimAmount = 0.7f
-        }
-    }
+//    private fun showLeadingFromAlertDialog() {
+//        val dialogBinding = TheLeadFromAlertDialogBinding.inflate(LayoutInflater.from(this))
+//        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+//        builder.setView(dialogBinding.root)
+//
+//        val dialog = builder.create()
+//        dialog.setCancelable(false)
+//
+//        with(dialogBinding) {
+//            agentCL.setOnClickListener { dialog.dismiss() }
+//            sellerCL.setOnClickListener { dialog.dismiss() }
+//            cancelIV.setOnClickListener { dialog.dismiss() }
+//        }
+//
+//        dialog.show()
+//
+//        // --- APPLY HEAVY DIM EFFECT HERE ---
+//        dialog.window?.apply {
+//            // This ensures the dim flag is active
+//            addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+//
+//            // 0.0 is transparent, 1.0 is completely black.
+//            // 0.7 to 0.8 usually matches the "heavy blur" look in design mocks.
+//            attributes?.dimAmount = 0.7f
+//        }
+//    }
 
 
     private fun setupClickListeners() {

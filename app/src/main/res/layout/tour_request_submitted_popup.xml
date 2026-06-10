@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/_15sdp"
+    android:layout_marginHorizontal="@dimen/_20sdp"
+    android:background="@drawable/bg_edit_text_nostroke"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/titleTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="Tour Request Submitted!"
+        android:fontFamily="@font/pop_semibold"
+        android:textSize="@dimen/_14sdp"
+        android:textColor="@color/black"/>
+
+    <TextView
+        android:id="@+id/requestTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/titleTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:text="@string/your_request_has_been_sent_to_the_agent_they_will_contact_you_shortly_to_confirm_the_tour_schedule"
+        android:fontFamily="@font/pop_medium"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/white_blue14"/>
+
+    <TextView
+        android:id="@+id/doneTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="@string/done"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginTop="@dimen/_15sdp"
+        app:layout_constraintTop_toBottomOf="@+id/requestTV"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

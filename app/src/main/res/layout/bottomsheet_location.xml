@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_top_rounded_corner"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/locationTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Location"
+        android:textSize="@dimen/_16sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/cancelIV"
+        android:layout_width="@dimen/_13sdp"
+        android:layout_height="@dimen/_13sdp"
+        android:src="@drawable/ic_cancel"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:contentDescription="Close Bottom Sheet"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/locationTV"
+        app:layout_constraintBottom_toBottomOf="@+id/locationTV" />
+
+    <TextView
+        android:id="@+id/cityLabelTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="City"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/locationTV"
+        app:layout_constraintStart_toStartOf="@+id/locationTV" />
+
+    <EditText
+        android:id="@+id/cityET"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_edit_text_nostroke"
+        android:backgroundTint="@color/white_blue1"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:inputType="textPostalAddress"
+        android:text="Los Angeles"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_14sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:paddingVertical="@dimen/_14sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="@+id/cityLabelTV"
+        app:layout_constraintTop_toBottomOf="@id/cityLabelTV" />
+
+    <TextView
+        android:id="@+id/saveAndContinueTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="Save &amp; Continue"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_16sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cityET"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

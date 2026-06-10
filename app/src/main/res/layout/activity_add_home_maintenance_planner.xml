@@ -35,13 +35,17 @@
 
         <TextView
             android:id="@+id/titleTV"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Add Home Maintenance Reminder"
             android:textColor="@color/black"
             android:textSize="@dimen/_16sdp"
             android:layout_marginStart="@dimen/_7sdp"
             android:includeFontPadding="false"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginEnd="@dimen/_1sdp"
+            app:layout_constraintEnd_toEndOf="parent"
             android:fontFamily="@font/proxima_nova_semibold"
             app:layout_constraintTop_toTopOf="@id/backIV"
             app:layout_constraintBottom_toBottomOf="@id/backIV"
@@ -130,59 +134,19 @@
                 app:layout_constraintStart_toStartOf="@+id/titleET"
                 app:layout_constraintTop_toBottomOf="@id/descriptionTV" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/timePickerCL"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_17sdp"
-                android:background="@drawable/bg_white_rounded"
-                android:paddingHorizontal="@dimen/_15sdp"
-                android:paddingVertical="@dimen/_15sdp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                app:layout_constraintTop_toBottomOf="@id/descriptionET"
-                app:layout_constraintStart_toStartOf="@id/descriptionET"
-                app:layout_constraintEnd_toEndOf="@id/descriptionET">
-
-                <TextView
-                    android:id="@+id/timeLabelTextTV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Time"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_13sdp"
-                    android:fontFamily="@font/proxima_nova_semibold"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"/>
-
-                <TextView
-                    android:id="@+id/timeValueTV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="05:30"
-                    android:textColor="@color/light_sky_color"
-                    android:textSize="@dimen/_13sdp"
-                    android:fontFamily="@font/proxima_nova_semibold"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"/>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/setReminderLabelTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Set Reminder"
-                android:textColor="@color/black"
+                android:textColor="@color/white_blue14"
                 android:layout_marginTop="@dimen/_17sdp"
                 android:textSize="@dimen/_13sdp"
                 android:layout_marginStart="@dimen/_21sdp"
                 android:includeFontPadding="false"
                 android:fontFamily="@font/proxima_nova_semibold"
-                app:layout_constraintTop_toBottomOf="@id/timePickerCL"
+                app:layout_constraintTop_toBottomOf="@id/descriptionET"
                 app:layout_constraintStart_toStartOf="parent" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -195,8 +159,8 @@
                 tools:itemCount="4"
                 tools:listitem="@layout/item_set_reminder"
                 app:layout_constraintTop_toBottomOf="@+id/setReminderLabelTV"
-                app:layout_constraintStart_toStartOf="@+id/timePickerCL"
-                app:layout_constraintEnd_toEndOf="@+id/timePickerCL" />
+                app:layout_constraintStart_toStartOf="@+id/descriptionET"
+                app:layout_constraintEnd_toEndOf="@+id/descriptionET" />
 
             <TextView
                 android:id="@+id/submitTV"

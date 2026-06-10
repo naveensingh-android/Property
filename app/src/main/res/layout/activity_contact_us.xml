@@ -141,7 +141,7 @@
         android:gravity="top"
         android:textColor="@color/black"
         android:textSize="@dimen/_12sdp"
-        android:hint="Enter Message"
+        android:hint="Type..."
         android:fontFamily="@font/pop_regular"
         android:paddingVertical="@dimen/_6sdp"
         android:textColorHint="@color/white_red1"

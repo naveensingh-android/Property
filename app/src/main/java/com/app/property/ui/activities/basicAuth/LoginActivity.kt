@@ -7,7 +7,10 @@ import android.text.method.PasswordTransformationMethod
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.app.property.R
+import com.app.property.adapter.buyerFlowAdapter.AirnbDetailAdapter
 import com.app.property.databinding.ActivityLoginBinding
+import com.app.property.ui.activities.AgentCommentsActivity
+import com.app.property.ui.activities.ComparePropertyImageActivity
 import com.app.property.ui.activities.buyerFlow.HidePropertiesActivity
 import com.app.property.ui.activities.PendingTourRequestsActivity
 import com.app.property.ui.activities.PropertyImagesActivity
@@ -15,15 +18,32 @@ import com.app.property.ui.activities.PropertyTourRequestActivity
 import com.app.property.ui.activities.RatingReviewsActivity
 import com.app.property.ui.activities.RequestServiceActivity
 import com.app.property.ui.activities.YourListedPropertiesDetailRentalActivity
+import com.app.property.ui.activities.YourListedPropertiesViewActivity
 import com.app.property.ui.activities.buyerFlow.AddChecklistActivity
 import com.app.property.ui.activities.buyerFlow.AddHomeMaintenancePlannerActivity
+import com.app.property.ui.activities.buyerFlow.AfterClickFeaturesActivity
+import com.app.property.ui.activities.buyerFlow.AirbnbActivity
+import com.app.property.ui.activities.buyerFlow.AirbnbDetailActivity
+import com.app.property.ui.activities.buyerFlow.BuyPropertiesDetailActivity
 import com.app.property.ui.activities.buyerFlow.ChecklistActivity
 import com.app.property.ui.activities.buyerFlow.ComparedPropertiesActivity
+import com.app.property.ui.activities.buyerFlow.GetHomeProtectionNowActivity
+import com.app.property.ui.activities.buyerFlow.HomeOwnerDetailsActivity
 import com.app.property.ui.activities.buyerFlow.MyPropertiesActivity
+import com.app.property.ui.activities.buyerFlow.PostPropertyActivity
+import com.app.property.ui.activities.buyerFlow.PostPurchaseHomeownerActivity
+import com.app.property.ui.activities.buyerFlow.PropertiesComparisonFullViewActivity
 import com.app.property.ui.activities.buyerFlow.TrackMyPropertyActivity
+import com.app.property.ui.activities.buyerFlow.TrackYourHomeValueActivity
+import com.app.property.ui.activities.buyerFlow.UtilityFinancePaymentsActivity
+import com.app.property.ui.activities.buyerFlow.VendorRequestsActivity
+import com.app.property.ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity
+import com.app.property.ui.activities.buyerFlow.buyPropertiesDetail.BuyersPropertyDetailActivity
 import com.app.property.ui.activities.vendorFlow.PortfolioActivity
 import com.app.property.ui.activities.vendorFlow.VendorEditProfileActivity
+import com.app.property.ui.activities.vendorFlow.VendorsProfileActivity
 import com.app.property.utils.setSafeOnClickListener
+import kotlin.jvm.java
 
 
 class LoginActivity : AppCompatActivity() {
@@ -48,7 +68,7 @@ class LoginActivity : AppCompatActivity() {
     private fun setupClicks() = with(binding) {
 
         logIn.setSafeOnClickListener {
-            val intent = Intent(this@LoginActivity , AddHomeMaintenancePlannerActivity::class.java)
+            val intent = Intent(this@LoginActivity , YourListedPropertiesViewActivity::class.java)
             startActivity(intent)
         }
 
@@ -72,13 +92,31 @@ class LoginActivity : AppCompatActivity() {
         }
 
         logInTV.setOnClickListener {
-            if (currentFlow == LandingScreenActivity.FLOW_VENDOR) {
-                val intent = Intent(this@LoginActivity, VendorFlowBottomNavActivity::class.java)
-                intent.putExtra("SHOW_LEAD_DIALOG", true)
-                startActivity(intent)
-            } else {
-                startActivity(Intent(this@LoginActivity, AgentFlowBottomNavActivity::class.java))
+
+            when (currentFlow) {
+
+                LandingScreenActivity.FLOW_AGENT -> {
+                    startActivity(
+                        Intent(this@LoginActivity, AgentFlowBottomNavActivity::class.java)
+                    )
+                }
+
+                LandingScreenActivity.FLOW_VENDOR -> {
+                    val intent = Intent(
+                        this@LoginActivity,
+                        VendorFlowBottomNavActivity::class.java
+                    )
+                    intent.putExtra("SHOW_LEAD_DIALOG", true)
+                    startActivity(intent)
+                }
+
+                LandingScreenActivity.FLOW_BUYER -> {
+                    startActivity(
+                        Intent(this@LoginActivity, BuyerFlowBottomNavActivity::class.java)
+                    )
+                }
             }
+
             finish()
         }
 

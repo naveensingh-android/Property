@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_2sdp"
+    android:layout_marginHorizontal="@dimen/_8sdp"
+    android:layout_marginVertical="@dimen/_8sdp"
+    app:cardBackgroundColor="@color/white_blue8"
+    app:cardCornerRadius="@dimen/_12sdp"
+    app:cardElevation="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_14sdp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/mainPropertyIV"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/RoundedImageView8"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.68"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/secondaryPropertyIV"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/RoundedImageView8"
+            app:layout_constraintBottom_toBottomOf="@+id/mainPropertyIV"
+            app:layout_constraintStart_toEndOf="@+id/mainPropertyIV"
+            app:layout_constraintTop_toTopOf="@+id/mainPropertyIV"
+            app:layout_constraintWidth_percent="0.26"
+            tools:src="@tools:sample/backgrounds/scenic" />
+
+        <TextView
+            android:id="@+id/propertySizeTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:textColor="@color/grey1"
+            android:textSize="@dimen/_11sdp"
+            app:layout_constraintStart_toStartOf="@+id/mainPropertyIV"
+            app:layout_constraintTop_toBottomOf="@+id/mainPropertyIV"
+            tools:text="2100 sq.ft" />
+
+        <TextView
+            android:id="@+id/propertyTitleTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            app:layout_constraintEnd_toStartOf="@+id/propertyPriceTV"
+            app:layout_constraintStart_toStartOf="@+id/propertySizeTV"
+            app:layout_constraintTop_toBottomOf="@+id/propertySizeTV"
+            tools:text="4 Duplex (Single Family)" />
+
+        <TextView
+            android:id="@+id/propertyLocationTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:textColor="@color/white_Red12"
+            android:textSize="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="@+id/propertyTitleTV"
+            app:layout_constraintStart_toStartOf="@+id/propertyTitleTV"
+            app:layout_constraintTop_toBottomOf="@+id/propertyTitleTV"
+            tools:text="Upper East Side, New York" />
+
+        <TextView
+            android:id="@+id/propertyPriceTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_14sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15sdp"
+            app:layout_constraintTop_toTopOf="@+id/propertyLocationTV"
+            app:layout_constraintBottom_toBottomOf="@+id/propertyLocationTV"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="$5,700" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

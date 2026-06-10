@@ -75,6 +75,10 @@ class VendorsProfileActivity : AppCompatActivity() {
     }
 
     private fun setupClicks() = with(binding) {
+        requestServiceTV.setOnClickListener {
+            val intent = Intent(this@VendorsProfileActivity , RequestServiceActivity::class.java)
+            startActivity(intent)
+        }
 
         backIV.setOnClickListener {
             finish()

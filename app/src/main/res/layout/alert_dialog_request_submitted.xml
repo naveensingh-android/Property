@@ -8,7 +8,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/_19sdp"
+        android:layout_marginHorizontal="@dimen/_23sdp"
         android:background="@drawable/textview_background_black_stroke1"
         android:backgroundTint="@color/white"
         android:elevation="@dimen/_3sdp"

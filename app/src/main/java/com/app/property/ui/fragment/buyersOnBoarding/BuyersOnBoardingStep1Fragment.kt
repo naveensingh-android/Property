@@ -11,14 +11,18 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.property.R
 import com.app.property.adapter.agentFlowAdapter.ClientThriveAdapter
+import com.app.property.adapter.agentFlowAdapter.CustomTypefaceSpan
 import com.app.property.dataModel.ClientThriveModel
 import com.app.property.databinding.FragmentBuyersOnBoardingStep1Binding
 import com.app.property.ui.activities.basicAuth.AgentFlowBottomNavActivity
-import com.app.property.utils.CustomTypefaceSpan
+import com.app.property.ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity
 import com.app.property.utils.getAppFont
 import com.app.property.utils.withSpan
+import com.app.property.utils.BaseOnboardingFragment
+import com.google.common.io.Files.append
 
-class BuyersOnBoardingStep1Fragment : Fragment() {
+
+class BuyersOnBoardingStep1Fragment : BaseOnboardingFragment() {
     private var _binding: FragmentBuyersOnBoardingStep1Binding? = null
     private val binding get() = _binding!!
 
@@ -81,8 +85,10 @@ class BuyersOnBoardingStep1Fragment : Fragment() {
         adapter.submitList(updatedList)
     }
     private fun setupClicks() = with(binding) {
+
+        nextTV.setOnClickListener { next() }
         skipTV.setOnClickListener {
-            val intent = Intent(requireContext(), AgentFlowBottomNavActivity::class.java)
+            val intent = Intent(requireContext(), BuyerFlowBottomNavActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }

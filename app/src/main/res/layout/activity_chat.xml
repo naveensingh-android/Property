@@ -38,10 +38,10 @@
             android:layout_height="@dimen/_26sdp"
             android:layout_marginStart="@dimen/_5sdp"
             android:padding="@dimen/_3sdp"
-            android:layout_marginTop="@dimen/_35sdp"
-            android:paddingBottom="4dp"
+            android:layout_marginTop="@dimen/_13sdp"
+            android:paddingBottom="10dp"
             android:src="@drawable/ic_black_back_icon"
-            android:layout_marginBottom="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_13sdp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -86,7 +86,6 @@
             app:layout_constraintTop_toBottomOf="@+id/nameTV" />
 
         <ImageView
-            android:visibility="gone"
             android:layout_width="@dimen/_19sdp"
             android:layout_height="@dimen/_19sdp"
             android:paddingVertical="@dimen/_3sdp"

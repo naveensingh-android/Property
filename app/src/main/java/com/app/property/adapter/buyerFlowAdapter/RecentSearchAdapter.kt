@@ -6,8 +6,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.property.dataModel.RecentSearch
 import com.app.property.databinding.ItemRecentSearchesBinding
 
-class RecentSearchAdapter(private val list: List<RecentSearch>) :
-    RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
+class RecentSearchAdapter(
+    private val list: List<RecentSearch>,
+    private val onItemClick: (RecentSearch) -> Unit
+) : RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemRecentSearchesBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -23,7 +25,12 @@ class RecentSearchAdapter(private val list: List<RecentSearch>) :
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val search = list[position]
+
         holder.binding.searchTV.text = search.title
+
+        holder.itemView.setOnClickListener {
+            onItemClick(search)
+        }
     }
 
     override fun getItemCount(): Int = list.size

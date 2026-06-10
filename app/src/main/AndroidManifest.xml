@@ -11,6 +11,7 @@
     </queries>
 
     <application
+        android:name=".PropertyApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -19,6 +20,69 @@
         android:roundIcon="@drawable/ic_property_icon_circular"
         android:supportsRtl="true"
         android:theme="@style/Theme.Property">
+        <activity
+            android:name=".ui.activities.buyerFlow.postProperty.BuyersPostPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.MarketTrendActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.RequestAccessActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.setting.BuyerSettingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.profile.BuyersEditProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.PropertiesComparisonFullViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.BuyPropertiesDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.VendorRequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.PostPurchaseHomeownerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.AfterClickFeaturesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.SelectPropertyProtectionPlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.PropertyAddressActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.HomeOwnerDetailsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.PropertyDetailsConfirmationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.GetHomeProtectionNowActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.UtilityFinancePaymentsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.AirbnbDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.AirbnbActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.TrackYourHomeValueActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.PostPropertyActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.activities.buyerFlow.AddHomeMaintenancePlannerActivity"
             android:exported="false" />
@@ -44,6 +108,12 @@
             android:name=".ui.activities.GenerateAIImageActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.GenerateAIImageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.YourListedPropertiesDetailRentalActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.YourListedPropertiesDetailRentalActivity"
             android:exported="false" />
         <activity
@@ -53,10 +123,22 @@
             android:name=".ui.activities.vendorFlow.VendorsProfileActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.vendorFlow.VendorsProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.SearchScreenActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.vendorFlow.SearchScreenActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.vendorFlow.VendorSignUpSubscriptionPlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.VendorSignUpSubscriptionPlanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.VendorSignUpProfessionalInfoActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.vendorFlow.VendorSignUpProfessionalInfoActivity"
@@ -71,7 +153,19 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
+        <activity
+            android:name=".ui.activities.vendorFlow.VendorEditProfileActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.activities.vendorFlow.VendorEditProfileActivity"
             android:exported="false" />
@@ -79,11 +173,21 @@
             android:name=".ui.activities.basicAuth.VendorFlowBottomNavActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.basicAuth.VendorFlowBottomNavActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.buyerFlow.ChatWithAIActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".ui.activities.vendorFlow.ManageSubscriptionVendorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.ManageSubscriptionVendorActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.VendorDetailscreenActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.vendorFlow.VendorDetailscreenActivity"
@@ -92,7 +196,16 @@
             android:name=".ui.activities.OthersAgentViewDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.OthersAgentViewDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.PendingTourRequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.PendingTourRequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.AllPropertyTourRequestActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.AllPropertyTourRequestActivity"
@@ -101,13 +214,28 @@
             android:name=".ui.activities.vendorFlow.FavoriteActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.vendorFlow.FavoriteActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.SelectServiceAreaActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.vendorFlow.SelectServiceAreaActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ShortTermCalculatorCalendarActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.ShortTermCalculatorCalendarActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.RequestServiceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.RequestServiceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ChatActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ChatActivity"
@@ -117,7 +245,17 @@
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
+            android:name=".ui.activities.AgentListingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
             android:name=".ui.activities.NearbyBuyersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.NearbyBuyersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.YourListedPropertiesDetailActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.YourListedPropertiesDetailActivity"
@@ -126,7 +264,16 @@
             android:name=".ui.activities.SelectYourLocationActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.SelectYourLocationActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.NotificationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.NotificationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.PrivacyPolicyActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.PrivacyPolicyActivity"
@@ -135,7 +282,16 @@
             android:name=".ui.activities.TermsConditionActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.TermsConditionActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.AboutUsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.AboutUsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ContactUsActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ContactUsActivity"
@@ -144,7 +300,16 @@
             android:name=".ui.activities.basicAuth.ChangePasswordActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.basicAuth.ChangePasswordActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.ManageSubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ManageSubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SettingsActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.SettingsActivity"
@@ -153,7 +318,16 @@
             android:name=".ui.activities.TourRequestsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.TourRequestsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.SavedPropertiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SavedPropertiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.RatingReviewsActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.RatingReviewsActivity"
@@ -162,7 +336,16 @@
             android:name=".ui.activities.EditProfileActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.EditProfileActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.AddComingSoonPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.AddComingSoonPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ComingSoonPropertiesViewAllActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.ComingSoonPropertiesViewAllActivity"
@@ -171,7 +354,16 @@
             android:name=".ui.activities.ComingSoonPropertyDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.ComingSoonPropertyDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.ComingSoonPropertiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ComingSoonPropertiesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.NearbyPropertiesListActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.NearbyPropertiesListActivity"
@@ -180,7 +372,16 @@
             android:name=".ui.activities.NearbyPropertiesMapViewActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.NearbyPropertiesMapViewActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.AgentCommentsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.AgentCommentsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.PropertyImagesActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.PropertyImagesActivity"
@@ -192,7 +393,19 @@
             android:name=".ui.activities.NearbyLocationsActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.NearbyLocationsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.NearbyLocationsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.OnboardingQuestionnaireActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.OnboardingQuestionnaireActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.DetailActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.DetailActivity"
@@ -201,10 +414,22 @@
             android:name=".ui.activities.AboutPropertyActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.AboutPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.PropertyTourRequestActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.PropertyTourRequestActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.MortageCalculateActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.MortageCalculateActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.YourListedPropertiesViewActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.YourListedPropertiesViewActivity"
@@ -218,9 +443,25 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity> <!-- Splash Screen -->
+        <activity
+            android:name=".ui.activities.basicAuth.SplashActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity> <!-- Landing -->
         <activity
             android:name=".ui.activities.basicAuth.LandingScreenActivity"
+            android:exported="false" /> <!-- Landing -->
+        <activity
+            android:name=".ui.activities.basicAuth.LandingScreenActivity"
+            android:exported="false" /> <!-- Login -->
+        <activity
+            android:name=".ui.activities.vendorFlow.ImageActivity"
             android:exported="false" /> <!-- Login -->
         <activity
             android:name=".ui.activities.vendorFlow.ImageActivity"
@@ -229,16 +470,34 @@
             android:name=".ui.activities.vendorFlow.VideoActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.vendorFlow.VideoActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.vendorFlow.PortfolioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.vendorFlow.PortfolioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.basicAuth.LoginActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.basicAuth.LoginActivity"
             android:exported="false" /> <!-- Forgot Password -->
         <activity
             android:name=".ui.activities.basicAuth.ForgotPasswordActivity"
+            android:exported="false" /> <!-- Forgot Password -->
+        <activity
+            android:name=".ui.activities.basicAuth.ForgotPasswordActivity"
             android:exported="false" /> <!-- Signup -->
         <activity
             android:name=".ui.activities.basicAuth.SignUpBasicinfoActivity"
+            android:exported="false" /> <!-- Signup -->
+        <activity
+            android:name=".ui.activities.basicAuth.SignUpBasicinfoActivity"
+            android:exported="false" /> <!-- Other Screens -->
+        <activity
+            android:name=".ui.activities.MainActivity"
             android:exported="false" /> <!-- Other Screens -->
         <activity
             android:name=".ui.activities.MainActivity"
@@ -247,7 +506,16 @@
             android:name=".ui.activities.FilterActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.FilterActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.HomeFreeSubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.HomeFreeSubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.SearchActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.SearchActivity"
@@ -256,13 +524,85 @@
             android:name=".ui.activities.SignUpSubscriptionPlanActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.activities.SignUpSubscriptionPlanActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.activities.basicAuth.SignUpProfessionalInfoActivity"
             android:exported="false" />
         <activity
-            android:name=".SignUpSubscriptionplanActivity"
+            android:name=".ui.activities.basicAuth.SignUpProfessionalInfoActivity"
             android:exported="false" />
         <activity
             android:name=".ui.activities.basicAuth.AgentFlowBottomNavActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.basicAuth.AgentFlowBottomNavActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.OnboardingBuyersQuestionnaireActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.TourDetailPageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.propertiesComparison.SaveComparisonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.propertiesComparison.PropertiesComparisonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.quotationReceived.BuyerAddedPropertyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.quotationReceived.BuyerQuotationReceivedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.BuyerMakeOfferActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.BuyerMakeOfferActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.PropertyTourActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.BuyersFilterFullViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.notifications.NotificationPreferencesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.wishlist.FavoriteRentalsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.topAgents.BuyersAgentProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.topAgents.NearVendorsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.topAgents.BuyersPropertyServicesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.topAgents.BuyersAgentListingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.BuyersWriteReviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.BuyersPropertyRatingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.buyPropertiesDetail.BuyersPropertyDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.home.BuyersFilterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.buyerFlow.ReadyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activities.ComparePropertyImageActivity"
             android:exported="false" />
     </application>
 

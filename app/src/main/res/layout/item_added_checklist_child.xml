@@ -5,7 +5,6 @@
     android:id="@+id/addedItemCL"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="@dimen/_19sdp"
     android:layout_marginBottom="@dimen/_10sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -16,7 +15,7 @@
         android:paddingVertical="@dimen/_15sdp"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_13sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/deleteIV"
         app:layout_constraintTop_toTopOf="parent"
@@ -42,8 +41,8 @@
 
     <ImageView
         android:id="@+id/deleteIV"
-        android:layout_width="@dimen/_21sdp"
-        android:layout_height="@dimen/_21sdp"
+        android:layout_width="@dimen/_19sdp"
+        android:layout_height="@dimen/_19sdp"
         android:layout_marginStart="@dimen/_10sdp"
         android:src="@drawable/ic_close_circle_red"
         android:contentDescription="@null"

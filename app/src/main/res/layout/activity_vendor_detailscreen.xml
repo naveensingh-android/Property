@@ -49,35 +49,6 @@
                 app:tabPaddingStart="0dp"
                 app:tabPaddingEnd="0dp" />
 
-            <ImageView
-                android:id="@+id/backIV"
-                android:layout_width="@dimen/_29sdp"
-                android:layout_height="@dimen/_29sdp"
-                android:paddingVertical="@dimen/_1sdp"
-                android:src="@drawable/ic_white_back_btn"
-                android:layout_marginTop="@dimen/_45sdp"
-                android:layout_marginStart="@dimen/_18sdp"
-                android:layout_marginBottom="@dimen/_10sdp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                />
-
-            <TextView
-                android:id="@+id/titleTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Detail"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_16sdp"
-                android:layout_marginStart="@dimen/_7sdp"
-                android:includeFontPadding="false"
-                android:fontFamily="@font/proxima_nova_semibold"
-                app:layout_constraintTop_toTopOf="@id/backIV"
-                app:layout_constraintBottom_toBottomOf="@id/backIV"
-                app:layout_constraintStart_toEndOf="@id/backIV" />
-
-
-
             <TextView
                 android:id="@+id/workTV"
                 android:layout_width="0dp"
@@ -341,8 +312,35 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 />
 
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <ImageView
+        android:id="@+id/backIV"
+        android:layout_width="@dimen/_29sdp"
+        android:layout_height="@dimen/_29sdp"
+        android:paddingVertical="@dimen/_1sdp"
+        android:src="@drawable/ic_white_back_btn"
+        android:layout_marginTop="@dimen/_45sdp"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/titleTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Detail"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:includeFontPadding="false"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toTopOf="@id/backIV"
+        app:layout_constraintBottom_toBottomOf="@id/backIV"
+        app:layout_constraintStart_toEndOf="@id/backIV" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -101,23 +101,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ratingCL" />
 
-<!--    <RatingBar-->
-<!--        android:id="@+id/ratingBar"-->
-<!--        style="@style/Widget.AppCompat.RatingBar"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="@dimen/_7sdp"-->
-<!--        android:isIndicator="true"-->
-<!--        android:numStars="5"-->
-<!--        android:rating="4.5"-->
-<!--        android:scaleX="1.0"-->
-<!--        android:scaleY="1.0"-->
-<!--        android:stepSize="0.5"-->
-<!--        android:progressTint="#FFD700"-->
-<!--        android:progressBackgroundTint="#D9D9D9"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@id/ratingCL" />-->
 
     <TextView
         android:id="@+id/averageRatingTV"

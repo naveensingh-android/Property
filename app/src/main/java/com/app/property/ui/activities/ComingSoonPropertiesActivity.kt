@@ -55,8 +55,6 @@ class ComingSoonPropertiesActivity : AppCompatActivity() {
     }
 
     private fun showStatusPopup(anchorView: View) {
-        binding.dimOverlay.visibility = View.VISIBLE
-
         val dialogBinding = PropertyDialogBinding.inflate(LayoutInflater.from(this))
 
         val popupWindow = PopupWindow(
@@ -69,23 +67,31 @@ class ComingSoonPropertiesActivity : AppCompatActivity() {
         popupWindow.isOutsideTouchable = true
         popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
-        popupWindow.setOnDismissListener {
-            binding.dimOverlay.visibility = View.GONE
-        }
+        // --- Add this block to dim everything perfectly behind the popup ---
+        popupWindow.showAsDropDown(anchorView, -250, 0)
+
+        // Window dimming needs to happen immediately AFTER calling showAsDropDown
+        val container = popupWindow.contentView.rootView
+        val windowManager = getSystemService(WINDOW_SERVICE) as android.view.WindowManager
+        val layoutParams = container.layoutParams as android.view.WindowManager.LayoutParams
+
+        // Add the FLAG_DIM_BEHIND flag and set your desired Figma tint intensity (0.4f is sweet)
+        layoutParams.flags = layoutParams.flags or android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND
+        layoutParams.dimAmount = 0.4f
+        windowManager.updateViewLayout(container, layoutParams)
+        // -------------------------------------------------------------------
 
         dialogBinding.allPropertyLayout.setOnClickListener {
             popupWindow.dismiss()
         }
 
         dialogBinding.myPropertyLayout.setOnClickListener {
-            val intent = Intent(this@ComingSoonPropertiesActivity,
-                ComingSoonPropertiesViewAllActivity::class.java)
+            val intent = Intent(this@ComingSoonPropertiesActivity, ComingSoonPropertiesViewAllActivity::class.java)
             startActivity(intent)
             popupWindow.dismiss()
         }
-
-        popupWindow.showAsDropDown(anchorView, -250, 0)
     }
+
 
     private fun setupRecyclerView() {
         adapter = ComingSoonPropertiesAdapter{ position ->

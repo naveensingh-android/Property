@@ -39,12 +39,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="(Admin)"
-        android:textSize="@dimen/_9sdp"
+        android:textSize="@dimen/_10sdp"
         android:textColor="@color/white_Red10"
         android:includeFontPadding="false"
         android:layout_marginTop="@dimen/_2sdp"
-        android:fontFamily="@font/pop_semibold"
-        android:layout_marginStart="@dimen/_1sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:layout_marginStart="@dimen/_3sdp"
         app:layout_constraintStart_toEndOf="@+id/nameTV"
         app:layout_constraintTop_toTopOf="@+id/nameTV"
         app:layout_constraintBottom_toBottomOf="@+id/nameTV"
@@ -68,7 +68,7 @@
         app:layout_constraintTop_toBottomOf="@+id/nameTV" />
 
     <TextView
-        android:id="@+id/timeTV"
+        android:id="@+id/timeDateTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"

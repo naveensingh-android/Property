@@ -42,7 +42,7 @@
         android:layout_marginHorizontal="@dimen/_15sdp"
         android:layout_marginTop="-80dp"
         app:cardCornerRadius="@dimen/_14sdp"
-        app:cardElevation="@dimen/_6sdp"
+        app:cardElevation="@dimen/_1sdp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/propertyImageIV">

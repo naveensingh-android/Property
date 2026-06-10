@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/_11sdp"
-    android:layout_marginHorizontal="@dimen/_14sdp"
+    android:layout_marginHorizontal="@dimen/_18sdp"
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/_21sdp"
-    app:cardElevation="@dimen/_3sdp">
+    app:cardElevation="@dimen/_2sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/propertyCL"
@@ -30,6 +30,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
+                android:layout_marginHorizontal="@dimen/_2sdp"
                 android:src="@drawable/ic_property_im"
                 app:shapeAppearanceOverlay="@style/UpperImageCurve1" />
 
@@ -43,8 +44,8 @@
 
         <androidx.cardview.widget.CardView
             android:id="@+id/eyeContainerCV"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
             android:layout_marginTop="@dimen/_16sdp"
             android:layout_marginEnd="@dimen/_16sdp"
             android:foreground="?attr/selectableItemBackground"
@@ -58,13 +59,13 @@
 
             <ImageView
                 android:id="@+id/eyeIconIV"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
+                android:layout_width="@dimen/_21sdp"
+                android:layout_height="@dimen/_21sdp"
                 android:padding="@dimen/_2sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_eye_hide"
                 android:contentDescription="@null"
-                app:tint="#111827" />
+                 />
         </androidx.cardview.widget.CardView>
 
         <ImageView
@@ -154,12 +155,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_15sdp"
-            android:text="$3,750"
-            android:textSize="@dimen/_16sdp"
-            android:textColor="@color/light_sky_color"
             android:fontFamily="@font/proxima_nova_semibold"
+            android:text="$3,750"
+            android:textColor="@color/light_sky_color"
+            android:textSize="@dimen/_16sdp"
+            android:layout_marginBottom="@dimen/_3sdp"
+            app:layout_constraintTop_toTopOf="@+id/propertyLocationTV"
             app:layout_constraintBottom_toBottomOf="@+id/propertyLocationTV"
-            app:layout_constraintTop_toTopOf="@+id/propertyNameTV"
             app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,12 +1,12 @@
 package com.app.property.ui.activities
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.app.property.adapter.agentFlowAdapter.SavePropertyAdapter
 import com.app.property.databinding.ActivitySavedPropertiesBinding
-import kotlin.getValue
 
 class SavedPropertiesActivity : AppCompatActivity() {
 
@@ -15,7 +15,11 @@ class SavedPropertiesActivity : AppCompatActivity() {
     }
 
     private val savePropertyAdapter by lazy {
-        SavePropertyAdapter()
+        SavePropertyAdapter { propertyId ->
+            val intent = Intent(this, OthersAgentViewDetailActivity::class.java).apply {
+            }
+            startActivity(intent)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,11 +28,13 @@ class SavedPropertiesActivity : AppCompatActivity() {
         setContentView(binding.root)
         setupRecycler()
         setupClicks()
+
+        val dummyList = listOf(1, 2, 3, 4)
+        savePropertyAdapter.submitList(dummyList)
     }
 
     private fun setupRecycler() = with(binding) {
-        savedPropertiesRV.layoutManager =
-            LinearLayoutManager(this@SavedPropertiesActivity)
+        savedPropertiesRV.layoutManager = LinearLayoutManager(this@SavedPropertiesActivity)
         savedPropertiesRV.adapter = savePropertyAdapter
     }
 
@@ -36,6 +42,5 @@ class SavedPropertiesActivity : AppCompatActivity() {
         backIV.setOnClickListener {
             finish()
         }
-
     }
 }

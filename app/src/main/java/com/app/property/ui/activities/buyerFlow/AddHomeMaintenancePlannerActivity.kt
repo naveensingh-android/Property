@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.app.property.adapter.buyerFlowAdapter.SetReminderAdapter
 import com.app.property.databinding.ActivityAddHomeMaintenancePlannerBinding
+import com.app.property.utils.showTimePicker
 import com.google.android.flexbox.FlexDirection
 import com.google.android.flexbox.FlexWrap
 import com.google.android.flexbox.FlexboxLayoutManager
@@ -47,9 +48,6 @@ class AddHomeMaintenancePlannerActivity : AppCompatActivity() {
     private fun setupClicks() = with(binding) {
         backIV.setOnClickListener {
             finish()
-        }
-
-        timePickerCL.setOnClickListener {
         }
 
         submitTV.setOnClickListener {

@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.activities.buyerFlow.AfterClickFeaturesActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintCL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="@dimen/_5sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIV"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_2sdp"
+            android:src="@drawable/ic_black_back_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/titleTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_7sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:includeFontPadding="false"
+            android:text="Features"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_16sdp"
+            app:layout_constraintBottom_toBottomOf="@id/backIV"
+            app:layout_constraintStart_toEndOf="@id/backIV"
+            app:layout_constraintTop_toTopOf="@id/backIV" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contentScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomActionBarCL"
+        app:layout_constraintTop_toBottomOf="@id/constraintCL">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:paddingTop="@dimen/_18sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bankCardCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_green_curve_more"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingTop="@dimen/_16sdp"
+                android:paddingBottom="@dimen/_13sdp"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:layout_editor_absoluteX="36dp">
+
+                <ImageView
+                    android:id="@+id/bankLogoIV"
+                    android:layout_width="@dimen/_105sdp"
+                    android:layout_height="@dimen/_37sdp"
+                    android:scaleType="fitStart"
+                    android:src="@drawable/ic_liberty_crest_bank"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/bankNameTV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Liberty Crest Bank"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_15sdp"
+                    app:layout_constraintTop_toBottomOf="@id/bankLogoIV" />
+
+                <TextView
+                    android:id="@+id/programNameTV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:text="National Flood Insurance Program"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_11sdp"
+                    app:layout_constraintTop_toBottomOf="@id/bankNameTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/addOnsCardCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:background="@drawable/bg_round_grey"
+                android:paddingHorizontal="@dimen/_16sdp"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_12sdp"
+                app:layout_constraintTop_toBottomOf="@id/bankCardCL">
+
+                <TextView
+                    android:id="@+id/freeAddOnsTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Free Add-ons"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_11sdp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/addOnOneCheckIV"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_11sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/freeAddOnsTV" />
+
+                <TextView
+                    android:id="@+id/addOnOneTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:text="Loss of Rent $50k/month For 6 months"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintBottom_toBottomOf="@id/addOnOneCheckIV"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/addOnOneCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/addOnOneCheckIV" />
+
+                <ImageView
+                    android:id="@+id/addOnTwoCheckIV"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginTop="@dimen/_9sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/addOnOneTV" />
+
+                <TextView
+                    android:id="@+id/addOnTwoTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_1sdp"
+                    android:text="Rent For Alternate Housing $50k/month for 6\nmonths"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/addOnTwoCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/addOnTwoCheckIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/whatsCoveredTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:includeFontPadding="false"
+                android:text="What's covered"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_15sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/addOnsCardCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/fireCoverageCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_13sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                app:layout_constraintTop_toBottomOf="@id/whatsCoveredTV">
+
+                <ImageView
+                    android:id="@+id/fireCheckIV"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/fireTitleTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Fire"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/fireArrowIV"
+                    app:layout_constraintStart_toEndOf="@id/fireCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/fireCheckIV" />
+
+                <ImageView
+                    android:id="@+id/fireArrowIV"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/fireTitleTV" />
+
+                <TextView
+                    android:id="@+id/fireDescriptionTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_1sdp"
+                    android:text="Coverage against damage to your house and\nhousehold goods caused by fire."
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/fireArrowIV"
+                    app:layout_constraintStart_toStartOf="@id/fireTitleTV"
+                    app:layout_constraintTop_toBottomOf="@id/fireTitleTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/explosionCoverageCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                app:layout_constraintTop_toBottomOf="@id/fireCoverageCL">
+
+                <ImageView
+                    android:id="@+id/explosionCheckIV"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/explosionTitleTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Explosion or Implosion"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/explosionArrowIV"
+                    app:layout_constraintStart_toEndOf="@id/explosionCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/explosionCheckIV" />
+
+                <ImageView
+                    android:id="@+id/explosionArrowIV"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/explosionTitleTV" />
+
+                <TextView
+                    android:id="@+id/explosionDescriptionTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_1sdp"
+                    android:text="Coverages against destruction or damage\ncaused due to explosion or implosion."
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/explosionArrowIV"
+                    app:layout_constraintStart_toStartOf="@id/explosionTitleTV"
+                    app:layout_constraintTop_toBottomOf="@id/explosionTitleTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/lightningCoverageCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                app:layout_constraintTop_toBottomOf="@id/explosionCoverageCL">
+
+                <ImageView
+                    android:id="@+id/lightningCheckIV"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/lightningTitleTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Lightning"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/lightningArrowIV"
+                    app:layout_constraintStart_toEndOf="@id/lightningCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/lightningCheckIV" />
+
+                <ImageView
+                    android:id="@+id/lightningArrowIV"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/lightningTitleTV" />
+
+                <TextView
+                    android:id="@+id/lightningDescriptionTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_1sdp"
+                    android:text="Coverages against damage or destruction\ncaused to the property due to lightning."
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/lightningArrowIV"
+                    app:layout_constraintStart_toStartOf="@id/lightningTitleTV"
+                    app:layout_constraintTop_toBottomOf="@id/lightningTitleTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/earthquakeCoverageCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_1sdp"
+                app:layout_constraintTop_toBottomOf="@id/lightningCoverageCL">
+
+                <ImageView
+                    android:id="@+id/earthquakeCheckIV"
+                    android:layout_width="@dimen/_14sdp"
+                    android:layout_height="@dimen/_14sdp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/light_sky_color"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/earthquakeTitleTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:fontFamily="@font/proxima_nova_semibold"
+                    android:includeFontPadding="false"
+                    android:text="Earthquake"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/earthquakeArrowIV"
+                    app:layout_constraintStart_toEndOf="@id/earthquakeCheckIV"
+                    app:layout_constraintTop_toTopOf="@id/earthquakeCheckIV" />
+
+                <ImageView
+                    android:id="@+id/earthquakeArrowIV"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_15sdp"
+                    android:src="@drawable/ic_arrow_down"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/earthquakeTitleTV" />
+
+                <TextView
+                    android:id="@+id/earthquakeDescriptionTV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:fontFamily="@font/proxima_nova_regular"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="@dimen/_1sdp"
+                    android:text="Coverages are provided against the cases\nwhere there is property damage in the event\nof an earthquake."
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/_13sdp"
+                    app:layout_constraintEnd_toStartOf="@id/earthquakeArrowIV"
+                    app:layout_constraintStart_toStartOf="@id/earthquakeTitleTV"
+                    app:layout_constraintTop_toBottomOf="@id/earthquakeTitleTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottomActionBarCL"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_75sdp"
+        android:background="@color/white_blue1"
+        android:elevation="@dimen/_8sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/glActionVertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.55" />
+
+        <TextView
+            android:id="@+id/premiumPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_20sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            android:text="Premium - "
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15ssp"
+            app:layout_constraintBaseline_toBaselineOf="@id/premiumPriceTV"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/premiumPriceTV"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/premiumPriceTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:includeFontPadding="false"
+            android:text="$ 23,364"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_15ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/glActionVertical"
+            app:layout_constraintStart_toEndOf="@id/premiumPrice"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/paySecurelyBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:background="@drawable/bg_light_sky"
+            android:elevation="@dimen/_2sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingVertical="@dimen/_12sdp"
+            android:text="Pay Securely"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_13ssp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/glActionVertical"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

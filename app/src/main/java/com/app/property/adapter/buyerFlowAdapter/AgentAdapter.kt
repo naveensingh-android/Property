@@ -6,8 +6,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.property.dataModel.AgentModel
 import com.app.property.databinding.ItemAgentsBinding
 
-class AgentAdapter(private val agentList: List<AgentModel>) :
-    RecyclerView.Adapter<AgentAdapter.AgentViewHolder>() {
+
+
+
+// 1. Add a lambda parameter: (AgentModel) -> Unit
+class AgentAdapter(
+    private val agentList: List<AgentModel>,
+    private val onItemClick: (AgentModel) -> Unit
+) : RecyclerView.Adapter<AgentAdapter.AgentViewHolder>() {
 
     class AgentViewHolder(val binding: ItemAgentsBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -21,10 +27,16 @@ class AgentAdapter(private val agentList: List<AgentModel>) :
 
     override fun onBindViewHolder(holder: AgentViewHolder, position: Int) {
         val agent = agentList[position]
+
         holder.binding.apply {
             tvAgentName.text = agent.name
             userRatingTV.text = agent.rating
             ivAgentProfile.setImageResource(agent.profileImage)
+
+            // 2. Set the click listener on the root view (the whole item)
+            root.setOnClickListener {
+                onItemClick(agent)
+            }
         }
     }
 

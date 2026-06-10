@@ -112,20 +112,13 @@ class ChatActivity : AppCompatActivity() {
         val dialog = BottomSheetDialog(this, R.style.BottomSheetDialogTheme)
         dialog.setContentView(bottomBinding.root)
 
-        // --- Add this block to remove the background blur/dim ---
         dialog.window?.let { window ->
-            // This removes the dark overlay (dim)
-            window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
 
-            /* Optional: If you want the background to be interactive while
-               the sheet is open, uncomment the line below:
-               window.addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL)
-            */
+            window.setDimAmount(0.45f)
         }
 
         bottomBinding.saveTV.setOnClickListener {
-//            val intent = Intent(this, LandingScreenActivity::class.java)
-//            startActivity(intent)
             dialog.dismiss()
         }
 

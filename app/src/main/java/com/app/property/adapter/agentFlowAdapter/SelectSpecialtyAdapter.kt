@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.property.R
 import com.app.property.dataModel.SelectSpecialtyModel
 import com.app.property.databinding.ItemSelectSpecialtyListBinding
+import com.app.property.databinding.ItemSpecalListBinding
 
 class SelectSpecialtyAdapter(
     private val onItemClick: (SelectSpecialtyModel) -> Unit
@@ -15,7 +16,7 @@ class SelectSpecialtyAdapter(
 
     private var selectedPosition = -1
 
-    inner class ViewHolder(private val binding: ItemSelectSpecialtyListBinding) :
+    inner class ViewHolder(private val binding: ItemSpecalListBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: SelectSpecialtyModel, isSelected: Boolean) {
@@ -44,7 +45,7 @@ class SelectSpecialtyAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemSelectSpecialtyListBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = ItemSpecalListBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return ViewHolder(binding)
     }
 

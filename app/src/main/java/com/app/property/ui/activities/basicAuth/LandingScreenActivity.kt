@@ -36,7 +36,7 @@ class LandingScreenActivity : AppCompatActivity() {
                 navigateToLogin(FLOW_VENDOR)
             }
             continueBuyerSellerTV.setOnClickListener {
-//                navigateToLogin(FLOW_BUYER)
+                navigateToLogin(FLOW_BUYER)
             }
         }
     }

@@ -15,12 +15,14 @@ import com.app.property.dataModel.ClientThriveModel
 import com.app.property.databinding.FragmentBuyersOnBoardingStep4Binding
 import com.app.property.databinding.FragmentBuyersOnBoardingStep9Binding
 import com.app.property.ui.activities.basicAuth.AgentFlowBottomNavActivity
+import com.app.property.ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity
+import com.app.property.utils.BaseOnboardingFragment
 import com.app.property.utils.CustomTypefaceSpan
 import com.app.property.utils.getAppFont
 import com.app.property.utils.withSpan
 
 
-class BuyersOnBoardingStep9Fragment : Fragment() {
+class BuyersOnBoardingStep9Fragment : BaseOnboardingFragment() {
 
     private var _binding: FragmentBuyersOnBoardingStep9Binding? = null
     private val binding get() = _binding!!
@@ -93,8 +95,9 @@ class BuyersOnBoardingStep9Fragment : Fragment() {
 
     private fun setupClicks() = with(binding) {
 
+        nextTV.setOnClickListener { next() }
         skipTV.setOnClickListener {
-            val intent = Intent(requireContext(), AgentFlowBottomNavActivity::class.java)
+            val intent = Intent(requireContext(), BuyerFlowBottomNavActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }

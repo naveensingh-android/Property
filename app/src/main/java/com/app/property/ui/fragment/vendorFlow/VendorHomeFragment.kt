@@ -9,8 +9,11 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSnapHelper
 import com.app.property.R
+import com.app.property.adapter.agentFlowAdapter.NearbyVendorsAdapter
 import com.app.property.adapter.agentFlowAdapter.PropertyLocationAdapter
+import com.app.property.dataModel.PropertyItem
 import com.app.property.databinding.BottomsheetSendQuotationBinding
 import com.app.property.databinding.FragmentVendorHomeBinding
 import com.app.property.ui.activities.NotificationsActivity
@@ -27,16 +30,18 @@ class VendorHomeFragment : Fragment() {
 
     private val propertyAdapter by lazy {
         PropertyLocationAdapter(
-            onItemClick = { propertyName ->
+            onItemClick = { propertyItem ->
                 val intent = Intent(requireContext(), VendorDetailscreenActivity::class.java)
-                intent.putExtra("PROPERTY_NAME", propertyName)
+                intent.putExtra("PROPERTY_NAME", propertyItem.name)
                 startActivity(intent)
             },
-            onSendQuotationClick = { propertyName ->
-                showQuotationBottomSheet(propertyName)
+            onSendQuotationClick = { propertyItem ->
+                showQuotationBottomSheet(propertyItem.name)
             }
         )
     }
+
+    private val nearbyVendorsAdapter by lazy { NearbyVendorsAdapter() }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -50,9 +55,23 @@ class VendorHomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         setupClicks()
+        initVendorsRecyclerView()
         updateTabs(binding.activeLeadsTV)
     }
 
+    private fun initVendorsRecyclerView() {
+        binding.nearbyVendorsRV.apply {
+            layoutManager = LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
+            adapter = nearbyVendorsAdapter
+            val snapHelper = LinearSnapHelper()
+            snapHelper.attachToRecyclerView(this)
+            nearbyVendorsAdapter.submitList(List(4) { Unit })
+        }
+    }
 
     private fun showQuotationBottomSheet(propertyName: String) {
         showBottomSheetDialog1(
@@ -60,14 +79,10 @@ class VendorHomeFragment : Fragment() {
             BottomsheetSendQuotationBinding::inflate
         ) { sheetBinding, dialog ->
 
-            // --- ADD THIS SECTION TO INCREASE BLUR/DIM ---
             dialog.window?.let { window ->
-                // Ensure the dim flag is on
                 window.addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-                // 0.7f - 0.8f provides that heavy "blurred" focus look
                 window.setDimAmount(0.7f)
             }
-            // --------------------------------------------
 
             sheetBinding.apply {
                 cancelIV.setSafeOnClickListener {
@@ -87,7 +102,12 @@ class VendorHomeFragment : Fragment() {
             adapter = propertyAdapter
         }
 
-        val dummyData = listOf("4 BHK Duplex", "Luxury Penthouse", "Modern Studio", "Family Villa")
+        val dummyData = listOf(
+            PropertyItem("1", "4 BHK Duplex", isSold = true),
+            PropertyItem("2", "Luxury Penthouse", isSold = false),
+            PropertyItem("3", "Modern Studio", isSold = true),
+            PropertyItem("4", "Family Villa", isSold = false)
+        )
         propertyAdapter.submitList(dummyData)
     }
 
@@ -108,7 +128,6 @@ class VendorHomeFragment : Fragment() {
             val intent = Intent(requireContext(), ChatWithAIActivity::class.java)
             startActivity(intent)
         }
-
     }
 
     private fun updateTabs(selectedTab: TextView) {

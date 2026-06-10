@@ -1,17 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="wrap_content"
+    android:layout_width="@dimen/_130sdp"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/_6sdp"
-    android:background="@drawable/bg_agent_card"
-    android:padding="@dimen/_16sdp">
+    android:background="@color/white"
+    >
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_40sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/iv_agent_profile"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="@drawable/bg_agent_card"
+        />
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/iv_agent_profile"
         android:layout_width="@dimen/_100sdp"
         android:layout_height="@dimen/_100sdp"
         android:padding="@dimen/_2sdp"
+        android:layout_marginHorizontal="@dimen/_10sdp"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_profile_image"
         app:layout_constraintEnd_toEndOf="parent"
@@ -25,7 +37,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
         android:gravity="center"
-        android:text="Isabella Wilson"
+        android:text="@string/isabella_wilson"
         android:textColor="@color/black"
         android:textSize="@dimen/_12sdp"
         android:fontFamily="@font/pop_medium"
@@ -38,7 +50,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingVertical="@dimen/_3sdp"
-        android:paddingHorizontal="@dimen/_4sdp"
+        android:paddingHorizontal="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="@dimen/_10sdp"
         android:background="@drawable/bg_rating_green"
         app:layout_constraintTop_toBottomOf="@+id/tv_agent_name"
         app:layout_constraintStart_toStartOf="parent"
@@ -46,23 +60,23 @@
         android:layout_marginTop="@dimen/_5sdp">
 
 
-    <TextView
-        android:id="@+id/userRatingTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="4.5"
-        android:textColor="@color/white"
-        android:textSize="@dimen/_10sdp"
-        android:fontFamily="@font/proxima_nova_regular"
-        android:includeFontPadding="false"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        />
+        <TextView
+            android:id="@+id/userRatingTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4.5"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            android:includeFontPadding="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
 
         <ImageView
-            android:layout_width="@dimen/_10sdp"
-            android:layout_height="@dimen/_10sdp"
+            android:layout_width="@dimen/_9sdp"
+            android:layout_height="@dimen/_9sdp"
             android:layout_marginStart="@dimen/_3sdp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"

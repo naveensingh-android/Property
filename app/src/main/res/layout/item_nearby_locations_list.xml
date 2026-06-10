@@ -13,7 +13,7 @@
         android:text="Schools"
         android:fontFamily="@font/proxima_nova_medium"
         android:textSize="@dimen/_10sdp"
-        android:textColor="@color/black"
+        android:textColor="@color/location_text_selector"
         android:background="@drawable/bg_location_item_selector"
         android:paddingHorizontal="@dimen/_10sdp"
         android:paddingVertical="@dimen/_8sdp"

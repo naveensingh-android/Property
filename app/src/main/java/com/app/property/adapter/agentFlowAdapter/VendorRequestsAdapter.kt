@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.property.databinding.ItemVendorListBinding
 
 class VendorRequestsAdapter(
-    private val onItemClick: (Int) -> Unit // Lambda to handle navigation
+    private val onItemClick: (Int) -> Unit // Lambda to handle navigation to VendorDetailActivity
 ) : ListAdapter<Int, VendorRequestsAdapter.ViewHolder>(DiffCallback()) {
 
     private var currentTab = 0
@@ -31,19 +31,33 @@ class VendorRequestsAdapter(
     class ViewHolder(private val binding: ItemVendorListBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Int, currentTab: Int, onItemClick: (Int) -> Unit) {
 
+            // Dummy data binding logic
             if (absoluteAdapterPosition % 2 == 0) {
                 binding.serviceNameTV.text = "Deep Home Cleaning"
             } else {
                 binding.serviceNameTV.text = "AC Repair & Maintenance"
             }
 
+            // 1. Root item click opens the VendorDetailActivity
+            binding.root.setOnClickListener {
+                onItemClick(item)
+            }
+
+            // 2. Tab specific visibility and button click logic
             if (currentTab == 0) {
                 binding.cancelTV.visibility = View.VISIBLE
+
+                // Handle click safely without opening the activity
                 binding.cancelTV.setOnClickListener {
-                    onItemClick(item)
+                    // TODO: Handle cancel logic here if needed (e.g., via another callback)
                 }
             } else {
                 binding.cancelTV.visibility = View.GONE
+            }
+
+            // 3. Prevent requestAllTV from opening the activity
+            binding.requestAllTV.setOnClickListener {
+                // TODO: Handle request all logic here if needed
             }
         }
     }

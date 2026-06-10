@@ -4,15 +4,27 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.MetricAffectingSpan
+import android.transition.TransitionManager
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.PopupWindow
 import android.widget.TextView
+import androidx.annotation.FontRes
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.viewbinding.ViewBinding
+import com.app.property.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import java.text.SimpleDateFormat
@@ -20,6 +32,80 @@ import java.util.Calendar
 import java.util.Locale
 
 
+
+fun View.showCustomXmlMenu(
+    onRename: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val inflater = LayoutInflater.from(context)
+    val popupView: View = inflater.inflate(R.layout.layout_favorite_popup, null)
+
+    // Using exact measurements to lock the window sizing
+    val popupWindow = PopupWindow(
+        popupView,
+        ViewGroup.LayoutParams.WRAP_CONTENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT,
+        true
+    )
+
+    popupView.findViewById<View>(R.id.llRename)?.setOnClickListener {
+        onRename()
+        popupWindow.dismiss()
+    }
+
+    popupView.findViewById<View>(R.id.llDelete)?.setOnClickListener {
+        onDelete()
+        popupWindow.dismiss()
+    }
+
+    popupView.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+
+    // Shift left to align the right edge of the popup perfectly with the right edge of menuIV
+    // Added an extra -8px tweak to account for the card elevation shadow offset
+    val xOffset = -(popupView.measuredWidth - this.width) - 8
+    val yOffset = 12
+
+    popupWindow.showAsDropDown(this, xOffset, yOffset)
+}
+
+fun toggleSwitch(imageView: ImageView, isCurrentlyOn: Boolean): Boolean {
+    val newState = !isCurrentlyOn
+    imageView.setImageResource(
+        if (newState) R.drawable.ic_switch_toggle_on
+        else R.drawable.ic_switch_toggle_off
+    )
+    return newState
+}
+
+fun expandable(
+    headerTitle: TextView,
+    toggleIcon: ImageView,
+    contentLayout: ConstraintLayout
+) {
+    val toggleListener = View.OnClickListener {
+// Animate the parent layout change
+        TransitionManager.beginDelayedTransition(contentLayout.parent as ViewGroup)
+
+        val isVisible = contentLayout.visibility == View.VISIBLE
+
+// Toggle visibility
+        contentLayout.visibility = if (isVisible) View.GONE else View.VISIBLE
+
+// Rotate icon
+        toggleIcon.animate()
+            .rotation(if (isVisible) 0f else 180f)
+            .setDuration(300)
+            .start()
+    }
+
+// Attach the listener
+    headerTitle.setOnClickListener(toggleListener)
+    toggleIcon.setOnClickListener(toggleListener)
+}
+class CustomTypefaceSpan(private val typeface: Typeface) : MetricAffectingSpan() {
+    override fun updateDrawState(ds: TextPaint) { ds.typeface = typeface }
+    override fun updateMeasureState(ms: TextPaint) { ms.typeface = typeface }
+}
 fun TextView.setTxt(text: String?){
     this.text = text ?: ""
 }
@@ -30,6 +116,21 @@ fun TextView.setTxt(value: Int?){
         this.text = value.toString()
     }
 }
+
+
+inline fun SpannableStringBuilder.withSpan(
+    span: Any,
+    action: SpannableStringBuilder.() -> Unit
+): SpannableStringBuilder {
+    val start = length
+    action()
+    setSpan(span, start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    return this
+}
+fun Context.getAppFont(@FontRes fontRes: Int): Typeface? {
+    return ResourcesCompat.getFont(this, fontRes)
+}
+
 
 
 //safe click listener
@@ -104,7 +205,7 @@ inline fun <T : ViewBinding> showBottomSheetDialog(
     dialog.setCancelable(cancelable)
     dialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
 
-    // 🔹 Force full expansion4
+// 🔹 Force full expansion4
     dialog.setOnShowListener { d ->
         val bottomSheet = (d as BottomSheetDialog).findViewById<FrameLayout>(
             com.google.android.material.R.id.design_bottom_sheet
@@ -153,10 +254,10 @@ inline fun <T : ViewBinding> showBottomSheetDialog3(
         bottomSheet?.let {
             val behavior = BottomSheetBehavior.from(it)
 
-            behavior.isFitToContents = false        // 🔥 REQUIRED
+            behavior.isFitToContents = false // 🔥 REQUIRED
             behavior.halfExpandedRatio = halfRatio // 0.4–0.6 recommended
             behavior.state = BottomSheetBehavior.STATE_HALF_EXPANDED
-            behavior.skipCollapsed = false          // allow drag down
+            behavior.skipCollapsed = false // allow drag down
         }
     }
 
@@ -208,20 +309,20 @@ inline fun <T : ViewBinding> showBottomSheetDialogFullScreen(
         bottomSheet?.let {
             val behavior = BottomSheetBehavior.from(it)
 
-            // ✅ Set full height
+// ✅ Set full height
             val layoutParams = it.layoutParams
             layoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT
             it.layoutParams = layoutParams
 
-            // ✅ Force full expansion
+// ✅ Force full expansion
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
             behavior.skipCollapsed = true
 
-            // ✅ Ensure the background goes edge-to-edge
+// ✅ Ensure the background goes edge-to-edge
             it.setBackgroundColor(Color.TRANSPARENT)
         }
 
-        // ✅ Make sure the window uses the full height of the screen
+// ✅ Make sure the window uses the full height of the screen
         dialog.window?.setLayout(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
@@ -232,5 +333,4 @@ inline fun <T : ViewBinding> showBottomSheetDialogFullScreen(
     onBind(binding, dialog)
     dialog.show()
 }
-
 

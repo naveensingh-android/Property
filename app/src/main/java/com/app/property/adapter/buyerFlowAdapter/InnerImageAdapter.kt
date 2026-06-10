@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.app.property.dataModel.PropertyImage
+import com.app.property.dataModel.PropertyImage1
 import com.app.property.databinding.ItemPropertyOverviewBinding
 
 class InnerImageAdapter(private val imageList: List<PropertyImage>) :

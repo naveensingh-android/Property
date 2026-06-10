@@ -6,13 +6,15 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.app.property.dataModel.PropertyItem
 import com.app.property.databinding.ItemLocationCardListBinding
 
 class PropertyLocationAdapter(
-    private val onItemClick: (String) -> Unit,
-    private val onSendQuotationClick: (String) -> Unit
-) : ListAdapter<String, PropertyLocationAdapter.ViewHolder>(PropertyDiffCallback()) {
+    private val onItemClick: (PropertyItem) -> Unit,
+    private val onSendQuotationClick: (PropertyItem) -> Unit
+) : ListAdapter<PropertyItem, PropertyLocationAdapter.ViewHolder>(PropertyDiffCallback()) {
 
+    // Retaining your tab filter logic, if needed globally across tabs
     private var showActions: Boolean = true
 
     fun setActionVisibility(visible: Boolean) {
@@ -34,28 +36,37 @@ class PropertyLocationAdapter(
     inner class ViewHolder(private val binding: ItemLocationCardListBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(propertyName: String) {
+        fun bind(item: PropertyItem) {
             binding.apply {
-                propertyNameTV.text = propertyName
-                propertyLocTV.text = "Newark, New Jersey"
+                propertyNameTV.text = item.name
+                propertyLocTV.text = item.location
 
-                val visibility = if (showActions) View.VISIBLE else View.GONE
-                soldTV.visibility = visibility
-                sendQuotationTV.visibility = visibility
+                // Condition 1: Check your tab filter (showActions)
+                // Condition 2: Check individual item status (item.isSold)
+                if (showActions) {
+                    soldTV.visibility = if (item.isSold) View.VISIBLE else View.GONE
+                    sendQuotationTV.visibility = if (item.isSold) View.VISIBLE else View.GONE
+                } else {
+                    soldTV.visibility = View.GONE
+                    sendQuotationTV.visibility = View.GONE
+                }
 
                 root.setOnClickListener {
-                    onItemClick(propertyName)
+                    onItemClick(item)
                 }
 
                 sendQuotationTV.setOnClickListener {
-                    onSendQuotationClick(propertyName)
+                    onSendQuotationClick(item)
                 }
             }
         }
     }
 
-    class PropertyDiffCallback : DiffUtil.ItemCallback<String>() {
-        override fun areItemsTheSame(oldItem: String, newItem: String): Boolean = oldItem == newItem
-        override fun areContentsTheSame(oldItem: String, newItem: String): Boolean = oldItem == newItem
+    class PropertyDiffCallback : DiffUtil.ItemCallback<PropertyItem>() {
+        override fun areItemsTheSame(oldItem: PropertyItem, newItem: PropertyItem): Boolean =
+            oldItem.id == newItem.id
+
+        override fun areContentsTheSame(oldItem: PropertyItem, newItem: PropertyItem): Boolean =
+            oldItem == newItem
     }
 }

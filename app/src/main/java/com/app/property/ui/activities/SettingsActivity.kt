@@ -25,14 +25,28 @@ class SettingsActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
 
+        updateSwitchStates(isVendorSelected = true)
         setupClicks()
     }
 
     private fun setupClicks() = with(binding) {
 
-
         backIV.setOnClickListener {
             finish()
+        }
+
+        switchToVendorSwitch.setOnClickListener {
+            updateSwitchStates(isVendorSelected = true)
+        }
+        switchToVendorCL.setOnClickListener {
+            updateSwitchStates(isVendorSelected = true)
+        }
+
+        switchToBuyerSwitch.setOnClickListener {
+            updateSwitchStates(isVendorSelected = false)
+        }
+        switchToBuyerCL.setOnClickListener {
+            updateSwitchStates(isVendorSelected = false)
         }
 
         deleteAccountCL.setOnClickListener {
@@ -71,6 +85,18 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+    }
+
+    private fun updateSwitchStates(isVendorSelected: Boolean) = with(binding) {
+        if (isVendorSelected) {
+            switchToVendorSwitch.setImageResource(R.drawable.ic_green_switch_img)
+            switchToBuyerSwitch.setImageResource(R.drawable.ic_white_switch_img)
+
+        } else {
+            switchToVendorSwitch.setImageResource(R.drawable.ic_white_switch_img)
+            switchToBuyerSwitch.setImageResource(R.drawable.ic_green_switch_img)
+
+        }
     }
 
     private fun showDeleteAccountBottomSheet() {

@@ -21,15 +21,31 @@
         />
 
     <TextView
+        android:id="@+id/descriptionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Every Property. Every Pro.\nOne App."
+        android:textSize="@dimen/_18sdp"
+        android:gravity="center"
+        android:textColor="@color/white"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/propertyLogoIV"
+        app:layout_constraintStart_toStartOf="@+id/propertyLogoIV"
+        app:layout_constraintEnd_toEndOf="@+id/propertyLogoIV"
+        />
+
+    <TextView
         android:id="@+id/signUpTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Sign Up"
         android:textSize="@dimen/_14sdp"
         android:textColor="@color/white"
+        android:layout_marginTop="@dimen/_8sdp"
         app:layout_constraintHorizontal_chainStyle="packed"
         android:fontFamily="@font/proxima_nova_semibold"
-        app:layout_constraintTop_toBottomOf="@+id/propertyLogoIV"
+        app:layout_constraintTop_toBottomOf="@+id/descriptionTV"
         app:layout_constraintStart_toStartOf="@+id/propertyLogoIV"
         app:layout_constraintEnd_toStartOf="@+id/logInTV"
         />

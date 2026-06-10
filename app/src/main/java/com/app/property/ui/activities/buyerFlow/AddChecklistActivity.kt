@@ -1,6 +1,7 @@
 package com.app.property.ui.activities.buyerFlow
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -14,7 +15,7 @@ class AddChecklistActivity : AppCompatActivity() {
     }
 
     private lateinit var addedChecklistAdapter: AddedChecklistAdapter
-    private val checklistItemsList = mutableListOf<String>()
+    private val checklistItemsList = mutableListOf("Compare Properties")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +35,7 @@ class AddChecklistActivity : AppCompatActivity() {
             val currentItemName = checklistNameET.text.toString().trim()
             if (currentItemName.isNotEmpty()) {
                 checklistItemsList.add(currentItemName)
-
-                addedChecklistAdapter.submitList(checklistItemsList.toList())
+                refreshChecklistItems()
 
                 checklistNameET.text?.clear()
             } else {
@@ -49,13 +49,20 @@ class AddChecklistActivity : AppCompatActivity() {
         addedChecklistAdapter = AddedChecklistAdapter { position ->
             if (position in checklistItemsList.indices) {
                 checklistItemsList.removeAt(position)
-                addedChecklistAdapter.submitList(checklistItemsList.toList())
+                refreshChecklistItems()
             }
         }
 
         binding.addedItemsRV.apply {
             layoutManager = LinearLayoutManager(this@AddChecklistActivity)
             adapter = addedChecklistAdapter
+            isNestedScrollingEnabled = false
         }
+        refreshChecklistItems()
+    }
+
+    private fun refreshChecklistItems() = with(binding) {
+        addedItemsRV.visibility = if (checklistItemsList.isEmpty()) View.GONE else View.VISIBLE
+        addedChecklistAdapter.submitList(checklistItemsList.toList())
     }
 }

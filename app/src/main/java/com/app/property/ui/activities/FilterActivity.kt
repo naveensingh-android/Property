@@ -45,9 +45,10 @@ class FilterActivity : AppCompatActivity() {
         binding = ActivityFilterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+
         setupClicks()
-        setupChart()
-        setupSeekBar()
+//        setupChart()
+//        setupSeekBar()
         setupRecycler()
         setupPropertyRecycler()
     }
@@ -106,70 +107,70 @@ class FilterActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupChart() = with(binding.barChart) {
-        description.isEnabled = false
-        legend.isEnabled = false
-        axisLeft.isEnabled = false
-        axisRight.isEnabled = false
-        xAxis.isEnabled = false
-        setTouchEnabled(false)
-        setScaleEnabled(false)
-        setPinchZoom(false)
-        setDrawGridBackground(false)
-        setViewPortOffsets(0f, 0f, 0f, 0f)
-    }
+//    private fun setupChart() = with(binding.barChart) {
+//        description.isEnabled = false
+//        legend.isEnabled = false
+//        axisLeft.isEnabled = false
+//        axisRight.isEnabled = false
+//        xAxis.isEnabled = false
+//        setTouchEnabled(false)
+//        setScaleEnabled(false)
+//        setPinchZoom(false)
+//        setDrawGridBackground(false)
+//        setViewPortOffsets(0f, 0f, 0f, 0f)
+//    }
 
-    private fun updateChart(start: Int, end: Int) {
-        val entries = ArrayList<BarEntry>()
-        val colors = ArrayList<Int>()
-        for (i in values.indices) {
-            entries.add(BarEntry(i.toFloat(), values[i]))
-            colors.add(
-                if (start >= 0 && i in start..end) Color.parseColor("#00C9BD")
-                else Color.LTGRAY
-            )
-        }
-        val dataSet = BarDataSet(entries, "").apply {
-            setDrawValues(false)
-            this.colors = colors
-        }
-        binding.barChart.data = BarData(dataSet).apply {
-            barWidth = 0.6f
-        }
-        binding.barChart.invalidate()
-    }
-
-    private fun setupSeekBar() {
-        val maxIndex = values.lastIndex.toFloat()
-        binding.rangeSeekBar.setRange(0f, maxIndex)
-        binding.rangeSeekBar.setProgress(0f, 0f)
-        updateChart(-1, -1)
-
-        binding.rangeSeekBar.setOnRangeChangedListener(object : OnRangeChangedListener {
-            override fun onRangeChanged(
-                view: RangeSeekBar,
-                leftValue: Float,
-                rightValue: Float,
-                isFromUser: Boolean
-            ) {
-                val start = leftValue.toInt()
-                val end = rightValue.toInt()
-
-                // Changed .setTxt to .text
-                binding.minimumTV.text = "$${(start * 2941.14).toInt()}"
-                binding.maximumTV.text = "$${(end * 2941.14).toInt()}"
-
-                minPriceFilter = if (leftValue > 0) (start * 2941.14).toInt().toString() else ""
-                maxPriceFilter = if (rightValue > 0) (end * 2941.14).toInt().toString() else ""
-
-                if (start == 0 && end == 0) updateChart(-1, -1)
-                else updateChart(start, end)
-            }
-
-            override fun onStartTrackingTouch(view: RangeSeekBar?, isLeft: Boolean) {}
-            override fun onStopTrackingTouch(view: RangeSeekBar?, isLeft: Boolean) {}
-        })
-    }
+//    private fun updateChart(start: Int, end: Int) {
+//        val entries = ArrayList<BarEntry>()
+//        val colors = ArrayList<Int>()
+//        for (i in values.indices) {
+//            entries.add(BarEntry(i.toFloat(), values[i]))
+//            colors.add(
+//                if (start >= 0 && i in start..end) Color.parseColor("#00C9BD")
+//                else Color.LTGRAY
+//            )
+//        }
+//        val dataSet = BarDataSet(entries, "").apply {
+//            setDrawValues(false)
+//            this.colors = colors
+//        }
+//        binding.barChart.data = BarData(dataSet).apply {
+//            barWidth = 0.6f
+//        }
+//        binding.barChart.invalidate()
+//    }
+//
+//    private fun setupSeekBar() {
+//        val maxIndex = values.lastIndex.toFloat()
+//        binding.rangeSeekBar.setRange(0f, maxIndex)
+//        binding.rangeSeekBar.setProgress(0f, 0f)
+//        updateChart(-1, -1)
+//
+//        binding.rangeSeekBar.setOnRangeChangedListener(object : OnRangeChangedListener {
+//            override fun onRangeChanged(
+//                view: RangeSeekBar,
+//                leftValue: Float,
+//                rightValue: Float,
+//                isFromUser: Boolean
+//            ) {
+//                val start = leftValue.toInt()
+//                val end = rightValue.toInt()
+//
+//                // Changed .setTxt to .text
+//                binding.minimumTV.text = "$${(start * 2941.14).toInt()}"
+//                binding.maximumTV.text = "$${(end * 2941.14).toInt()}"
+//
+//                minPriceFilter = if (leftValue > 0) (start * 2941.14).toInt().toString() else ""
+//                maxPriceFilter = if (rightValue > 0) (end * 2941.14).toInt().toString() else ""
+//
+//                if (start == 0 && end == 0) updateChart(-1, -1)
+//                else updateChart(start, end)
+//            }
+//
+//            override fun onStartTrackingTouch(view: RangeSeekBar?, isLeft: Boolean) {}
+//            override fun onStopTrackingTouch(view: RangeSeekBar?, isLeft: Boolean) {}
+//        })
+//    }
 
     // COMPANION OBJECT MUST BE INSIDE THE CLASS
     companion object {

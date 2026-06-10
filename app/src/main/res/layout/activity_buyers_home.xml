@@ -410,7 +410,7 @@
                     android:layout_marginStart="@dimen/_18sdp"
                     android:layout_marginTop="@dimen/_3sdp"
                     android:fontFamily="@font/proxima_nova_regular"
-                    android:text="@string/find_the_right_help_for_your_property_needs"
+                    android:text="Find the right help for your property needs"
                     android:textColor="@color/white_Red7"
                     android:textSize="@dimen/_11sdp"
                     app:layout_constraintEnd_toEndOf="parent"

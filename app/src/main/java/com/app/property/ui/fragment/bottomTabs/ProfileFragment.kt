@@ -2,8 +2,8 @@ package com.app.property.ui.fragment.bottomTabs
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.MotionEvent
 import android.view.View
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
@@ -42,27 +42,38 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         _binding = FragmentProfileBinding.bind(view)
         setupUI()
         setupClicks()
+        setUpRating()
+    }
+
+    private fun setUpRating() = with(binding) {
+        val skyWhite = ContextCompat.getColor(requireContext(), R.color.sky_white1)
+        val selectedRed = ContextCompat.getColor(requireContext(), R.color.yellow_color)
+
+        ratingView.apply {
+            setColors(emptyColor = skyWhite, filledColor = selectedRed)
+            setRating(4.0f)
+        }
     }
 
     private fun setupClicks() = with(binding) {
 
-        ratingBar.setOnTouchListener { view, event ->
-            // 1. Let the RatingBar process the touch event first so the stars fill up visually
-            view.onTouchEvent(event)
-
-            // 2. Detect when the user stops sliding/tapping and lifts their finger
-            if (event.action == MotionEvent.ACTION_UP) {
-                // Check if the release happened within the horizontal bounds of the rating bar
-                if (event.x >= 0 && event.x <= view.width && event.y >= 0 && event.y <= view.height) {
-
-                    // Open your Activity seamlessly
-                    val intent = Intent(requireContext(), RatingReviewsActivity::class.java)
-                    startActivity(intent)
-                }
-            }
-
-            true // Consume the event to ensure smooth touch tracking
-        }
+//        ratingBar.setOnTouchListener { view, event ->
+//            // 1. Let the RatingBar process the touch event first so the stars fill up visually
+//            view.onTouchEvent(event)
+//
+//            // 2. Detect when the user stops sliding/tapping and lifts their finger
+//            if (event.action == MotionEvent.ACTION_UP) {
+//                // Check if the release happened within the horizontal bounds of the rating bar
+//                if (event.x >= 0 && event.x <= view.width && event.y >= 0 && event.y <= view.height) {
+//
+//                    // Open your Activity seamlessly
+//                    val intent = Intent(requireContext(), RatingReviewsActivity::class.java)
+//                    startActivity(intent)
+//                }
+//            }
+//
+//            true // Consume the event to ensure smooth touch tracking
+//        }
 
         askViaCL.setSafeOnClickListener {
             val intent = Intent(requireContext(), ChatWithAIActivity::class.java)
@@ -145,10 +156,10 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             adapter = mTourAdapter
         }
 
-        latestCommentsRV.apply {
-            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-            adapter = mCommentsAdapter
-        }
+//        latestCommentsRV.apply {
+//            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+//            adapter = mCommentsAdapter
+//        }
 
         mYourAdapter.submitList(dummyList)
         mSavedAdapter.submitList(dummyList)

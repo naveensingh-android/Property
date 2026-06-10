@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_10sdp"
+    android:background="@drawable/bg_skyblue_rounded_corner"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:id="@+id/propertyIV"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/ic_compared_property_icon"/>
+
+    <TextView
+        android:id="@+id/propertyTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:fontFamily="@font/pop_semibold"
+        android:text="Compared Properties"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_11sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/propertyIV"
+        app:layout_constraintEnd_toStartOf="@+id/numberTV"
+        app:layout_constraintStart_toEndOf="@+id/propertyIV"
+        app:layout_constraintTop_toTopOf="@+id/propertyIV"/>
+
+    <ImageView
+        android:id="@+id/arrowIV"
+        android:layout_width="@dimen/_15sdp"
+        android:layout_height="@dimen/_15sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        android:padding="@dimen/_2sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/ic_grey_arrow_right"/>
+
+
+    <TextView
+        android:id="@+id/numberTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@+id/propertyIV"
+        app:layout_constraintBottom_toBottomOf="@+id/propertyIV"
+        android:text="3"
+        android:layout_marginEnd="@dimen/_3sdp"
+        app:layout_constraintEnd_toStartOf="@+id/arrowIV"
+        android:textColor="@color/white_Red7"
+        android:textSize="@dimen/_12sdp"
+        android:fontFamily="@font/pop_regular"
+        android:layout_marginStart="@dimen/_20sdp"/>
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

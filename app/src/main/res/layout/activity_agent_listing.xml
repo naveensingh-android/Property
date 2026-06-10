@@ -36,7 +36,7 @@
             android:id="@+id/titleTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Agent Listing"
+            android:text="New Leads"
             android:textColor="@color/black"
             android:textSize="@dimen/_16sdp"
             android:layout_marginStart="@dimen/_7sdp"

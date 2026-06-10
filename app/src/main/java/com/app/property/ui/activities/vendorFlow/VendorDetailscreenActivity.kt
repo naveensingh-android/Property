@@ -21,7 +21,6 @@ class VendorDetailscreenActivity : AppCompatActivity() {
 
     private val pagerAdapter by lazy { VendorDetailViewPagerAdapter() }
 
-    // Retrieve the property name passed from the previous fragment/activity
     private val propertyName: String by lazy {
         intent.getStringExtra("PROPERTY_NAME") ?: "Property Detail"
     }
@@ -30,11 +29,9 @@ class VendorDetailscreenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
-
         setupClicks()
         setupViewPager()
     }
-
 
     private fun showQuotationBottomSheet(name: String) {
         showBottomSheetDialog1(
@@ -63,7 +60,6 @@ class VendorDetailscreenActivity : AppCompatActivity() {
     private fun setupViewPager() = with(binding) {
         viewPager.adapter = pagerAdapter
 
-        // Dummy data for the pager
         val images = listOf(
             R.drawable.ic_property_im,
             R.drawable.ic_property_im,
@@ -72,7 +68,6 @@ class VendorDetailscreenActivity : AppCompatActivity() {
         )
         pagerAdapter.submitList(images)
 
-        // Attach TabLayout to ViewPager2
         TabLayoutMediator(tabLayoutIndicator, viewPager) { tab, _ ->
             tab.view.setPadding(0, 0, 0, 0)
         }.attach()
@@ -82,7 +77,6 @@ class VendorDetailscreenActivity : AppCompatActivity() {
         val inactiveWidth = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._17sdp)
         val gap = resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._4sdp)
 
-        // Initialize indicator widths and margins
         for (i in 0 until tabsContainer.childCount) {
             val tabView = tabsContainer.getChildAt(i)
             val params = tabView.layoutParams as ViewGroup.MarginLayoutParams

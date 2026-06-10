@@ -2,14 +2,16 @@ package com.app.property.adapter.agentFlowAdapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.app.property.dataModel.ChatItem
 import com.app.property.databinding.ItemChatListBinding
 
 class CommonChatAdapter(
-    private val onItemClick: (String) -> Unit
-) : ListAdapter<String, CommonChatAdapter.ChatViewHolder>(DiffCallback()) {
+    private val onItemClick: (ChatItem) -> Unit
+) : ListAdapter<ChatItem, CommonChatAdapter.ChatViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
         val binding = ItemChatListBinding.inflate(
@@ -24,15 +26,21 @@ class CommonChatAdapter(
         holder.bind(getItem(position))
     }
 
-    override fun getItemCount(): Int = 4
-
     class ChatViewHolder(
         private val binding: ItemChatListBinding,
-        private val onItemClick: (String) -> Unit
+        private val onItemClick: (ChatItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: String) = with(binding) {
-            nameTV.text = "User $absoluteAdapterPosition"
+        fun bind(item: ChatItem) = with(binding) {
+            nameTV.text = item.name
+            descriptionTV.text = item.description
+            ownerBuyerAdminTV.text = item.role
+
+            // Dynamically set the time, yesterday, or day name here
+            timeDateTV.text = item.timeOrDate
+
+            // Show/Hide badge based on the model data
+            notificationNumberTV.isVisible = item.showNotification
 
             root.setOnClickListener {
                 onItemClick(item)
@@ -40,8 +48,8 @@ class CommonChatAdapter(
         }
     }
 
-    class DiffCallback : DiffUtil.ItemCallback<String>() {
-        override fun areItemsTheSame(oldItem: String, newItem: String): Boolean = oldItem == newItem
-        override fun areContentsTheSame(oldItem: String, newItem: String): Boolean = oldItem == newItem
+    class DiffCallback : DiffUtil.ItemCallback<ChatItem>() {
+        override fun areItemsTheSame(oldItem: ChatItem, newItem: ChatItem): Boolean = oldItem.id == newItem.id
+        override fun areContentsTheSame(oldItem: ChatItem, newItem: ChatItem): Boolean = oldItem == newItem
     }
 }

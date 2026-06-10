@@ -18,8 +18,7 @@ class OnboardingStep2Fragment : BaseOnboardingFragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: FavoritesNeighborhoodAdapter
-    private var neighborhoodList = mutableListOf<
-            FavoritesNeighborhoodModel>()
+    private var neighborhoodList = mutableListOf<FavoritesNeighborhoodModel>()
     private var idCounter = 0
 
     override fun onCreateView(
@@ -36,16 +35,16 @@ class OnboardingStep2Fragment : BaseOnboardingFragment() {
 
         setupRecyclerView()
         setupClicks()
-        addInitialItem()
+        // ❌ Removed addInitialItem() so the list starts completely empty.
     }
 
     private fun setupRecyclerView() = with(binding) {
         adapter = FavoritesNeighborhoodAdapter(
             onRemoveClick = { item -> removeItem(item) },
             onNameChanged = { position, newName ->
-                // This prevents your data from disappearing when you add a new row
                 if (position != -1 && position < neighborhoodList.size) {
-                    neighborhoodList[position].name = newName
+                    // Create a new instance copy to ensure DiffUtil detects content changes perfectly
+                    neighborhoodList[position] = neighborhoodList[position].copy(name = newName)
                 }
             }
         )
@@ -68,10 +67,6 @@ class OnboardingStep2Fragment : BaseOnboardingFragment() {
             startActivity(intent)
             requireActivity().finish()
         }
-    }
-
-    private fun addInitialItem() {
-        addNewItem()
     }
 
     private fun addNewItem() {

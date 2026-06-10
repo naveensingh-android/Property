@@ -1,5 +1,6 @@
 package com.app.property.ui.fragment.buyerFlow
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,20 +18,43 @@ import com.app.property.adapter.agentFlowAdapter.SavedPropertiesAdapter
 import com.app.property.adapter.buyerFlowAdapter.AgentAdapter
 import com.app.property.adapter.buyerFlowAdapter.LuxuryAdapter
 import com.app.property.adapter.buyerFlowAdapter.RecentSearchAdapter
+import com.app.property.adapter.buyerFlowAdapter.RecentlyAddedPropertiesAdapter
 import com.app.property.adapter.buyerFlowAdapter.ServiceAdapter
 import com.app.property.dataModel.AgentModel
 import com.app.property.dataModel.LuxuryProperty
 import com.app.property.dataModel.RecentSearch
 import com.app.property.dataModel.ServiceModel
 import com.app.property.databinding.FragmentBuyersHomeBinding
+import com.app.property.ui.activities.NotificationsActivity
+import com.app.property.ui.activities.buyerFlow.BuyPropertiesDetailActivity
+import com.app.property.ui.activities.buyerFlow.ChatWithAIActivity
+import com.app.property.ui.activities.buyerFlow.PostPropertyActivity
+import com.app.property.ui.activities.buyerFlow.buyPropertiesDetail.BuyersPropertyDetailActivity
+import com.app.property.ui.activities.buyerFlow.postProperty.BuyersPostPropertyActivity
+import com.app.property.ui.activities.buyerFlow.topAgents.BuyersAgentListingActivity
+import com.app.property.ui.activities.buyerFlow.topAgents.BuyersPropertyServicesActivity
+import com.app.property.utils.setSafeOnClickListener
 
 class BuyersHomeFragment : Fragment() {
+
+    private var isBuySelected = true
 
     private var _binding: FragmentBuyersHomeBinding? = null
     private val binding get() = _binding!!
 
     private lateinit var propertyList: List<LuxuryProperty>
-    private val mSavedAdapter by lazy { SavedPropertiesAdapter() }
+    private val mSavedAdapter by lazy {
+        RecentlyAddedPropertiesAdapter {
+
+            startActivity(
+                Intent(
+                    requireContext(),
+                    BuyersPropertyDetailActivity::class.java
+                )
+            )
+
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -43,12 +67,94 @@ class BuyersHomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        setUpClicks()
         setupUI()
+        setupTabs()
         setServiceRecyclerView()
         setAgentsRecyclerView()
         setUpLuxuryRecyclerView()
         setupRecentSearchesRecyclerView()
+    }
+
+
+    private fun setupTabs() = with(binding) {
+
+        buyTV.setOnClickListener {
+            isBuySelected = true
+            updateTabs()
+        }
+
+        rentTV.setOnClickListener {
+            isBuySelected = false
+            updateTabs()
+        }
+
+        updateTabs()
+    }
+
+    private fun updateTabs() = with(binding) {
+
+        if (isBuySelected) {
+
+            buyTV.setBackgroundResource(R.drawable.bg_sky_blue_background)
+            buyTV.setTextColor(resources.getColor(R.color.white, null))
+            buyTV.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_home_dollar_icon, 0, 0, 0
+            )
+
+            rentTV.setBackgroundResource(android.R.color.transparent)
+            rentTV.setTextColor(resources.getColor(R.color.black, null))
+            rentTV.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_black_home_dollar_icon, 0, 0, 0
+            )
+
+        } else {
+
+            rentTV.setBackgroundResource(R.drawable.bg_sky_blue_background)
+            rentTV.setTextColor(resources.getColor(R.color.white, null))
+            rentTV.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_home_dollar_icon, 0, 0, 0
+            )
+
+            buyTV.setBackgroundResource(android.R.color.transparent)
+            buyTV.setTextColor(resources.getColor(R.color.black, null))
+            buyTV.setCompoundDrawablesWithIntrinsicBounds(
+                R.drawable.ic_black_home_dollar_icon, 0, 0, 0
+            )
+        }
+    }
+
+    private fun setUpClicks() = with(binding) {
+
+        postTV.setOnClickListener {
+            val intent = Intent(requireContext(), BuyersPostPropertyActivity::class.java)
+            startActivity(intent)
+        }
+        searchBlueIV.setSafeOnClickListener {
+            val intent = Intent(requireContext(), ChatWithAIActivity::class.java)
+            startActivity(intent)
+        }
+
+        askViaCL.setSafeOnClickListener {
+            val intent = Intent(requireContext(), ChatWithAIActivity::class.java)
+            startActivity(intent)
+        }
+
+        topAgentsViewAllTV.setSafeOnClickListener {
+            val intent = Intent(requireContext(), BuyersAgentListingActivity::class.java)
+            startActivity(intent)
+        }
+
+        propertyServicesViewAllTV.setSafeOnClickListener {
+            val intent = Intent(requireContext(), BuyersPropertyServicesActivity::class.java)
+            startActivity(intent)
+        }
+
+        notificationIV.setSafeOnClickListener {
+            val intent = Intent(requireContext(), NotificationsActivity::class.java)
+            startActivity(intent)
+        }
+
     }
 
     private fun setupUI() {
@@ -104,7 +210,9 @@ class BuyersHomeFragment : Fragment() {
                 LinearLayoutManager.HORIZONTAL,
                 false
             )
-            adapter = AgentAdapter(agents)
+            adapter = AgentAdapter(agents){
+
+            }
         }
     }
 
@@ -136,7 +244,16 @@ class BuyersHomeFragment : Fragment() {
 
         binding.luxuryRV.apply {
             this.layoutManager = layoutManager
-            adapter = LuxuryAdapter(propertyList)
+            adapter = LuxuryAdapter(propertyList) { property ->
+
+                startActivity(
+                    Intent(
+                        requireContext(),
+                        BuyersPropertyDetailActivity::class.java
+                    )
+                )
+
+            }
 
             PagerSnapHelper().attachToRecyclerView(this)
 
@@ -197,7 +314,15 @@ class BuyersHomeFragment : Fragment() {
                 LinearLayoutManager.HORIZONTAL,
                 false
             )
-            adapter = RecentSearchAdapter(data)
+
+            adapter = RecentSearchAdapter(data) {
+
+//                startActivity(Intent(requireContext(), BuyPropertiesDetailActivity::class.java
+//                    )
+//                )
+
+            }
+
             setHasFixedSize(true)
         }
     }

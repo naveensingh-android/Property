@@ -1,156 +1,209 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:tools="http://tools.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white"
-    android:fitsSystemWindows="true"
     tools:context=".ui.fragment.vendorFlow.VendorHomeFragment">
 
-
-    <TextView
-        android:id="@+id/hiiTheirTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hi there! Your Location"
-        android:textSize="@dimen/_11sdp"
-        android:fontFamily="@font/proxima_nova_regular"
-        android:textColor="@color/white_Red7"
-        android:layout_marginTop="@dimen/_13sdp"
-        android:layout_marginStart="@dimen/_18sdp"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/headerScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        />
-
-    <TextView
-        android:id="@+id/locationNameTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="New York"
-        android:textSize="@dimen/_16sdp"
-        android:fontFamily="@font/proxima_nova_semibold"
-        android:textColor="@color/black"
-        android:layout_marginTop="@dimen/_4sdp"
-        android:layout_marginStart="@dimen/_18sdp"
-        app:layout_constraintTop_toBottomOf="@+id/hiiTheirTV"
-        app:layout_constraintStart_toStartOf="parent"
-        />
-
-
-    <ImageView
-        android:id="@+id/arrowIV"
-        android:layout_width="@dimen/_21sdp"
-        android:layout_height="@dimen/_21sdp"
-        android:paddingVertical="@dimen/_2sdp"
-        android:src="@drawable/ic_down_icon"
-        android:layout_marginStart="@dimen/_2sdp"
-        app:layout_constraintStart_toEndOf="@+id/locationNameTV"
-        app:layout_constraintTop_toTopOf="@+id/locationNameTV"
-        app:layout_constraintBottom_toBottomOf="@+id/locationNameTV"
-        />
-
-    <ImageView
-        android:id="@+id/notificationIV"
-        android:layout_width="@dimen/_23sdp"
-        android:layout_height="@dimen/_23sdp"
-        android:paddingVertical="@dimen/_2sdp"
-        android:src="@drawable/ic_notification"
-        android:layout_marginTop="@dimen/_5sdp"
-        android:layout_marginEnd="@dimen/_14sdp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/hiiTheirTV"
-        />
-
-    <HorizontalScrollView
-        android:id="@+id/tabScrollView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_17sdp"
-        android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/locationNameTV"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
-            android:id="@+id/tabCL"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
             <TextView
-                android:id="@+id/newLeadsTV"
+                android:id="@+id/hiiTheirTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_17sdp"
-                android:layout_marginEnd="@dimen/_11sdp"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="8dp"
-                android:gravity="center"
-                android:text="New Leads"
-                android:textSize="11sp"
-                android:textColor="@color/white"
-                android:background="@drawable/tab_selected"
-                android:fontFamily="@font/pop_medium" />
+                android:text="Hi there! Your Location"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:textColor="@color/white_Red7"
+                android:layout_marginTop="@dimen/_44sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
 
             <TextView
-                android:id="@+id/activeLeadsTV"
+                android:id="@+id/locationNameTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/_11sdp"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="8dp"
-                android:gravity="center"
-                android:text="Active Leads"
-                android:textSize="11sp"
+                android:text="New York"
+                android:textSize="@dimen/_16sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
                 android:textColor="@color/black"
-                android:background="@drawable/unselected_tab"
-                android:fontFamily="@font/pop_medium" />
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                app:layout_constraintTop_toBottomOf="@+id/hiiTheirTV"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <ImageView
+                android:id="@+id/arrowIV"
+                android:layout_width="@dimen/_21sdp"
+                android:layout_height="@dimen/_21sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:src="@drawable/ic_down_icon"
+                android:layout_marginStart="@dimen/_2sdp"
+                app:layout_constraintStart_toEndOf="@+id/locationNameTV"
+                app:layout_constraintTop_toTopOf="@+id/locationNameTV"
+                app:layout_constraintBottom_toBottomOf="@+id/locationNameTV"/>
+
+            <ImageView
+                android:id="@+id/notificationIV"
+                android:layout_width="@dimen/_23sdp"
+                android:layout_height="@dimen/_23sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:src="@drawable/ic_notification"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_14sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/hiiTheirTV"/>
+
+            <HorizontalScrollView
+                android:id="@+id/tabScrollView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_17sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:scrollbars="none"
+                app:layout_constraintTop_toBottomOf="@id/locationNameTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/tabCL"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/newLeadsTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_17sdp"
+                        android:layout_marginEnd="@dimen/_11sdp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:gravity="center"
+                        android:text="New Leads"
+                        android:textSize="11sp"
+                        android:textColor="@color/white"
+                        android:background="@drawable/tab_selected"
+                        android:fontFamily="@font/pop_medium" />
+
+                    <TextView
+                        android:id="@+id/activeLeadsTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_11sdp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:gravity="center"
+                        android:text="Active Leads"
+                        android:textSize="11sp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/unselected_tab"
+                        android:fontFamily="@font/pop_medium" />
+
+                    <TextView
+                        android:id="@+id/completeSoldTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_11sdp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:gravity="center"
+                        android:text="Completed / Sold"
+                        android:textSize="11sp"
+                        android:textColor="@color/black"
+                        android:background="@drawable/unselected_tab"
+                        android:fontFamily="@font/pop_medium" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_9sdp"
+                tools:listitem="@layout/item_location_card_list"
+                app:layout_constraintTop_toBottomOf="@+id/tabScrollView"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
 
             <TextView
-                android:id="@+id/completeSoldTV"
+                android:id="@+id/nearbyVendorsTV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/_11sdp"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="8dp"
-                android:gravity="center"
-                android:text="Completed / Sold"
-                android:textSize="11sp"
+                android:layout_marginStart="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="Nearby Vendors"
                 android:textColor="@color/black"
-                android:background="@drawable/unselected_tab"
-                android:fontFamily="@font/pop_medium" />
+                android:textSize="@dimen/_16sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/recyclerView" />
 
 
-        </LinearLayout>
-    </HorizontalScrollView>
+            <TextView
+                android:id="@+id/nearbyVendorsViewAllTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_15sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                android:text="View All"
+                android:textColor="@color/light_sky_color"
+                android:textSize="@dimen/_12sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="@+id/nearbyVendorsTV"
+                app:layout_constraintTop_toTopOf="@+id/nearbyVendorsTV" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        tools:listitem="@layout/item_location_card_list"
-        android:layout_marginBottom="@dimen/_10sdp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginTop="@dimen/_15sdp"
-        app:layout_constraintTop_toBottomOf="@+id/tabScrollView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/nearbyVendorsRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_15sdp"
+                android:clipToPadding="false"
+                app:layout_constraintVertical_bias="0"
+                android:layout_marginBottom="@dimen/_16sdp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@+id/nearbyVendorsTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:listitem="@layout/item_nearby_vendors_list" />
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/askViaCL"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_ask_via"
         android:elevation="@dimen/_6sdp"
         android:layout_marginEnd="@dimen/_15sdp"
+        android:layout_marginBottom="@dimen/_22sdp"
         android:paddingVertical="@dimen/_6sdp"
         android:paddingHorizontal="@dimen/_10sdp"
-        android:layout_marginBottom="@dimen/_22sdp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        >
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
             android:id="@+id/askViaIV"
@@ -159,8 +212,7 @@
             android:src="@drawable/ic_ask_via"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            />
+            app:layout_constraintStart_toStartOf="parent"/>
 
         <TextView
             android:id="@+id/askViaTV"
@@ -176,8 +228,7 @@
             app:layout_constraintTop_toTopOf="@+id/askViaIV"
             app:layout_constraintBottom_toBottomOf="@+id/askViaIV"
             app:layout_constraintStart_toEndOf="@+id/askViaIV"
-            app:layout_constraintEnd_toEndOf="parent"
-            />
+            app:layout_constraintEnd_toEndOf="parent"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -8,8 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.property.R
 import com.app.property.databinding.ItemSavePropertyListBinding
 
-class SavePropertyAdapter :
-    ListAdapter<Int, SavePropertyAdapter.PropertyViewHolder>(DiffCallback()) {
+class SavePropertyAdapter(
+    private val onItemClick: (Int) -> Unit // Lambda function to handle item clicks
+) : ListAdapter<Int, SavePropertyAdapter.PropertyViewHolder>(DiffCallback()) {
 
     inner class PropertyViewHolder(
         private val binding: ItemSavePropertyListBinding
@@ -19,7 +20,6 @@ class SavePropertyAdapter :
         private var isSaved = false
 
         fun bind(position: Int) = with(binding) {
-
             propertyPriceTV.text = "$4,000"
             squareTV.text = "1560 sq. ft"
             propertyAreaTV.text = "Stuyvesant Avenue"
@@ -28,11 +28,18 @@ class SavePropertyAdapter :
             // Set initial icon state based on the variable
             updateBookmarkIcon()
 
-            // In your XML, ensure the ID is saveIV or favoritesHeart
-            // I've used saveIV here based on your description
+            // Bookmark icon click logic
             saveIV.setOnClickListener {
                 isSaved = !isSaved
                 updateBookmarkIcon()
+            }
+
+            // Entire Item View click logic
+            root.setOnClickListener {
+                val currentPosition = adapterPosition
+                if (currentPosition != RecyclerView.NO_POSITION) {
+                    onItemClick(getItem(currentPosition))
+                }
             }
         }
 
@@ -59,15 +66,14 @@ class SavePropertyAdapter :
         holder.bind(position)
     }
 
-    override fun getItemCount(): Int = 4
+}
 
-    class DiffCallback : DiffUtil.ItemCallback<Int>() {
-        override fun areItemsTheSame(oldItem: Int, newItem: Int): Boolean {
-            return oldItem == newItem
-        }
+class DiffCallback : DiffUtil.ItemCallback<Int>() {
+    override fun areItemsTheSame(oldItem: Int, newItem: Int): Boolean {
+        return oldItem == newItem
+    }
 
-        override fun areContentsTheSame(oldItem: Int, newItem: Int): Boolean {
-            return oldItem == newItem
-        }
+    override fun areContentsTheSame(oldItem: Int, newItem: Int): Boolean {
+        return oldItem == newItem
     }
 }

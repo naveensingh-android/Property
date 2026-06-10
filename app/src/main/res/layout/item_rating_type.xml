@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Rest of your code stays the same,
+         but ensure all views are constrained to Start and End of parent
+         to keep them centered within their allotted space -->
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/iconIV"
+        android:layout_width="@dimen/_50sdp"
+        android:layout_height="@dimen/_50sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/ic_condition_icon"/>
+
+    <TextView
+        android:id="@+id/titleTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@+id/iconIV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="Conditions"
+        android:textColor="@color/black"
+        android:fontFamily="@font/pop_semibold"
+        android:textSize="@dimen/_10sdp"/>
+
+    <TextView
+        android:id="@+id/ratiNGbarTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/titleTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="4.5/5"
+        android:textColor="@color/white_Red10"
+        android:fontFamily="@font/pop_regular"
+        android:textSize="@dimen/_10sdp"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

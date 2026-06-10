@@ -71,7 +71,7 @@
             android:id="@+id/acceptedRequestTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginStart="@dimen/_11sdp"
             android:fontFamily="@font/proxima_nova_regular"
             android:includeFontPadding="false"
             android:text="Accepted Request : 3"

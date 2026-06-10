@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/_8sdp"
+    app:cardBackgroundColor="@color/white_blue8"
+    app:cardCornerRadius="@dimen/_12sdp"
+    app:cardElevation="0dp"
+    app:cardPreventCornerOverlap="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_14sdp">
+
+        <ImageView
+            android:id="@+id/providerLogoIV"
+            android:layout_width="@dimen/_110sdp"
+            android:layout_height="@dimen/_28sdp"
+            android:scaleType="fitStart"
+            tools:src="@drawable/ic_liberty_crest_logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/planTitleTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            tools:text="National Flood\nInsurance Program"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_14sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintEnd_toStartOf="@id/termContainerLL"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/providerLogoIV" />
+
+        <LinearLayout
+            android:id="@+id/termContainerLL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/providerLogoIV"
+            app:layout_constraintBottom_toBottomOf="@id/planTitleTV">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Policy Term"
+                android:textColor="@color/white_red8"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_regular" />
+
+            <TextView
+                android:id="@+id/itemPolicyTermTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                tools:text="10 years"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:fontFamily="@font/proxima_nova_semibold" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/dividerLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#EAEAEA"
+            android:layout_marginTop="@dimen/_12sdp"
+            app:layout_constraintTop_toBottomOf="@id/planTitleTV" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/featuresCL"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:background="@drawable/bg_white_rounded_light_gray_border"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_10sdp"
+            app:layout_constraintEnd_toStartOf="@id/addonsCL"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerLine">
+
+            <ImageView
+                android:id="@+id/featureIconIV"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:src="@drawable/ic_star_orange"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/featureHeadlineTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:text="Features"
+                android:textColor="@color/white_red8"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                app:layout_constraintEnd_toStartOf="@id/featureArrowIV"
+                app:layout_constraintStart_toEndOf="@id/featureIconIV"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/featureCountTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                tools:text="23 Included"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintEnd_toStartOf="@id/featureArrowIV"
+                app:layout_constraintStart_toEndOf="@id/featureIconIV"
+                app:layout_constraintTop_toBottomOf="@id/featureHeadlineTV" />
+
+            <ImageView
+                android:id="@+id/featureArrowIV"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/ic_arrow_right_gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/addonsCL"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:background="@drawable/bg_white_rounded_light_gray_border"
+            android:paddingHorizontal="@dimen/_10sdp"
+            android:paddingVertical="@dimen/_10sdp"
+            app:layout_constraintBottom_toBottomOf="@id/featuresCL"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/featuresCL"
+            app:layout_constraintTop_toTopOf="@id/featuresCL">
+
+            <ImageView
+                android:id="@+id/addonIconIV"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:src="@drawable/ic_document_green"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/addonHeadlineTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:text="Addons"
+                android:textColor="@color/white_red8"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                app:layout_constraintEnd_toStartOf="@id/addonArrowIV"
+                app:layout_constraintStart_toEndOf="@id/addonIconIV"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/addonAvailabilityTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                tools:text="Free Addons Available"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_10sdp"
+                android:fontFamily="@font/proxima_nova_semibold"
+                app:layout_constraintEnd_toStartOf="@id/addonArrowIV"
+                app:layout_constraintStart_toEndOf="@id/addonIconIV"
+                app:layout_constraintTop_toBottomOf="@id/addonHeadlineTV" />
+
+            <ImageView
+                android:id="@+id/addonArrowIV"
+                android:layout_width="@dimen/_12sdp"
+                android:layout_height="@dimen/_12sdp"
+                android:src="@drawable/ic_arrow_right_gray"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView
+            android:id="@+id/compareRadioIV"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:src="@drawable/ic_radio_unselected"
+            app:layout_constraintBottom_toBottomOf="@id/monthlyRateBtn"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/featuresCL" />
+
+        <TextView
+            android:id="@+id/compareLabelTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:text="Compare"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintBottom_toBottomOf="@id/compareRadioIV"
+            app:layout_constraintStart_toEndOf="@id/compareRadioIV"
+            app:layout_constraintTop_toTopOf="@id/compareRadioIV" />
+
+        <TextView
+            android:id="@+id/monthlyRateBtn"
+            android:layout_width="@dimen/_150sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:background="@drawable/bg_cyan_rounded_button"
+            android:gravity="center"
+            android:paddingVertical="@dimen/_12sdp"
+            tools:text="$189/month"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14sdp"
+            android:fontFamily="@font/proxima_nova_semibold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/featuresCL" />
+
+        <TextView
+            android:id="@+id/totalTermCostTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            tools:text="One Time Payment for 10 years: $22,715"
+            android:textColor="@color/white_red8"
+            android:textSize="@dimen/_10sdp"
+            android:fontFamily="@font/proxima_nova_regular"
+            app:layout_constraintEnd_toEndOf="@id/monthlyRateBtn"
+            app:layout_constraintTop_toBottomOf="@id/monthlyRateBtn" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

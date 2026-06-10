@@ -81,4 +81,11 @@ dependencies {
     implementation("com.intuit.ssp:ssp-android:1.1.0")
 
     implementation("androidx.core:core-splashscreen:1.0.1")
+
+    // Required for the advanced thumb styling
+    implementation("com.google.android.material:material:1.12.0")
+
+    implementation("androidx.cardview:cardview:1.0.0")
+
+    implementation("com.daimajia.swipelayout:library:1.2.0@aar")
 }

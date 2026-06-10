@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.app.property.databinding.ItemNewPropertyListBinding
+import com.app.property.utils.setSafeOnClickListener
 
 class NewPropertyAdapter(
     private val onItemClick: (Int) -> Unit
@@ -36,7 +37,7 @@ class NewPropertyAdapter(
             propertyAreaTV.text = "221 Douglas"
             propertyPriceTV.text = "$3,995"
 
-            root.setOnClickListener {
+            root.setSafeOnClickListener  {
                 onItemClick(item)
             }
         }

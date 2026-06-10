@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.app.property.R
 import com.app.property.databinding.ActivitySignUpBasicinfoBinding
+import com.app.property.ui.activities.OnboardingBuyersQuestionnaireActivity
 import com.app.property.ui.activities.vendorFlow.VendorSignUpProfessionalInfoActivity
 import com.app.property.ui.activities.basicAuth.LandingScreenActivity.Companion.EXTRA_FLOW_TYPE
 import com.app.property.ui.activities.basicAuth.LandingScreenActivity.Companion.FLOW_VENDOR
@@ -42,17 +43,26 @@ class SignUpBasicinfoActivity : AppCompatActivity() {
         }
 
         continueTV.setOnClickListener {
-            val destination = if (currentFlow == FLOW_VENDOR) {
-                VendorSignUpProfessionalInfoActivity::class.java
-            } else {
-                SignUpProfessionalInfoActivity::class.java
+
+            val destination = when (currentFlow) {
+
+                LandingScreenActivity.FLOW_BUYER -> {
+                    OnboardingBuyersQuestionnaireActivity::class.java
+                }
+
+                FLOW_VENDOR -> {
+                    VendorSignUpProfessionalInfoActivity::class.java
+                }
+
+                else -> {
+                    SignUpProfessionalInfoActivity::class.java
+                }
             }
 
             val intent = Intent(this@SignUpBasicinfoActivity, destination)
             intent.putExtra(EXTRA_FLOW_TYPE, currentFlow)
             startActivity(intent)
         }
-
         loginTV.setOnClickListener {
             navigateToLogin(FLOW_VENDOR)
         }

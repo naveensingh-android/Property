@@ -9,7 +9,7 @@ import com.app.property.adapter.agentFlowAdapter.VendorRequestsAdapter
 import com.app.property.databinding.FragmentVendorBinding
 import android.content.Intent
 import com.app.property.ui.activities.YourListedPropertiesViewActivity
-import com.app.property.ui.activities.DetailActivity
+import com.app.property.ui.activities.VendorDetailActivity
 import com.app.property.ui.activities.buyerFlow.ChatWithAIActivity
 import com.app.property.utils.setSafeOnClickListener
 
@@ -20,7 +20,8 @@ class VendorFragment : Fragment(R.layout.fragment_vendor) {
 
     private val vendorAdapter by lazy {
         VendorRequestsAdapter { clickedItem ->
-            val intent = Intent(requireContext(), DetailActivity::class.java)
+            // This is triggered ONLY when clicking the entire item layout (except sub-buttons)
+            val intent = Intent(requireContext(), VendorDetailActivity::class.java)
             startActivity(intent)
         }
     }
@@ -38,8 +39,6 @@ class VendorFragment : Fragment(R.layout.fragment_vendor) {
     }
 
     private fun setupClicks() = with(binding) {
-
-
         askViaCL.setSafeOnClickListener {
             val intent = Intent(requireContext(), ChatWithAIActivity::class.java)
             startActivity(intent)
@@ -49,7 +48,6 @@ class VendorFragment : Fragment(R.layout.fragment_vendor) {
             val intent = Intent(requireContext(), YourListedPropertiesViewActivity::class.java)
             startActivity(intent)
         }
-
 
         sentRequestTab.setOnClickListener { selectTab(0) }
         activeTab.setOnClickListener { selectTab(1) }
@@ -73,7 +71,7 @@ class VendorFragment : Fragment(R.layout.fragment_vendor) {
     }
 
     private fun updateRecyclerViewData() {
-        val dummyList = listOf(0, 1, 2, 3,4,5,6,7,8)
+        val dummyList = listOf(0, 1, 2, 3, 4, 5, 6, 7, 8)
         vendorAdapter.submitList(dummyList)
     }
 

@@ -8,6 +8,18 @@
     tools:context=".ui.fragment.vendorFlow.VendorProfileFragment">
 
 
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
     <ImageView
         android:id="@+id/bgProfile"
         android:layout_width="match_parent"
@@ -18,25 +30,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="-75dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/bgProfile"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/profileCV"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_15sdp"
-
+                android:layout_marginTop="@dimen/_64sdp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="@dimen/_16sdp"
                 android:elevation="@dimen/_2sdp"
@@ -93,20 +93,14 @@
                         app:layout_constraintStart_toStartOf="@+id/userNameTV"
                         app:layout_constraintTop_toBottomOf="@+id/userNameTV" />
 
-                    <RatingBar
-                        android:id="@+id/ratingBar"
-                        style="@style/Widget.AppCompat.RatingBar.Small"
+                    <com.app.property.utils.CurvedStarRatingView
+                        android:id="@+id/ratingView"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:numStars="5"
-                        android:stepSize="1.0"
-                        android:rating="5"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:isIndicator="false"
-                        android:layout_marginTop="6dp"
-                        android:layout_marginStart="4dp"
-                        app:layout_constraintStart_toStartOf="@id/userNameTV"
+                        android:layout_height="@dimen/_13sdp"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        app:layout_constraintStart_toEndOf="@+id/userAvatarIV"
                         app:layout_constraintTop_toBottomOf="@id/experienceTV" />
 
                     <TextView
@@ -116,16 +110,16 @@
                         android:layout_marginStart="@dimen/_3sdp"
                         android:layout_marginTop="@dimen/_2sdp"
                         android:fontFamily="@font/proxima_nova_regular"
-                        android:text="50 Reviews"
+                        android:text="10 Reviews"
                         android:textColor="@color/white_Red10"
                         android:textSize="@dimen/_12sdp"
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:layout_marginEnd="@dimen/_6sdp"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@+id/ratingBar"
-                        app:layout_constraintBottom_toBottomOf="@+id/ratingBar"
-                        app:layout_constraintTop_toTopOf="@+id/ratingBar" />
+                        app:layout_constraintStart_toEndOf="@+id/ratingView"
+                        app:layout_constraintBottom_toBottomOf="@+id/ratingView"
+                        app:layout_constraintTop_toTopOf="@+id/ratingView" />
 
 
                     <TextView
@@ -228,6 +222,103 @@
             </androidx.cardview.widget.CardView>
 
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/switchToAgentCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/progressCV">
+
+                <ImageView
+                    android:id="@+id/switchToAgentIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_switch_vendor_img"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/switchToAgentTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Switch To Agent"
+                    android:textSize="@dimen/_15sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/switchToAgentIV"
+                    app:layout_constraintTop_toTopOf="@+id/switchToAgentIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/switchToAgentIV" />
+
+                <ImageView
+                    android:id="@+id/switchToVendorSwitch"
+                    android:layout_width="@dimen/_45sdp"
+                    android:layout_height="@dimen/_27sdp"
+                    android:src="@drawable/ic_green_switch_img"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/switchToVendorIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/switchToAgentIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/viewVendor"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/search_color"
+                android:layout_marginStart="@dimen/_24sdp"
+                app:layout_constraintTop_toBottomOf="@+id/switchToAgentCL" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/switchToBuyerCL"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_14sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/viewVendor">
+
+                <ImageView
+                    android:id="@+id/switchToBuyerIV"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_23sdp"
+                    android:src="@drawable/ic_switch_vendor_img"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/switchToBuyerTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Switch To Buyer"
+                    android:textSize="@dimen/_15sdp"
+                    android:layout_marginStart="@dimen/_14sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/proxima_nova_medium"
+                    app:layout_constraintStart_toEndOf="@+id/switchToBuyerIV"
+                    app:layout_constraintTop_toTopOf="@+id/switchToBuyerIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/switchToBuyerIV" />
+
+                <ImageView
+                    android:id="@+id/switchToBuyerSwitch"
+                    android:layout_width="@dimen/_45sdp"
+                    android:layout_height="@dimen/_27sdp"
+                    android:layout_marginEnd="@dimen/_17sdp"
+                    android:src="@drawable/ic_green_switch_img"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/switchToBuyerIV"
+                    app:layout_constraintBottom_toBottomOf="@+id/switchToBuyerIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <View
                 android:id="@+id/view"
                 android:layout_width="match_parent"
@@ -236,7 +327,7 @@
                 android:layout_marginStart="@dimen/_24sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/progressCV"
+                app:layout_constraintTop_toBottomOf="@+id/switchToBuyerCL"
                 />
 
             <androidx.constraintlayout.widget.ConstraintLayout

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:padding="@dimen/_10sdp">
+
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgThumbnail"
+        android:layout_width="@dimen/_50sdp"
+        android:layout_height="@dimen/_50sdp"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/RoundedImageView8"
+        android:src="@drawable/ic_luxury_penthouse"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:text="Luxury Penthouse"
+        android:includeFontPadding="true"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:textSize="@dimen/_12ssp"
+        android:layout_marginTop="@dimen/_7sdp"
+        android:fontFamily="@font/proxima_nova_medium"
+        android:textColor="@color/black"
+        app:layout_constraintStart_toEndOf="@id/imgThumbnail"
+        app:layout_constraintTop_toTopOf="@id/imgThumbnail"
+        app:layout_constraintEnd_toStartOf="@+id/btnRemove" />
+
+
+    <TextView
+        android:id="@+id/tvLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:text="Manhattan, New York"
+        android:textSize="@dimen/_9ssp"
+        android:includeFontPadding="true"
+        android:layout_marginEnd="@dimen/_5sdp"
+
+        android:fontFamily="@font/pop_regular"
+        android:textColor="@color/white_Red7"
+        app:layout_constraintStart_toStartOf="@id/tvTitle"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintEnd_toStartOf="@+id/btnRemove" />
+
+
+    <ImageView
+        android:id="@+id/btnRemove"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:padding="@dimen/_6sdp"
+        app:layout_constraintTop_toTopOf="@+id/tvTitle"
+        app:layout_constraintBottom_toBottomOf="@+id/tvLocation"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/ic_cross_icon"/>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

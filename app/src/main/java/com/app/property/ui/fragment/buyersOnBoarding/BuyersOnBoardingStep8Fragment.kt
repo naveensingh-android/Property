@@ -15,12 +15,14 @@ import com.app.property.dataModel.ClientThriveModel
 import com.app.property.databinding.FragmentBuyersOnBoardingStep4Binding
 import com.app.property.databinding.FragmentBuyersOnBoardingStep8Binding
 import com.app.property.ui.activities.basicAuth.AgentFlowBottomNavActivity
+import com.app.property.ui.activities.buyerFlow.bottomnav.BuyerFlowBottomNavActivity
+import com.app.property.utils.BaseOnboardingFragment
 import com.app.property.utils.CustomTypefaceSpan
 import com.app.property.utils.getAppFont
 import com.app.property.utils.withSpan
 
 
-class BuyersOnBoardingStep8Fragment : Fragment() {
+class BuyersOnBoardingStep8Fragment : BaseOnboardingFragment() {
 
     private var _binding: FragmentBuyersOnBoardingStep8Binding? = null
     private val binding get() = _binding!!
@@ -71,7 +73,7 @@ class BuyersOnBoardingStep8Fragment : Fragment() {
             ClientThriveModel(2, getString(R.string.i_like_to_explore_all_options_first)),
             ClientThriveModel(3, getString(R.string.i_move_slowly_but_surely))
 
-            )
+        )
         adapter.submitList(currentList)
     }
 
@@ -91,8 +93,9 @@ class BuyersOnBoardingStep8Fragment : Fragment() {
 
     private fun setupClicks() = with(binding) {
 
+        nextTV.setOnClickListener { next() }
         skipTV.setOnClickListener {
-            val intent = Intent(requireContext(), AgentFlowBottomNavActivity::class.java)
+            val intent = Intent(requireContext(), BuyerFlowBottomNavActivity::class.java)
             startActivity(intent)
             requireActivity().finish()
         }

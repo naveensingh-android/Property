@@ -28,7 +28,7 @@ class NearbyPropertiesMapViewActivity : AppCompatActivity() {
         setupClicks()
     }
 
-    private fun setupClicks()= with(binding) {
+    private fun setupClicks() = with(binding) {
         backIV.setOnClickListener {
             finish()
         }
@@ -45,14 +45,22 @@ class NearbyPropertiesMapViewActivity : AppCompatActivity() {
         }
     }
 
-
     private fun openLocationBottomSheet() {
-
         val bottomBinding =
             BottomsheetNearbyPropertiesMapSelectedPropertyBinding.inflate(layoutInflater)
 
         val dialog = BottomSheetDialog(this, R.style.BottomSheetDialogTheme)
         dialog.setContentView(bottomBinding.root)
+
+        bottomBinding.root.setSafeOnClickListener {
+            dialog.dismiss()
+
+            val intent = Intent(
+                this@NearbyPropertiesMapViewActivity,
+                OthersAgentViewDetailActivity::class.java
+            )
+            startActivity(intent)
+        }
 
         dialog.setOnShowListener {
             val bottomSheet =
@@ -70,5 +78,4 @@ class NearbyPropertiesMapViewActivity : AppCompatActivity() {
 
         dialog.show()
     }
-
 }

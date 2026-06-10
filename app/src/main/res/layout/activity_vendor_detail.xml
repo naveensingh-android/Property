@@ -113,6 +113,8 @@
                 android:text="AC hasn't been cooling properly and it's making a slight noise. It hasn't been serviced in over a year. Please check the gas level, clean the filters, and do a full maint... Read More"
                 android:textColor="@color/white_blue14"
                 android:textSize="14sp"
+                android:maxLines="3"
+                android:ellipsize="end"
                 app:layout_constraintEnd_toEndOf="@+id/imageCountTV"
                 app:layout_constraintStart_toStartOf="@+id/bookingDateLabel"
                 app:layout_constraintTop_toBottomOf="@+id/bookingDateLabel" />

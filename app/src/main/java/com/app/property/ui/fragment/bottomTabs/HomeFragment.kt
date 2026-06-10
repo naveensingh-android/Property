@@ -26,7 +26,6 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    //    private lateinit var listedPropertyAdapter: ListedPropertiedAdapter
     private lateinit var comingSoonAdapter: ComingSoonPropertyAdapter
     private lateinit var propertyAdapter: PropertyAdapter
 

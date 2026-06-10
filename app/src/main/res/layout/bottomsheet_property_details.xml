@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/background_top_rounded_corner"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/propertyDetailsTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Property Details"
+        android:textSize="@dimen/_16sdp"
+        android:textColor="@color/black"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/cancelIV"
+        android:layout_width="@dimen/_13sdp"
+        android:layout_height="@dimen/_13sdp"
+        android:src="@drawable/ic_cancel"
+        android:layout_marginEnd="@dimen/_14sdp"
+        android:contentDescription="Close Bottom Sheet"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/propertyDetailsTV"
+        app:layout_constraintBottom_toBottomOf="@+id/propertyDetailsTV" />
+
+    <TextView
+        android:id="@+id/homeTypeQuestionTV"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Is your Home a Flat or an Independent House"
+        android:textSize="@dimen/_14sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/propertyDetailsTV"
+        app:layout_constraintStart_toStartOf="@+id/propertyDetailsTV"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/radioGroupLL"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/_14sdp"
+        app:layout_constraintTop_toBottomOf="@+id/homeTypeQuestionTV"
+        app:layout_constraintStart_toStartOf="@+id/homeTypeQuestionTV"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV">
+
+        <LinearLayout
+            android:id="@+id/flatOptionLL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginEnd="@dimen/_30sdp">
+
+            <ImageView
+                android:id="@+id/flatUncheckIV"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:src="@drawable/ic_circle_unselected"/>
+
+            <TextView
+                android:id="@+id/flatTV"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/proxima_nova_regular"
+                android:text="Flat"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/independentHouseOptionLL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/independentHouseUncheckIV"
+                android:layout_width="@dimen/_16sdp"
+                android:layout_height="@dimen/_16sdp"
+                android:src="@drawable/ic_circle_unselected"/>
+
+            <TextView
+                android:id="@+id/independentHouseTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Independent House"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_13sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:fontFamily="@font/proxima_nova_regular"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/sumInsuredValuesTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sum Insured values"
+        android:textSize="@dimen/_14sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/radioGroupLL"
+        app:layout_constraintStart_toStartOf="@+id/propertyDetailsTV" />
+
+    <TextView
+        android:id="@+id/marketValueLabelTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enter Current market value of your house"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/sumInsuredValuesTV"
+        app:layout_constraintStart_toStartOf="@+id/sumInsuredValuesTV" />
+
+    <EditText
+        android:id="@+id/marketValueET"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_edit_text_nostroke"
+        android:backgroundTint="@color/white_blue1"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:inputType="number"
+        android:text="1,00,00,000"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_14sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:paddingVertical="@dimen/_12sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="@+id/marketValueLabelTV"
+        app:layout_constraintTop_toBottomOf="@id/marketValueLabelTV" />
+
+    <TextView
+        android:id="@+id/marketValueWordsTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="One Crore only"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        app:layout_constraintTop_toBottomOf="@+id/marketValueET"
+        app:layout_constraintStart_toStartOf="@+id/marketValueET" />
+
+    <TextView
+        android:id="@+id/householdValueLabelTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enter value of your household items"
+        android:textSize="@dimen/_10sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        app:layout_constraintTop_toBottomOf="@+id/marketValueWordsTV"
+        app:layout_constraintStart_toStartOf="@+id/marketValueWordsTV" />
+
+    <EditText
+        android:id="@+id/householdValueET"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_edit_text_nostroke"
+        android:backgroundTint="@color/white_blue1"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:inputType="number"
+        android:text="10,0,000"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_14sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        android:paddingVertical="@dimen/_12sdp"
+        android:paddingHorizontal="@dimen/_12sdp"
+        app:layout_constraintEnd_toEndOf="@+id/cancelIV"
+        app:layout_constraintStart_toStartOf="@+id/householdValueLabelTV"
+        app:layout_constraintTop_toBottomOf="@id/householdValueLabelTV" />
+
+    <TextView
+        android:id="@+id/householdValueWordsTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ten lakh only"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/proxima_nova_regular"
+        app:layout_constraintTop_toBottomOf="@+id/householdValueET"
+        app:layout_constraintStart_toStartOf="@+id/householdValueET" />
+
+    <TextView
+        android:id="@+id/saveAndContinueTV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_light_sky"
+        android:layout_marginHorizontal="@dimen/_20sdp"
+        android:text="Save &amp; Continue"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:elevation="@dimen/_3sdp"
+        android:paddingVertical="@dimen/_12sdp"
+        android:textSize="@dimen/_13sdp"
+        android:fontFamily="@font/proxima_nova_semibold"
+        android:layout_marginBottom="@dimen/_13sdp"
+        app:layout_constraintVertical_bias="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/householdValueWordsTV"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

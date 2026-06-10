@@ -399,7 +399,7 @@
                 android:paddingVertical="@dimen/_12sdp"
                 android:textSize="@dimen/_13sdp"
                 android:fontFamily="@font/proxima_nova_semibold"
-                android:layout_marginBottom="@dimen/_5sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
                 app:layout_constraintVertical_bias="0"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/portfolioCV"

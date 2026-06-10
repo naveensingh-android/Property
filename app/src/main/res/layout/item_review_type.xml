@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/reviewTypeTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="Conditions"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:fontFamily="@font/pop_semibold"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="@color/black"/>
+
+    <TextView
+        android:id="@+id/reviewDescriptionTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/reviewTypeTV"
+        android:text="@string/build_quality_system_reliability_and_recent_upgrades"
+        android:fontFamily="@font/pop_regular"
+        android:textSize="@dimen/_11sdp"
+        android:textColor="@color/white_Red7"/>
+
+    <RatingBar
+        android:id="@+id/ratingBar"
+        style="@style/Widget.AppCompat.RatingBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:isIndicator="true"
+        android:numStars="5"
+        android:scaleX="1.0"
+        android:scaleY="1.0"
+        android:stepSize="0.5"
+        android:progressTint="#FFD700"
+        android:progressBackgroundTint="#D9D9D9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/reviewDescriptionTV" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

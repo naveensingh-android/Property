@@ -1,14 +1,16 @@
 package com.app.property.adapter.agentFlowAdapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.app.property.dataModel.NotificationItem
 import com.app.property.databinding.ItemNotificationsListBinding
 
 class NotificationsAdapter :
-    ListAdapter<Int, NotificationsAdapter.ViewHolder>(DiffCallback()) {
+    ListAdapter<NotificationItem, NotificationsAdapter.ViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemNotificationsListBinding.inflate(
@@ -20,28 +22,24 @@ class NotificationsAdapter :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind()
+        // getItem(position) is safe because it uses the internal list size
+        holder.bind(getItem(position))
     }
-    override fun getItemCount(): Int = 12
 
     class ViewHolder(private val binding: ItemNotificationsListBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind() = with(binding) {
-            titleTV.text = "Profile verification approved"
-            descriptionTV.text = "You are now a Verified Agent"
-            timeTV.text = "2 min ago"
+        fun bind(item: NotificationItem) = with(binding) {
+            titleTV.text = item.title
+            descriptionTV.text = item.description
+            timeTV.text = item.time
 
-            notificationIV.setOnClickListener {
-            }
+            buttonLayout.visibility = if (item.showButtons) View.VISIBLE else View.GONE
         }
     }
 
-    class DiffCallback : DiffUtil.ItemCallback<Int>() {
-        override fun areItemsTheSame(oldItem: Int, newItem: Int): Boolean =
-            oldItem == newItem
-
-        override fun areContentsTheSame(oldItem: Int, newItem: Int): Boolean =
-            oldItem == newItem
+    class DiffCallback : DiffUtil.ItemCallback<NotificationItem>() {
+        override fun areItemsTheSame(oldItem: NotificationItem, newItem: NotificationItem) = oldItem.id == newItem.id
+        override fun areContentsTheSame(oldItem: NotificationItem, newItem: NotificationItem) = oldItem == newItem
     }
 }

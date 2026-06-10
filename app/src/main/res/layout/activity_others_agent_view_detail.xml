@@ -1226,7 +1226,7 @@
                 android:layout_marginTop="@dimen/_16sdp"
                 android:elevation="@dimen/_3sdp"
                 android:paddingVertical="@dimen/_12sdp"
-                android:textSize="@dimen/_13sdp"
+                android:textSize="@dimen/_14sdp"
                 android:fontFamily="@font/proxima_nova_semibold"
                 android:layout_marginBottom="@dimen/_13sdp"
                 app:layout_constraintTop_toBottomOf="@+id/phoneET"
@@ -1295,7 +1295,7 @@
                         android:nestedScrollingEnabled="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:itemCount="3"
+                        tools:itemCount="1"
                         tools:listitem="@layout/item_agent_comment_list" />
 
                     <View
@@ -1330,6 +1330,8 @@
                         android:hint="Add a comment"
                         android:textColor="@color/black"
                         android:textColorHint="#9EA7BE"
+                        android:maxLines="1"
+                        android:ellipsize="end"
                         android:textSize="@dimen/_12sdp"
                         app:layout_constraintBottom_toBottomOf="@+id/currentUserIV"
                         app:layout_constraintEnd_toStartOf="@+id/sendCommentIV"

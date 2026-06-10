@@ -12,7 +12,7 @@ import com.app.property.databinding.ItemAddFavoritesNeighborhoodItemListBinding
 
 class FavoritesNeighborhoodAdapter(
     private val onRemoveClick: (FavoritesNeighborhoodModel) -> Unit,
-    private val onNameChanged: (Int, String) -> Unit // ✅ Keep fragment data in sync
+    private val onNameChanged: (Int, String) -> Unit
 ) : ListAdapter<FavoritesNeighborhoodModel, FavoritesNeighborhoodAdapter.ViewHolder>(DiffCallback) {
 
     inner class ViewHolder(
@@ -22,7 +22,6 @@ class FavoritesNeighborhoodAdapter(
         private var textWatcher: TextWatcher? = null
 
         fun bind(item: FavoritesNeighborhoodModel) = with(binding) {
-            // 1. Remove old watcher before setting text to prevent unwanted callbacks
             textWatcher?.let { favoritesNeighborhoodET.removeTextChangedListener(it) }
 
             favoritesNeighborhoodET.setText(item.name)
@@ -31,7 +30,6 @@ class FavoritesNeighborhoodAdapter(
                 onRemoveClick(item)
             }
 
-            // 2. Create and add new watcher to sync text changes
             textWatcher = object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -69,7 +67,7 @@ class FavoritesNeighborhoodAdapter(
             override fun areContentsTheSame(
                 oldItem: FavoritesNeighborhoodModel,
                 newItem: FavoritesNeighborhoodModel
-            ) = oldItem.name == newItem.name // Compare content strictly
+            ) = oldItem.name == newItem.name
         }
     }
 }
